@@ -1,0 +1,202 @@
+<?php
+/**
+ * @var \Laminas\View\Renderer\PhpRenderer $this
+ * @var \ItemsReview\Api\Representation\RoleRepresentation[] $resources
+ * @var \ItemsReview\Api\Representation\RoleRepresentation[] $groups
+ * @var array $roleCount
+ */
+
+$plugins = $this->getHelperPluginManager();
+$escape = $plugins->get('escapeHtml');
+$translate = $plugins->get('translate');
+$hyperlink = $plugins->get('hyperlink');
+$assetUrl = $plugins->get('assetUrl');
+$common = $this->ItemsReviewCommon();
+
+$this->htmlElement('body')->appendAttribute('class', 'item-review browse');
+
+// $this->headLink()->appendStylesheet($assetUrl('css/roles.css', 'RolesManager'));
+// $this->headScript()->appendFile($assetUrl('js/roles.js', 'RolesManager'), 'text/javascript', ['defer' => 'defer']);
+
+$sortHeadings = [
+    [
+        'label' => $translate('Message'),
+        'value' => 'message',
+    ],
+    [
+        'label' => $translate('Timestamp'),
+        'value' => 'timestamp',
+    ],
+];
+$createRight = $this->userIsAllowed(\ItemsReview\Api\Adapter\QueriesAdapter::class, 'create');
+$editRight = $this->userIsAllowed(\ItemsReview\Api\Adapter\QueriesAdapter::class, 'update');
+$deleteRight = $this->userIsAllowed(\ItemsReview\Api\Adapter\QueriesAdapter::class, 'delete');
+//$batchDeleteRight = $this->userIsAllowed(\ItemsReview\Api\Adapter\QueriesAdapter::class, 'batch-delete');
+$batchDeleteRight = False;
+
+?>
+
+<?= $this->pageTitle($translate('Queries'), 1, $translate('Items Review')) ?>
+
+<?= $this->searchFilters() ?>
+
+ <div class="browse-controls">
+    <?= $this->pagination() ?>
+    <?php // echo $hyperlink($translate('Advanced search'), $this->url(null, ['action' => 'search'], ['query' => $this->params()->fromQuery()], true), ['class' => 'advanced-search']); ?>
+    <?= $this->sortSelector($sortHeadings) ?>
+</div>
+
+<form method="post" id="batch-form" class="disable-unsaved-warning">
+
+<div id="page-actions">
+    <?php if ($this->userIsAllowed('ItemsReview\Controller\Admin\SettingsController', 'edit')): ?>
+    <a href="<?= $this->url('admin/item-review-settings') ?>" class="button"><?= $translate('Configure') ?></a>
+    <?php endif; ?>
+</div>
+
+<?php $this->trigger('view.browse.before'); ?>
+<?php if (empty($queries)): ?>
+<div class="no-resources">
+    <p><?= $translate('There are no queries.') ?></p>
+</div>
+<?php $this->trigger('view.browse.after'); ?>
+
+<?php else: ?>
+<table class="tablesaw <?php if ($batchDeleteRight) echo 'batch-edit'; ?>" data-tablesaw-mode="stack">
+    <thead>
+        <tr>
+            <th class="column-role">
+                <?php if ($batchDeleteRight): ?>
+                <input type="checkbox" class="select-all">
+                <?php endif; ?>
+                <?= $translate('Message') ?>
+            </th>
+            <th><?= $translate('User') ?></th>
+            <th><?= $translate('Item') ?></th>
+            <th><?= $translate('Owner') ?></th>
+            <th><?= $translate('Timestamp') ?></th>
+        </tr>
+    </thead>
+    <tbody>
+        <?php
+        foreach ($queries as $querie):
+            $item = $querie->getItem();
+            if(!empty($item)){
+                $item_link = $item->linkPretty();
+                $item_owner_name = $item->owner()->name();
+            }else{
+                $item_link = $item_owner_name = '['.$translate('Private').']';
+            }
+        ?>
+        <tr>
+            <td>
+                <?php if ($batchDeleteRight): ?>
+                    <input type="checkbox" name="resource_ids[]" value="<?= $querie->id() ?>">
+                <?php endif; ?>
+                <span class="queries-name" ><?= $querie->message(); ?></span>
+                <ul class="actions">
+                    <?php if ($querie->userIsAllowed('update')): ?>
+                        <?php if ($querie->status() == 'onreview' && $querie->user_id() !== $common->getCurentUserID()): ?>
+                    <li><a href="#"
+                        data-sidebar-content-url="<?= $escape($querie->url('release-review')) ?>"
+                        class="o-icon-edit sidebar-content"
+                        aria-label="<?= $escape($translate('Release review')) ?>"
+                        title="<?= $escape($translate('Release review')) ?>"></a></li>
+                        <?php endif; ?>
+                        <?php if ($querie->status() == 'review'): ?>
+                    <li><a href="#"
+                        data-sidebar-content-url="<?= $escape($querie->url('take-review')) ?>"
+                        class="o-icon-edit sidebar-content"
+                        aria-label="<?= $escape($translate('Take for review')) ?>"
+                        title="<?= $escape($translate('Take for review')) ?>"></a></li>
+                        <?php endif; ?>
+                        <?php if ($querie->status() == 'correct'): ?>
+                    <li><a href="#"
+                        data-sidebar-content-url="<?= $escape($querie->url('take-edit')) ?>"
+                        class="o-icon-edit sidebar-content"
+                        aria-label="<?= $escape($translate('Take for edit')) ?>"
+                        title="<?= $escape($translate('Take for edit')) ?>"></a></li>
+                    <li><a href="#"
+                        data-sidebar-content-url="<?= $escape($querie->url('clarification')) ?>"
+                        class="o-icon- fa-hands-helping sidebar-content"
+                        aria-label="<?= $escape($translate('Request for clarification')) ?>"
+                        title="<?= $escape($translate('Request for clarification')) ?>"></a></li>
+                        <?php endif; ?>
+                        <?php if ((in_array($querie->status(), ['onreview', 'onedit']) && $querie->user_id() == $common->getCurentUserID()) || in_array($querie->status(), ['review', 'rereview'])): ?>
+                    <li><a href="#"
+                        data-sidebar-content-url="<?= $escape($querie->url('send-revision')) ?>"
+                        class="o-icon-edit fa-reply sidebar-content"
+                        aria-label="<?= $escape($translate('Sent item to revision')) ?>"
+                        title="<?= $escape($translate('Sent item to revision')) ?>"></a></li>
+                    <li><a href="#"
+                        data-sidebar-content-url="<?= $escape($querie->url('approve-item')) ?>"
+                        class="o-icon-edit fa-share sidebar-content"
+                        aria-label="<?= $escape($translate('Approve item')) ?>"
+                        title="<?= $escape($translate('Approve item')) ?>"></a></li>
+                        <?php endif; ?>
+                        <?php if (in_array($querie->status(), ['edit', 'delete'])): ?>
+                    <li><a href="#"
+                        data-sidebar-content-url="<?= $escape($querie->url('reject-actions')) ?>"
+                        class="o-icon-edit fa-reply sidebar-content"
+                        aria-label="<?= $escape($translate('Reject actions')) ?>"
+                        title="<?= $escape($translate('Reject actions')) ?>"></a></li>
+                    <li><a href="#"
+                        data-sidebar-content-url="<?= $escape($querie->url('approve-actions')) ?>"
+                        class="o-icon-edit fa-share sidebar-content"
+                        aria-label="<?= $escape($translate('Approve actions')) ?>"
+                        title="<?= $escape($translate('Approve actions')) ?>"></a></li>
+                        <?php endif; ?>
+                    <?php endif; ?>
+                    <li><a href="#"
+                        data-sidebar-content-url="<?= $escape($querie->url('request-details')) ?>"
+                        class="o-icon-more sidebar-content"
+                        aria-label="<?= $escape($translate('Details')) ?>"
+                        title="<?= $escape($translate('Details')) ?>"></a></li>
+                </ul>
+            </td>
+            <td>
+                <span class="queries-user"><?= $common->whoIt($querie->user_id())['name']; ?></span>
+            </td>
+            <td>
+                <span class="queries-label"><?= $item_link; ?></span>
+            </td>
+            <td>
+                <span class="queries-owner"><?= $item_owner_name; ?></span>
+            </td>
+            <td>
+                <span class="queries-timestamp"><?= $querie->timestamp(); ?></span>
+            </td>
+        </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>
+
+</form>
+
+<?php $this->trigger('view.browse.after'); ?>
+<div class="browse-controls">
+    <?= $this->pagination() ?>
+</div>
+
+<div class="sidebar">
+    <a href="#"
+        class="sidebar-close o-icon-close"
+        aria-label="<?= $escape($translate('Close')) ?>"
+        title="<?= $escape($translate('Close')) ?>"></a>
+    <div class="sidebar-content"></div>
+</div>
+
+<script>
+// Complete the batch delete form after confirmation.
+$('.sidebar').on('submit', '#batch-delete-confirm', function(e) {
+    var confirmForm = $(this);
+    if (confirmForm.hasClass('batch-delete-all')) {
+        confirmForm.append($('.batch-query').clone());
+    } else {
+        $('#batch-form').find('input:checked').each(function() {
+            confirmForm.append($(this).clone().attr('type', 'hidden'));
+        });
+    }
+});
+</script>
+<?php endif; ?>

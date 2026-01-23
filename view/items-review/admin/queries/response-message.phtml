@@ -1,0 +1,24 @@
+<?php
+$translate = $this->plugin('translate');
+$escape = $this->plugin('escapeHtml');
+$this->htmlElement('body')->appendAttribute('class', 'edit items');
+?>
+
+<script type='text/javascript'>
+var valuesJson = <?php echo json_encode($resource->values()); ?>;
+</script>
+
+<?php if ($this->wrapSidebar): ?>
+<div id="answer" class="sidebar">
+    <?php echo $this->hyperlink('', '#', ['class' => 'sidebar-close o-icon-close', 'title' => $translate('Close')]); ?>
+<?php endif; ?>
+    <div id="sidebar-confirm">
+        <h3><?php echo $translate('Anwer'); ?></h3>
+        <h4><?php echo $translate($message); ?></h4><hr/>
+        <?php if(!empty($this->form)) echo $this->form($this->form); ?>
+    </div>
+<?php if ($this->wrapSidebar): ?>
+</div>
+<?php endif; ?>
+
+<?php if(!empty($this->partialPath)) echo $this->partial($this->partialPath); ?>

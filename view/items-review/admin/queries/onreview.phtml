@@ -1,0 +1,18 @@
+<?php
+$translate = $this->plugin('translate');
+?>
+<?php if ($this->wrapSidebar): ?>
+<div id="delete" class="sidebar">
+<?php echo $this->hyperlink('', '#', ['class' => 'sidebar-close o-icon-close', 'title' => $translate('Close')]); ?>
+<?php endif; ?>
+<div id="sidebar-confirm">
+<h3><?= $translate('Send Request') ?></h3>
+<?php
+    echo $translate('Your request is being processed, please wait.');
+?>
+</div>
+<?php if ($this->wrapSidebar): ?>
+</div>
+<?php endif; ?>
+
+<?php if(!empty($this->partialPath)) echo $this->partial($this->partialPath); ?>

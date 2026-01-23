@@ -1,0 +1,22 @@
+<?php
+/**
+ * @var \Laminas\View\Renderer\PhpRenderer $this
+ * @var \ItemsReview\Form\ContractsForm $form
+ */
+
+$part = 'add';
+
+include_once dirname(__FILE__).'/header-form.phtml';
+?>
+
+<?= $this->pageTitle($translate('New contract'), 1, $translate('Items Review')) ?>
+<?= $this->form()->openTag($form) ?>
+
+<div id="page-actions">
+    <?php echo $this->cancelButton(); ?>
+    <button type="submit"><?= $translate('Add') ?></button>
+</div>
+
+<?= $this->formCollection($form, false) ?>
+
+<?= $this->form()->closeTag() ?>

@@ -1,0 +1,33 @@
+<?php
+/**
+ * @var \Laminas\View\Renderer\PhpRenderer $this
+ * @var \ItemsReview\Form\ContractsForm $form
+ */
+
+$part = 'edit';
+
+include_once dirname(__FILE__).'/header-form.phtml';
+?>
+
+<?= $this->pageTitle($translate('Edit contract'), 1, $translate('Items Review'), $data['name']) ?>
+<?= $this->form()->openTag($form) ?>
+
+<div id="page-actions">
+
+    <?= $hyperlink($translate('Show'), $resource->url('show'), ['class' => 'button']) ?>
+    <?php echo $this->cancelButton(); ?>
+    <button type="submit"><?= $translate('Save') ?></button>
+</div>
+
+<?= $this->formCollection($form, false) ?>
+
+<div class="field">
+    <div class="field-meta">
+        <label><?= $translate('Required inputs') ?></label>
+    </div>
+    <div id="required_inputs" class="inputs">
+        <?php if(!empty($data['required_inputs'])) echo $data['required_inputs']; ?>
+    </div>
+</div>
+
+<?= $this->form()->closeTag() ?>

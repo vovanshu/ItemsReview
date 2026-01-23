@@ -1,0 +1,132 @@
+<?php
+/**
+ * @var \Laminas\View\Renderer\PhpRenderer $this
+ * @var \RolesManager\Api\Representation\RoleRepresentation[] $resources
+ * @var \RolesManager\Api\Representation\RoleRepresentation[] $groups
+ * @var array $roleCount
+ */
+
+$plugins = $this->getHelperPluginManager();
+$escape = $plugins->get('escapeHtml');
+$translate = $plugins->get('translate');
+$hyperlink = $plugins->get('hyperlink');
+$assetUrl = $plugins->get('assetUrl');
+
+$this->htmlElement('body')->appendAttribute('class', 'items browse');
+
+$this->headLink()->appendStylesheet($assetUrl('css/items-review.css', 'ItemsReview'));
+// $this->headScript()->appendFile($assetUrl('js/roles.js', 'RolesManager'), 'text/javascript', ['defer' => 'defer']);
+
+$createRight = $this->userIsAllowed(\ItemsReview\Api\Adapter\ContractsAdapter::class, 'create');
+// $editRight = $this->userIsAllowed(\ItemsReview\Api\Adapter\ContractsAdapter::class, 'update');
+// $deleteRight = $this->userIsAllowed(\ItemsReview\Api\Adapter\ContractsAdapter::class, 'delete');
+
+?>
+
+<?= $this->pageTitle($translate('Contracts'), 1, $translate('Items Review')) ?>
+
+<?= $this->searchFilters() ?>
+
+ <div class="browse-controls">
+    <?= $this->pagination() ?>
+    <?php // echo $hyperlink($translate('Advanced search'), $this->url(null, ['action' => 'search'], ['query' => $this->params()->fromQuery()], true), ['class' => 'advanced-search']); ?>
+</div>
+
+<form method="post" id="batch-form" class="disable-unsaved-warning">
+
+<div id="page-actions">
+    <?php if ($createRight): ?>
+    <?= $hyperlink($translate('Add'), $this->url('admin/item-review-contracts', ['action' => 'add'], true), ['class' => 'button']) ?>
+    <?php endif; ?>
+    <?php if ($this->userIsAllowed('ItemsReview\Controller\Admin\SettingsController', 'edit')): ?>
+    <a href="<?= $this->url('admin/item-review-settings') ?>" class="button"><?= $translate('Configure') ?></a>
+    <?php endif; ?>
+</div>
+
+<?php $this->trigger('view.browse.before'); ?>
+<?php if (empty($contracts)): ?>
+<div class="no-resources">
+    <p><?= $translate('There are no contracts.') ?></p>
+</div>
+<?php $this->trigger('view.browse.after'); ?>
+
+<?php else: ?>
+<table class="tablesaw" data-tablesaw-mode="stack">
+    <thead>
+        <tr>
+            <th><?= $translate('Name') ?></th>
+            <th><?= $translate('Owner') ?></th>
+            <th><?= $translate('Created') ?></th>
+        </tr>
+    </thead>
+    <tbody>
+        <?php
+        foreach ($contracts as $contract):
+            $name = $contract->name();
+        ?>
+        <tr>
+            <td>
+                <a href="<?= $escape($contract->url('show')) ?>">
+                <span class="contracts-name<?= $contract->active() ? '' : ' contracts-deactivated' ?>" ><?= $name; ?></span>
+                </a>
+                <ul class="actions">
+                    <?php if ($contract->userIsAllowed('update')): ?>
+                    <li><a href="<?= $this->url('admin/item-review-contracts', ['action' => 'edit', 'id' => $contract->id()], true) ?>"
+                        class="o-icon-edit"
+                        aria-label="<?= $escape($translate('Edit name')) ?>"
+                        title="<?= $escape($translate('Edit name')) ?>"></a></li>
+                    <?php endif; ?>
+                    <?php if ($contract->userIsAllowed('delete')): ?>
+                    <li><a href="#"
+                        class="o-icon-delete sidebar-content"
+                        data-sidebar-content-url="<?= $escape($contract->url('delete-confirm')) ?>"
+                        aria-label="<?= $escape($translate('Delete')) ?>"
+                        title="<?= $escape($translate('Delete')) ?>"></a></li>
+                    <?php endif; ?>
+                    <li><a href="#"
+                        data-sidebar-content-url="<?= $escape($contract->url('show-details')) ?>"
+                        class="o-icon-more sidebar-content"
+                        aria-label="<?= $escape($translate('Details')) ?>"
+                        title="<?= $escape($translate('Details')) ?>"></a></li>
+                </ul>
+            </td>
+            <td>
+                <span class="role-label"><?= $contract->owner()->name() ?></span>
+            </td>
+            <td>
+                <?= print_r($contract->created()) ?>
+            </td>
+        </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>
+
+</form>
+
+<?php $this->trigger('view.browse.after'); ?>
+<div class="browse-controls">
+    <?= $this->pagination() ?>
+</div>
+
+<div class="sidebar">
+    <a href="#"
+        class="sidebar-close o-icon-close"
+        aria-label="<?= $escape($translate('Close')) ?>"
+        title="<?= $escape($translate('Close')) ?>"></a>
+    <div class="sidebar-content"></div>
+</div>
+
+<script>
+// Complete the batch delete form after confirmation.
+$('.sidebar').on('submit', '#batch-delete-confirm', function(e) {
+    var confirmForm = $(this);
+    if (confirmForm.hasClass('batch-delete-all')) {
+        confirmForm.append($('.batch-query').clone());
+    } else {
+        $('#batch-form').find('input:checked').each(function() {
+            confirmForm.append($(this).clone().attr('type', 'hidden'));
+        });
+    }
+});
+</script>
+<?php endif; ?>

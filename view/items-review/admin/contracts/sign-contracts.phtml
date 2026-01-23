@@ -1,0 +1,184 @@
+<?php
+$translate = $this->plugin('translate');
+$escape = $this->plugin('escapeHtml');
+$common = $this->ItemsReviewCommon();
+$form->prepare();
+$this->htmlElement('body')->appendAttribute('class', 'sign-contracts items configure');
+?>
+<?php echo $this->pageTitle($translate('Signing contracts Items')); ?>
+
+<?php echo $this->form()->openTag($form); ?>
+
+<?php foreach ($resources as $resource): ?>
+<input type="hidden" name="resource_ids[]" value="<?php echo $resource->id(); ?>">
+<?php endforeach; ?>
+<input type="hidden" name="query" value="<?php echo $this->escapeHtml(json_encode($query)); ?>">
+
+<div id="page-actions">
+    <input type="submit" name="sign_contracts" value="<?php echo $this->escapeHtml($translate('Submit')); ?>">
+</div>
+
+<?php echo $this->formCollectionElementGroups($form, false); ?>
+
+<?php if(!empty($result) && $data['actionsign'] == 'check'): ?>
+<fieldset>
+    <legend><?= $translate('Result checking') ?></legend>
+<?php if(!empty($result['needsign'])): ?>
+    <div class="field">
+        <div class="field-meta">
+            <label><?= $translate('Need signing') ?></label>
+        </div>
+        <div class="inputs">
+            <?= $this->hyperlink(number_format(count($result['needsign'])), $this->url('admin/default', ['controller' => 'item', 'action' => 'browse'], ['query' => ['id' => $result['needsign']]], true), ['target' => '_blank']) ?>
+        </div>
+    </div>
+<?php else: ?>
+    <div class="field">
+        <div class="inputs">
+            <?= $translate('No Items found that are required to sign the contract') ?>
+        </div>
+    </div>
+<?php endif; ?>
+<?php if(!empty($result['nctpl'])): ?>
+    <div class="field">
+        <div class="field-meta">
+            <label><?= $translate('Does not match the template') ?></label>
+        </div>
+        <div class="inputs">
+            <?= $this->hyperlink(number_format(count($result['nctpl'])), $this->url('admin/default', ['controller' => 'item', 'action' => 'browse'], ['query' => ['id' => $result['nctpl']]], true), ['target' => '_blank']) ?>
+        </div>
+    </div>
+<?php endif; ?>
+<?php if(!empty($result['contreconciliation'])): ?>
+    <div class="field">
+        <div class="field-meta">
+            <label><?= $translate('Reconciliation no correct') ?></label>
+        </div>
+        <div class="inputs">
+            <?= $this->hyperlink(number_format(count($result['contreconciliation'])), $this->url('admin/default', ['controller' => 'item', 'action' => 'browse'], ['query' => ['id' => $result['contreconciliation']]], true), ['target' => '_blank']) ?>
+        </div>
+    </div>
+<?php endif; ?>
+<?php if(!empty($result['nocontracts'])): ?>
+    <div class="field">
+        <div class="field-meta">
+            <label><?= $translate('Body of contract no correct') ?></label>
+        </div>
+        <div class="inputs">
+            <?= $this->hyperlink(number_format(count($result['nocontracts'])), $this->url('admin/default', ['controller' => 'item', 'action' => 'browse'], ['query' => ['id' => $result['nocontracts']]], true), ['target' => '_blank']) ?>
+        </div>
+    </div>
+<?php endif; ?>
+<?php if(!empty($result['propertyofcontsigned'])): ?>
+    <div class="field">
+        <div class="field-meta">
+            <label><?= $translate('Signer of contract no correct') ?></label>
+        </div>
+        <div class="inputs">
+            <?= $this->hyperlink(number_format(count($result['propertyofcontsigned'])), $this->url('admin/default', ['controller' => 'item', 'action' => 'browse'], ['query' => ['id' => $result['propertyofcontsigned']]], true), ['target' => '_blank']) ?>
+        </div>
+    </div>
+<?php endif; ?>
+<?php if(!empty($result['otherpropertyofcont'])): ?>
+    <div class="field">
+        <div class="field-meta">
+            <label><?= $translate('Other properties of contract no correct') ?></label>
+        </div>
+        <div class="inputs">
+            <?= $this->hyperlink(number_format(count($result['otherpropertyofcont'])), $this->url('admin/default', ['controller' => 'item', 'action' => 'browse'], ['query' => ['id' => $result['otherpropertyofcont']]], true), ['target' => '_blank']) ?>
+        </div>
+    </div>
+<?php endif; ?>
+</fieldset>
+<?php endif; ?>
+
+<?php if(!empty($result) && ($data['actionsign'] == 'all' || $data['actionsign'] == 'only')): ?>
+<fieldset>
+    <legend><?= $translate('Result signing') ?></legend>
+<?php if(!empty($result['doinjob'])): ?>
+    <div class="field">
+        <div class="field-meta">
+            <label><?= $translate('Signing Items in background jobs') ?></label>
+        </div>
+        <div class="inputs">
+            <?= $result['doinjob'] ?>
+        </div>
+    </div>
+    <div class="field">
+        <div class="field-meta">
+            <label><?= $translate('Count jobs') ?></label>
+        </div>
+        <div class="inputs">
+            <?= $result['countjob'] ?>
+        </div>
+    </div>
+<?php endif; ?>
+<?php if(!empty($result['signing']['succes'])): ?>
+    <div class="field">
+        <div class="field-meta">
+            <label><?= $translate('Succes signed') ?></label>
+        </div>
+        <div class="inputs">
+            <?= $this->hyperlink(number_format(count($result['signing']['succes'])), $this->url('admin/default', ['controller' => 'item', 'action' => 'browse'], ['query' => ['id' => $result['signing']['succes']]], true), ['target' => '_blank']) ?>
+        </div>
+    </div>
+<?php endif; ?>
+<?php if(!empty($result['signing']['fail'])): ?>
+    <div class="field">
+        <div class="field-meta">
+            <label><?= $translate('Signing fail') ?></label>
+        </div>
+        <div class="inputs">
+            <?= $this->hyperlink(number_format(count($result['signing']['fail'])), $this->url('admin/default', ['controller' => 'item', 'action' => 'browse'], ['query' => ['id' => $result['signing']['fail']]], true), ['target' => '_blank']) ?>
+        </div>
+    </div>
+<?php endif; ?>
+<?php if(!empty($result['signing']['noupdate'])): ?>
+    <div class="field">
+        <div class="field-meta">
+            <label><?= $translate('No signing') ?></label>
+        </div>
+        <div class="inputs">
+            <?= $this->hyperlink(number_format(count($result['signing']['noupdate'])), $this->url('admin/default', ['controller' => 'item', 'action' => 'browse'], ['query' => ['id' => $result['signing']['noupdate']]], true), ['target' => '_blank']) ?>
+        </div>
+    </div>
+<?php endif; ?>
+<?php if(!empty($result['signing']['metadataerror'])): ?>
+    <div class="field">
+        <div class="field-meta">
+            <label><?= $translate('Metadata have error') ?></label>
+        </div>
+        <div class="inputs">
+            <?= $this->hyperlink(number_format(count($result['signing']['metadataerror'])), $this->url('admin/default', ['controller' => 'item', 'action' => 'browse'], ['query' => ['id' => $result['signing']['metadataerror']]], true), ['target' => '_blank']) ?>
+        </div>
+    </div>
+<?php endif; ?>
+</fieldset>
+<?php endif; ?>
+
+<?php
+
+if($common->getConf('developing') && !empty($result)){
+    echo '<div><pre>';
+    print_r($result);
+    echo '</pre></div>';
+}
+
+?>
+
+<?php echo $this->form()->closeTag(); ?>
+
+<div class="sidebar always-open">
+    <h3><?php echo $translate('Items'); ?></h3>
+    <?php if ($resources): ?>
+    <p><?php echo sprintf($translate('You are wanted signing contracts the following %s items:'), count($resources)); ?></p>
+    <ul class="batch-selected">
+        <?php foreach ($resources as $resource): ?>
+        <li><?php echo $resource->link($resource->displayTitle(), null, ['target' => '_blank']); ?></li>
+        <?php endforeach; ?>
+    </ul>
+    <?php else: ?>
+    <p><?php echo sprintf($translate('You are wanted signing contracts for %s items.'), $this->hyperlink(number_format($count), $this->url('admin/default', ['controller' => 'item', 'action' => 'browse'], ['query' => $query], true), ['target' => '_blank'])); ?></p>
+    <?php endif; ?>
+</div>
+

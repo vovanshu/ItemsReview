@@ -1,0 +1,112 @@
+<?php
+/**
+ * @var \Laminas\View\Renderer\PhpRenderer $this
+ * @var \Group\Api\Representation\GroupRepresentation[] $groups
+ * @var \Omeka\Api\Representation\AbstractEntityRepresentation $resource
+ */
+
+$plugins = $this->getHelperPluginManager();
+$escape = $plugins->get('escapeHtml');
+$translate = $plugins->get('translate');
+$hyperlink = $plugins->get('hyperlink');
+$common = $this->ItemsReviewCommon();
+
+if($contracts):
+    if(!empty($resource)){
+        $contractValues = $common->getContractValues($resource);
+    }else{
+        $contractValues = Null;
+    }
+    $cc = count($contracts);
+    $c = 1;
+?>
+<style>
+.group .actions {
+    float: right;
+}
+</style>
+
+<fieldset id="contracts" class="section" aria-labelledby="contracts-label">
+    <input type="hidden" id="PropertiesValuesTIMESTAMP" name="PropertiesValuesTIMESTAMP" value='<?= date('U') ?>'></input>
+    <input type="hidden" id="PropertiesValuesDATE" name="PropertiesValuesDATE" value='<?= date("Y-m-d") ?>'></input>
+    <input type="hidden" id="PropertiesValuesTIME" name="PropertiesValuesTIME" value='<?= date("H:i:s") ?>'></input>
+<?php
+    foreach($contracts as $cont):
+
+        $disagree = '';
+        $agree = '';
+        $signed = Null;
+        $reconciliation_state = ' hidden';
+
+        // $contdata = [];
+        // if(!empty($cont['data'])){
+        //     // $contdata = json_decode($cont['data'], True, 1024000, JSON_UNESCAPED_UNICODE);
+        //     $contdata = $cont['data'];
+        // }
+
+        $required_inputs = [];
+        if(!empty($cont->data('required_inputs'))){
+            $required_inputs = $cont->data('required_inputs');
+        }
+
+        $requiredtitle = '';
+        if($cont->required() == 1){
+            $requiredtitle = '('.$translate('Required').')';
+        }
+?>
+<div id="contract" contid="cont-<?= $cont->id() ?>" class="contract">
+    <div id="template-wait-data" class="hidden">
+        <div class="alert-wait-data"><?= $translate('Wait data from form') ?></div>
+        <div id="cont-<?= $cont->id() ?>-needsdata" class="alert-list-wait-formdata"></div>
+    </div>
+    <input type="hidden" id="cont-<?= $cont->id() ?>-required" name="contract[<?= $cont->id() ?>][required]" value="<?= $cont->required() ?>"></input>
+    <input type="hidden" id="cont-<?= $cont->id() ?>-data" name="contract[<?= $cont->id() ?>][data]" value='<?= $common->getSavedData($contractValues, $cont->id(), True) ?>'></input>
+    <input type="hidden" id="cont-<?= $cont->id() ?>-need" name="contract[<?= $cont->id() ?>][need]" value='<?= json_encode($required_inputs, JSON_UNESCAPED_UNICODE) ?>'></input>
+    <input type="hidden" name="contract[<?= $cont->id() ?>][name]" value='<?= $cont->name() ?>'></input>
+    <div id="title" class="title"><?= $cont->name() ?></div>
+    <div id="original" class="hidden">
+        <?= $cont->content() ?>
+    </div>
+    <?php
+        $request_data_label = $translate('Request data');
+        if(!empty($content = $common->getValInContractByProp($contractValues, 'propertyofcontracts', $cont->id()))):
+            if(!empty($reconciliation = $common->getValInContractByProp($contractValues, 'propertyofcontreconciliation', $cont->id()))){
+                $reconciliation_state = '';
+                if($reconciliation == 'agree'){
+                    $agree = 'checked=checked';
+                }elseif($reconciliation == 'disagree'){
+                    $disagree = 'checked=checked';
+                }
+                $request_data_label = $translate('Reset');
+            }
+    ?>
+    <textarea id="contract_content" name="contract[<?= $cont->id() ?>][content]" class="hidden"><?= $content ?></textarea>
+    <div id="contract_content" class="contract_content">
+        <?= $content ?>
+    </div>
+    <?php else: ?>
+    <textarea id="contract_content" name="contract[<?= $cont->id() ?>][content]" class="hidden"></textarea>
+    <div id="contract_content" class="contract_content">
+        <div class="alert-wait-data"><?= $translate('Wait data from form') ?></div>
+        <div id="cont-<?= $cont->id() ?>-needsdata" class="alert-list-wait-formdata"><?= join(', ', $required_inputs) ?></div>
+    </div>
+    <?php endif; ?>
+    <div class="reconciliation-wrapper">
+        <label id="reconciliation" class="button<?= $reconciliation_state ?>" for="cont-<?= $cont->id() ?>-disagree" type="button" rel="cont-<?= $cont->id() ?>" value="disagree"><input id="cont-<?= $cont->id() ?>-disagree" type="radio" name="contract[<?= $cont->id() ?>][reconciliation]" value="disagree"<?= $disagree ?>></input><span><?= $translate('I disagree') ?></span></label>
+        <label id="reconciliation" class="button<?= $reconciliation_state ?>" for="cont-<?= $cont->id() ?>-agree" type="button" rel="cont-<?= $cont->id() ?>" value="agree"><input id="cont-<?= $cont->id() ?>-agree" type="radio" name="contract[<?= $cont->id() ?>][reconciliation]" value="agree"<?= $agree ?>></input><span><?= $translate('I agree') ?> <?= $requiredtitle ?></span></label>
+        <button id="request-data" type="button" class="button" rel="cont-<?= $cont->id() ?>"><?= $request_data_label ?></button>
+        <?php if(!empty($signer = $common->getValInContractByProp($contractValues, 'propertyofcontsigned', $cont->id()))): ?>
+        <input type="hidden" id="cont-<?= $cont->id() ?>-signed" name="contract[<?= $cont->id() ?>][signed]" value="<?= $signer ?>"></input>
+        <?= $hyperlink($translate('Signer').': '.$common->getUserEntry($signer)->getName(), $this->url('admin/id', ['controller' => 'user', 'action' => 'show', 'id' => $signer], true), ['class' => 'button', 'target' => '_blank']) ?>
+        <?php endif; ?>
+    </div>
+</div>
+<?php
+        if($cc > 1 && $c < $cc){
+            $c++;
+            echo '<hr/>';
+        }
+    endforeach;
+?>
+</fieldset>
+<?php endif; ?>

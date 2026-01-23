@@ -1,0 +1,32 @@
+<?php
+$translate = $this->plugin('translate');
+$escape = $this->plugin('escapeHtml');
+$this->htmlElement('body')->appendAttribute('class', 'edit items');
+?>
+
+<script type='text/javascript'>
+var valuesJson = <?php echo json_encode($resource->values()); ?>;
+</script>
+
+<?php echo $this->pageTitle($translate('Send Request'), 1, $translate('Items Review')); ?>
+
+<?php if ($this->wrapSidebar): ?>
+<div id="delete" class="sidebar">
+    <?php echo $this->hyperlink('', '#', ['class' => 'sidebar-close o-icon-close', 'title' => $translate('Close')]); ?>
+<?php endif; ?>
+    <div id="sidebar-confirm">
+        <h3><?php echo $translate('Send Request'); ?></h3>
+        <?php 
+        if(!empty($this->form)){
+            echo $this->form($this->form);
+        }else{
+            echo $translate('Require agree contract');
+            echo $resource->link('', 'edit', ['class' => 'o-icon-edit', 'title' => $translate('Edit'),]);
+        }
+        ?>
+    </div>
+<?php if ($this->wrapSidebar): ?>
+</div>
+<?php endif; ?>
+
+<?php echo $this->partial($this->partialPath); ?>

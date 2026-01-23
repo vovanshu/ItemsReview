@@ -1,0 +1,57 @@
+.contract{
+	
+}
+
+.contract .title{
+	text-align: center;
+    font-size: 200%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-bottom: black 1px dotted;
+}
+
+.contract .contract_content{
+	max-height: 400px;
+    overflow: auto;
+}
+
+.contract .reconciliation-wrapper{
+	align-items: stretch;
+    display: flex;
+    justify-content: space-evenly;
+	margin-top: 10px;
+	padding-top: 10px;
+    border-top: black 1px dotted;
+}
+
+.contract .reconciliation-wrapper .button{
+	width: 24%;
+	color: #ffffff;
+    background-color: #f0ad4e;
+    border-color: #eea236;
+	text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.2);
+    -webkit-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 1px 1px rgba(0, 0, 0, 0.075);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 1px 1px rgba(0, 0, 0, 0.075);
+}
+
+.contract .reconciliation-wrapper .button[value=agree]{
+	background-image: -webkit-gradient(linear, left 0%, left 100%, from(#5cb85c), to(#449d44));
+    background-image: -webkit-linear-gradient(top, #5cb85c, 0%, #449d44, 100%);
+    background-image: -moz-linear-gradient(top, #5cb85c 0%, #449d44 100%);
+    background-image: linear-gradient(to bottom, #5cb85c 0%, #449d44 100%);
+    background-repeat: repeat-x;
+    border-color: #419641;
+}
+
+.contract .reconciliation-wrapper .button[value=disagree]{
+	background-image: -webkit-gradient(linear, left 0%, left 100%, from(#166e16), to(#449d44));
+    background-image: -webkit-linear-gradient(top, #166e16, 0%, #449d44, 100%);
+    background-image: -moz-linear-gradient(top, #166e16 0%, #449d44 100%);
+    background-image: linear-gradient(to bottom, #166e16 0%, #449d44 100%);
+    background-repeat: repeat-x;
+    border-color: #419641;
+}
+
+.contract .reconciliation-wrapper .button input{
+	margin-right: 10px;
+}

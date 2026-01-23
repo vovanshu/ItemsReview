@@ -1,0 +1,64 @@
+<?php
+/**
+ * @var \Laminas\View\Renderer\PhpRenderer $this
+ * @var \Group\Api\Representation\GroupRepresentation $group
+ * @var \Omeka\Api\Representation\AbstractEntityRepresentation $resource
+ */
+
+$plugins = $this->getHelperPluginManager();
+$url = $plugins->get('url');
+$escape = $plugins->get('escapeHtml');
+$translate = $plugins->get('translate');
+$hyperlink = $plugins->get('hyperlink');
+
+$this->htmlElement('body')->appendAttribute('class', 'items show');
+?>
+
+<?= $this->pageTitle($resource->name(), 1, $translate('Contract')) ?>
+
+<?php $this->trigger('view.show.before') ?>
+
+<div class="contract-content">
+    <div class="value"><?= $resource->content() ?></div>
+</div>
+
+<div class="sidebar active">
+    <div class="meta-group">
+        <h4><?= $escape($translate('Name')) ?>: </h4>
+        <div class="value"><?= $escape($resource->name()) ?></div>
+    </div>
+    <div class="meta-group">
+        <h4><?= $escape($translate('Internal id')) ?>: </h4>
+        <div class="value"><?= $escape($resource->id()) ?></div>
+    </div>
+    <div class="meta-group">
+        <h4><?= $escape($translate('Created')) ?>: </h4>
+        <div class="value"><?= $resource->created() ?></div>
+    </div>
+    <div class="meta-group">
+        <h4><?= $escape($translate('Modified')) ?>: </h4>
+        <div class="value"><?= $resource->updated() ?></div>
+    </div>
+    <div class="meta-group">
+        <h4><?= $escape($translate('Owner')) ?>: </h4>
+        <div class="value"><?= $resource->owner()->name() ?></div>
+    </div>
+    <?php if(!empty($resource->listAudience())): ?>
+    <div class="meta-group">
+        <h4><?= $escape($translate('Audience')) ?>: </h4>
+        <?php foreach($resource->listAudience() as $rid => $rname): ?>
+        <div class="value"><?= $escape($translate($rname)) ?></div>
+        <?php endforeach; ?>
+    </div>
+    <?php endif; ?>
+    <?php $this->trigger('view.show.sidebar'); ?>
+</div>
+
+<div id="page-actions">
+    <?= $hyperlink($translate('Contracts'), $this->url('admin/item-review-contracts'), ['class' => 'button']) ?>
+    <?php if ($resource->userIsAllowed('update')): ?>
+    <?= $hyperlink($translate('Edit'), $this->url('admin/item-review-contracts', ['action' => 'edit', 'id' => $resource->id()], true), ['class' => 'button']) ?>
+    <?php endif; ?>
+</div>
+
+<?php $this->trigger('view.show.after') ?>

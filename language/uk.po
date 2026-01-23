@@ -1,0 +1,925 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: ItemsReview\n"
+"POT-Creation-Date: 2025-10-28 14:27+0200\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+"X-Domain: ItemsReview\n"
+"X-Generator: Poedit 3.6\n"
+
+#: modules/ItemsReview/config/module.config.php::249
+#, php-format
+msgid ""
+"The contributor sent a request to the %1$s for %2$s\n"
+"\n"
+"            Request for an Item: \"%3$s\"\n"
+"            %5$s\n"
+"\n"
+"            The owner of which is: \"%4$s\"\n"
+"            %6$s\n"
+"\n"
+"            Link to the list of the contributor's items\n"
+"            %7$s"
+msgstr ""
+"Депозитор відправив запит %1$s для %2$s\n"
+"\n"
+"            Запит для елементу: \"%3$s\"\n"
+"            %5$s\n"
+"\n"
+"            Власник якого є: \"%4$s\"\n"
+"            %6$s\n"
+"\n"
+"            Посилання на перелік елементів депозитора\n"
+"            %7$s"
+
+#: modules/ItemsReview/config/module.config.php::259
+#, php-format
+msgid ""
+"The reviewer responded on the %1$s, namely %2$s\n"
+"\n"
+"            Reviewer is: %8$s\n"
+"            %9$s\n"
+"\n"
+"            Response for item: \"%3$s\"\n"
+"            %5$s\n"
+"\n"
+"            The owner of which is: \"%4$s\"\n"
+"            %6$s\n"
+"\n"
+"            Link to the list of the contributor's items\n"
+"            %7$s"
+msgstr ""
+"Рецензент відповів на %1$s, а саме %2$s\n"
+"\n"
+"            Рецензент: %8$s\n"
+"            %9$s\n"
+"\n"
+"            Відповідь для елементу: \"%3$s\"\n"
+"            %5$s\n"
+"\n"
+"            Власник якого є: \"%4$s\"\n"
+"            %6$s\n"
+"\n"
+"            Посилання на перелік елементів депозитора\n"
+"            %7$s"
+
+#: modules/ItemsReview/Common.php:1649
+#: modules/ItemsReview/config/module.config.php:464
+msgid "agree"
+msgstr "Погоджено"
+
+#: modules/ItemsReview/config/module.config.php:23
+#: modules/ItemsReview/view/items-review/admin/settings/edit.phtml:18
+msgid "Update Doctrine"
+msgstr "Оновити Doctrine"
+
+#: modules/ItemsReview/config/module.config.php:24
+#: modules/ItemsReview/view/items-review/admin/settings/backuping.phtml:18
+msgid "Backups"
+msgstr "Резервні копії"
+
+#: modules/ItemsReview/config/module.config.php:25
+msgid "Approve"
+msgstr "Схвалення"
+
+#: modules/ItemsReview/config/module.config.php:26
+msgid "Reject"
+msgstr "Відмова"
+
+#: modules/ItemsReview/config/module.config.php:27
+msgid "Request"
+msgstr "Запит"
+
+#: modules/ItemsReview/config/module.config.php:28
+msgid "Response"
+msgstr "Відоповідь"
+
+#: modules/ItemsReview/config/module.config.php:29
+msgid "Browse contracts"
+msgstr "Перегляд договорів"
+
+#: modules/ItemsReview/config/module.config.php:30
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:239
+msgid "Show contracts"
+msgstr "Показати договора"
+
+#: modules/ItemsReview/config/module.config.php:31
+msgid "Add contracts"
+msgstr "Додати договора"
+
+#: modules/ItemsReview/config/module.config.php:32
+msgid "Delete contracts"
+msgstr "Видалити договори"
+
+#: modules/ItemsReview/config/module.config.php:33
+msgid "Edit contracts"
+msgstr "Редагувати договора"
+
+#: modules/ItemsReview/config/module.config.php:34
+msgid "Sign contracts"
+msgstr "Підписання договорів"
+
+#: modules/ItemsReview/config/module.config.php:35
+msgid "Batch Actions"
+msgstr "Пакетні дії"
+
+#: modules/ItemsReview/config/module.config.php:236
+#: modules/ItemsReview/view/items-review/admin/contracts/add.phtml:12
+#: modules/ItemsReview/view/items-review/admin/contracts/browse.phtml:26
+#: modules/ItemsReview/view/items-review/admin/contracts/edit.phtml:12
+#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:39
+#: modules/ItemsReview/view/items-review/admin/queries/send-request.phtml:11
+#: modules/ItemsReview/view/items-review/admin/settings/backuping.phtml:14
+#: modules/ItemsReview/view/items-review/admin/settings/backups.phtml:15
+#: modules/ItemsReview/view/items-review/admin/settings/edit.phtml:12
+msgid "Items Review"
+msgstr "Рецензування елементів"
+
+#: modules/ItemsReview/config/module.config.php:243
+#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:39
+msgid "Queries"
+msgstr "Черга"
+
+#: modules/ItemsReview/config/module.config.php:250
+#: modules/ItemsReview/view/items-review/admin/contracts/browse.phtml:26
+#: modules/ItemsReview/view/items-review/admin/contracts/show.phtml:58
+#: modules/ItemsReview/view/omeka/admin/item/form.phtml:16
+msgid "Contracts"
+msgstr "Договори"
+
+#: modules/ItemsReview/config/module.config.php:373
+#, php-format
+msgid "Contract \"%s\" was \"%s\" by user \"%s\" in \"%s\""
+msgstr "Договір \"%s\" був \"%s\" користувачем \"%s\" о \"%s\""
+
+#: modules/ItemsReview/config/module.config.php:404
+msgid "Imitate"
+msgstr "Наслідувати"
+
+#: modules/ItemsReview/config/module.config.php:410
+msgid "Only in the form"
+msgstr "Тільки у формі"
+
+#: modules/ItemsReview/config/module.config.php:413
+msgid "Everywhere"
+msgstr "Всюди"
+
+#: modules/ItemsReview/config/module.config.php:418
+msgid "On request the reviewing"
+msgstr "На запит рецензування"
+
+#: modules/ItemsReview/config/module.config.php:419
+#: modules/ItemsReview/config/module.config.php:449
+msgid "On the reviewing"
+msgstr "На рецензуванні"
+
+#: modules/ItemsReview/config/module.config.php:420
+msgid "If public"
+msgstr "Якщо опубліковано"
+
+#: modules/ItemsReview/config/module.config.php:424
+msgid "If not set audience"
+msgstr "Якщо аудиторія не встановлена"
+
+#: modules/ItemsReview/config/module.config.php:429
+msgid "Reviewing the item"
+msgstr "Рецензування елементу"
+
+#: modules/ItemsReview/config/module.config.php:430
+msgid "Repeat reviewing the item"
+msgstr "Повторне рецензування елементу"
+
+#: modules/ItemsReview/config/module.config.php:432
+msgid "Delete item"
+msgstr "Видалити елемент"
+
+#: modules/ItemsReview/config/module.config.php:433
+msgid "To correct data"
+msgstr "На виправлення даних"
+
+#: modules/ItemsReview/config/module.config.php:437
+#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:128
+#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:129
+msgid "Approve item"
+msgstr "Схвалення елементу"
+
+#: modules/ItemsReview/config/module.config.php:438
+msgid "Approved item"
+msgstr "Елемент схвалено"
+
+#: modules/ItemsReview/config/module.config.php:439
+msgid "Send item to revision"
+msgstr "Відправлено на допрацювання"
+
+#: modules/ItemsReview/config/module.config.php:440
+#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:123
+#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:124
+msgid "Sent item to revision"
+msgstr "Відправити на допрацювання"
+
+#: modules/ItemsReview/config/module.config.php:441
+msgid "Approve edit"
+msgstr "Одобрення редагування"
+
+#: modules/ItemsReview/config/module.config.php:442
+msgid "Approved edit"
+msgstr "Редагування схвалено"
+
+#: modules/ItemsReview/config/module.config.php:443
+msgid "Reject edit"
+msgstr "Відмовити редагувити"
+
+#: modules/ItemsReview/config/module.config.php:444
+msgid "Rejected edit"
+msgstr "У редагуванні відмовлено"
+
+#: modules/ItemsReview/config/module.config.php:445
+msgid "Approve delete"
+msgstr "Схвалити видалення"
+
+#: modules/ItemsReview/config/module.config.php:446
+msgid "Approved delete"
+msgstr "Видалення схвалено"
+
+#: modules/ItemsReview/config/module.config.php:447
+msgid "Reject delete"
+msgstr "Відмовити видаленню"
+
+#: modules/ItemsReview/config/module.config.php:448
+msgid "Rejected delete"
+msgstr "Видалення відмовлено"
+
+#: modules/ItemsReview/config/module.config.php:450
+msgid "On the editing"
+msgstr "На редагуванні"
+
+#: modules/ItemsReview/config/module.config.php:455
+msgid "Take for reviewing"
+msgstr "Взяти на рецензування"
+
+#: modules/ItemsReview/config/module.config.php:456
+msgid "Take for editing"
+msgstr "Взяти на редагування"
+
+#: modules/ItemsReview/config/module.config.php:457
+#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:116
+#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:117
+msgid "Request for clarification"
+msgstr "Запит на роз'яснення"
+
+#: modules/ItemsReview/config/module.config.php:458
+msgid "Release the reviewing"
+msgstr "Відпустіть рецензування"
+
+#: modules/ItemsReview/config/module.config.php:459
+msgid "Send for revision"
+msgstr "Відправити на доопрацювання"
+
+#: modules/ItemsReview/config/module.config.php:460
+msgid "Item was updated"
+msgstr "Елемент був оновлено"
+
+#: modules/ItemsReview/config/module.config.php:465
+msgid "disagree"
+msgstr "Відхилено"
+
+#: modules/ItemsReview/src/Api/Adapter/ContractsAdapter.php:219
+#, php-format
+msgid "The name \"%s\" is already taken."
+msgstr "Ім'я \"%s\" уже зайнято."
+
+#: modules/ItemsReview/src/Controller/Admin/ContractsController.php:188
+msgid "Contract successfully deleted."
+msgstr "Договір успішно видалено."
+
+#: modules/ItemsReview/src/Controller/Admin/QueriesController.php:209
+msgid "Request for"
+msgstr "Запит на"
+
+#: modules/ItemsReview/src/Controller/Admin/QueriesController.php:217
+msgid "Select reason…"
+msgstr "Вибрати причину…"
+
+#: modules/ItemsReview/src/Controller/Admin/QueriesController.php:226
+msgid "Message (as needed)"
+msgstr "Повідомлення (якщо потрібно)"
+
+#: modules/ItemsReview/src/Controller/Admin/QueriesController.php:234
+msgid "Enter reason…"
+msgstr "Введіть причину…"
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:82
+msgid "Reviewers"
+msgstr "Рецензенти"
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:91
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:126
+msgid "Select roles…"
+msgstr "Вибрати ролі…"
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:100
+msgid "List contributors is"
+msgstr "Перелік вкладників є"
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:102
+msgid "Specify below"
+msgstr "Вкажіть нижче"
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:117
+msgid "List contributors (excludes)"
+msgstr "Список вкладників (винятків)"
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:135
+msgid "Sending mail notification"
+msgstr "Надсилання поштового сповіщення"
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:148
+msgid "Deny items edit for contributors"
+msgstr "Заборонити редагування елементів для вкладників"
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:162
+msgid "Save date created Item"
+msgstr "Збереження часової мітки створення Елементу"
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:163
+msgid "Select property for save date Item when was created."
+msgstr ""
+"Виберіть властивість для збереження часової мітки коли Елемент був створений."
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:177
+msgid "Save date updated Item"
+msgstr "Збереження часової мітки редагування Елементу"
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:178
+msgid "Select property for save date Item when was updated."
+msgstr ""
+"Виберіть властивість для збереження часової мітки коли Елемент був змінений."
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:192
+msgid "Save date available Item"
+msgstr "Збереження часової мітки доступності Елементу"
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:193
+msgid "Select property for save date Item when was available."
+msgstr ""
+"Виберіть властивість для збереження часової мітки коли Елемент став "
+"доступним."
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:207
+msgid "Save date submitted Item"
+msgstr "Збереження часової мітки подання Елементу"
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:208
+msgid "Select property for save date Item when was submitted."
+msgstr ""
+"Виберіть властивість для збереження часової мітки коли Елемент був поданий."
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:222
+msgid "Save date accepted Item"
+msgstr "Збереження часової мітки прийняття Елементу"
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:223
+msgid "Select property for save date Item when was accepted."
+msgstr ""
+"Виберіть властивість для збереження часової мітки коли Елемент був прийнятий."
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:252
+msgid "Required contracts from reviewers"
+msgstr "Обов'язкові договора  для рецензентів"
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:266
+msgid "Defaults contracts for reviewers"
+msgstr "Договора за замовчуванням для рецензентів"
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:275
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:307
+msgid "Select contracts…"
+msgstr "Вибрати договори…"
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:284
+msgid "Required contracts from contributors"
+msgstr "Необхідні договори від вкладників"
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:298
+msgid "Defaults contracts for contributors"
+msgstr "Договора за замовчуванням для вкладників"
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:316
+msgid "Use default contracts"
+msgstr "Використовуйте контракти за замовчуванням"
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:331
+#: modules/ItemsReview/src/Form/SignContractsForm.php:177
+msgid "Template for contract annotations"
+msgstr "Шаблон для анотацій договору"
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:354
+#: modules/ItemsReview/src/Form/SignContractsForm.php:201
+msgid "Property for save general info of contracts"
+msgstr "Властивість для збереження загальної інформації по договору"
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:355
+#: modules/ItemsReview/src/Form/SignContractsForm.php:202
+msgid "Select property for save general info of contracts."
+msgstr "Виберіть властивість для збереження загальної інформації по договору."
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:369
+#: modules/ItemsReview/src/Form/SignContractsForm.php:218
+msgid "Property for save of contracts"
+msgstr "Властивість для збереження договору"
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:370
+#: modules/ItemsReview/src/Form/SignContractsForm.php:219
+msgid "Select property for save of contracts."
+msgstr "Виберіть властивість для збереження договору."
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:384
+#: modules/ItemsReview/src/Form/SignContractsForm.php:234
+msgid "Property for save timestamp of contracts"
+msgstr "Властивість для збереження часової мітки договору"
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:385
+#: modules/ItemsReview/src/Form/SignContractsForm.php:235
+msgid "Select property for save timestamp of contracts."
+msgstr "Виберіть властивість для збереження часової мітки договору."
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:399
+#: modules/ItemsReview/src/Form/SignContractsForm.php:250
+msgid "Property for save of contract reconciliation"
+msgstr "Властивість для збереження погодження договору"
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:400
+#: modules/ItemsReview/src/Form/SignContractsForm.php:251
+msgid "Select property for save of contract reconciliation."
+msgstr "Виберіть властивість для збереження погодження договору."
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:414
+#: modules/ItemsReview/src/Form/SignContractsForm.php:266
+msgid "Property for save of contract required"
+msgstr "Властивість для збереження що договір обов'язковий"
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:415
+#: modules/ItemsReview/src/Form/SignContractsForm.php:267
+msgid "Select property for save of contract required."
+msgstr "Виберіть властивість для збереження що договір обов'язковий."
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:429
+#: modules/ItemsReview/src/Form/SignContractsForm.php:282
+msgid "Property for save of contract data"
+msgstr "Властивість для збереження даних договору"
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:430
+#: modules/ItemsReview/src/Form/SignContractsForm.php:283
+msgid "Select property for save of contract data."
+msgstr "Виберіть властивість для збереження даних договору."
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:444
+#: modules/ItemsReview/src/Form/SignContractsForm.php:298
+msgid "Property for save of contract need"
+msgstr ""
+"В\n"
+"ластивість для збереження що потрібно для договору"
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:445
+#: modules/ItemsReview/src/Form/SignContractsForm.php:299
+msgid "Select property for save of contract need."
+msgstr "Виберіть властивість для збереження що потрібно для договору."
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:460
+#: modules/ItemsReview/src/Form/SignContractsForm.php:315
+msgid "Property for save of contract name"
+msgstr "Властивість для збереження назви договору"
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:461
+#: modules/ItemsReview/src/Form/SignContractsForm.php:316
+msgid "Select property for save of contract name."
+msgstr "Виберіть властивість для збереження назви договору."
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:475
+#: modules/ItemsReview/src/Form/SignContractsForm.php:331
+msgid "Property for save of contract signer"
+msgstr "Властивість для збереження хто підписав договір"
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:476
+#: modules/ItemsReview/src/Form/SignContractsForm.php:332
+msgid "Select property for save of contract signer."
+msgstr "Виберіть властивість для збереження хто підписав договір."
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:490
+#: modules/ItemsReview/src/Form/SignContractsForm.php:347
+#: modules/ItemsReview/src/Form/SignContractsForm.php:363
+msgid "Property for save of contract conforms"
+msgstr "Властивість для збереження відповідності договір"
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:491
+#: modules/ItemsReview/src/Form/SignContractsForm.php:348
+#: modules/ItemsReview/src/Form/SignContractsForm.php:364
+msgid "Select property for save of contract conforms."
+msgstr "Виберіть властивість для збереження відповідності договір."
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:559
+msgid "Restore successfully."
+msgstr "Відновлення успішне."
+
+#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:598
+msgid "File backup successfully deleted."
+msgstr "Файл резервної копії успішно видалено."
+
+#: modules/ItemsReview/src/Form/SignContractsForm.php:39
+msgid "Signing contracts"
+msgstr "Підписання договорів"
+
+#: modules/ItemsReview/src/Form/SignContractsForm.php:57
+#, fuzzy
+#| msgid "No signing"
+msgid "Do signing"
+msgstr "Не підписано"
+
+#: modules/ItemsReview/src/Form/SignContractsForm.php:87
+msgid "Defaults contracts for signing"
+msgstr "Договора за замовчуванням для підписання"
+
+#: modules/ItemsReview/src/Form/SignContractsForm.php:104
+msgid "Sign as Owner"
+msgstr "Підписати як Власник"
+
+#: modules/ItemsReview/src/Form/SignContractsForm.php:117
+msgid "Sign contracts assigned for owners"
+msgstr ""
+
+#: modules/ItemsReview/src/Form/SignContractsForm.php:130
+msgid "Items will be public"
+msgstr ""
+
+#: modules/ItemsReview/src/Form/SignContractsForm.php:131
+msgid ""
+"If checked, the items will be publicly accessible, if not, they will not be "
+"changed."
+msgstr ""
+
+#: modules/ItemsReview/src/Form/SignContractsForm.php:144
+msgid "Action if metada no exists"
+msgstr ""
+
+#: modules/ItemsReview/src/Form/SignContractsForm.php:161
+msgid "Sining timestamp"
+msgstr "Часова мітка підписання"
+
+#: modules/ItemsReview/src/Form/SignContractsForm.php:162
+msgid "Select property for timestamp of contracts."
+msgstr "Виберіть властивість для часової мітки договорів."
+
+#: modules/ItemsReview/src/Job/DoSignContracts.php:31
+#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:25
+msgid "Result checking"
+msgstr "Результат перевірки"
+
+#: modules/ItemsReview/src/Job/DoSignContracts.php:33
+#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:29
+msgid "Need signing"
+msgstr "Потрібно підписання"
+
+#: modules/ItemsReview/src/Job/DoSignContracts.php:35
+#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:38
+msgid "No Items found that are required to sign the contract"
+msgstr "Елементів не занайдено які б потребували підписання договору"
+
+#: modules/ItemsReview/src/Job/DoSignContracts.php:38
+#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:45
+msgid "Does not match the template"
+msgstr ""
+
+#: modules/ItemsReview/src/Job/DoSignContracts.php:41
+#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:55
+msgid "Reconciliation no correct"
+msgstr "Помилка Погодження"
+
+#: modules/ItemsReview/src/Job/DoSignContracts.php:44
+#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:65
+msgid "Body of contract no correct"
+msgstr ""
+
+#: modules/ItemsReview/src/Job/DoSignContracts.php:47
+#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:75
+msgid "Signer of contract no correct"
+msgstr "Помилка Підписанта договору"
+
+#: modules/ItemsReview/src/Job/DoSignContracts.php:50
+#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:85
+msgid "Other properties of contract no correct"
+msgstr "Помилка в інших властивостях договору"
+
+#: modules/ItemsReview/src/Job/DoSignContracts.php:54
+#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:97
+msgid "Result signing"
+msgstr ""
+
+#: modules/ItemsReview/src/Job/DoSignContracts.php:56
+#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:119
+msgid "Succes signed"
+msgstr "Успішно підписано"
+
+#: modules/ItemsReview/src/Job/DoSignContracts.php:59
+#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:129
+msgid "Signing fail"
+msgstr "Помилка підписання"
+
+#: modules/ItemsReview/src/Job/DoSignContracts.php:62
+#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:139
+msgid "No signing"
+msgstr "Не підписано"
+
+#: modules/ItemsReview/src/Job/DoSignContracts.php:65
+#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:149
+msgid "Metadata have error"
+msgstr "Метадані мають помилку"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/add.phtml:12
+msgid "New contract"
+msgstr "Новий договір"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/browse.phtml:49
+msgid "There are no contracts."
+msgstr "Договорів немає."
+
+#: modules/ItemsReview/view/items-review/admin/contracts/browse.phtml:76
+#: modules/ItemsReview/view/items-review/admin/contracts/browse.phtml:77
+msgid "Edit name"
+msgstr "Редагувати ім'я"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/contracts-resource.phtml:59
+#: modules/ItemsReview/view/items-review/admin/contracts/contracts-resource.phtml:90
+msgid "Wait data from form"
+msgstr "Очікуються дані з форми"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/contracts-resource.phtml:71
+msgid "Request data"
+msgstr "Зміст запиту"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/contracts-resource.phtml:95
+msgid "I disagree"
+msgstr "Я не згодний"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/contracts-resource.phtml:96
+msgid "I agree"
+msgstr "Я згодний"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/contracts-resource.phtml:100
+msgid "Signer"
+msgstr "Підписант"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/edit.phtml:12
+msgid "Edit contract"
+msgstr "Редагуввати договр"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/edit.phtml:26
+msgid "Required inputs"
+msgstr "Необхідні вхідні дані"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:23
+msgid "Add auto-text from Properties"
+msgstr "Додати авто-текст з Властивостей"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:28
+msgid "Time"
+msgstr "Час"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:29
+msgid "TimeStamp"
+msgstr "Часова мітка"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:36
+msgid "Titles"
+msgstr "Заголовки"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:37
+msgid "1st Title"
+msgstr "1й Заголовок"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:38
+msgid "2nd Title"
+msgstr "2й Заголовок"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:39
+msgid "3th Title"
+msgstr "3й Заголовок"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:42
+msgid "Creators"
+msgstr "Автори"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:43
+msgid "1st Creator"
+msgstr "1й Автор"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:44
+msgid "2nd Creator"
+msgstr "2й Автор"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:45
+msgid "3th Creator"
+msgstr "3й Автор"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:48
+msgid "Issueds"
+msgstr "Дати видання"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:49
+msgid "1st Issued"
+msgstr "1а Дата видання"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:50
+msgid "2nd Issued"
+msgstr "2а Дата видання"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:51
+msgid "3th Issued"
+msgstr "2я Дата видання"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:54
+msgid "Publishers"
+msgstr "Видавництва"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:55
+msgid "1st Publisher"
+msgstr "1е Видавництво"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:56
+msgid "2nd Publisher"
+msgstr "2е Видавництво"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:57
+msgid "3th Publisher"
+msgstr "3є Видавництво"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/show-details.phtml:16
+#: modules/ItemsReview/view/items-review/admin/contracts/show.phtml:31
+msgid "Internal id"
+msgstr "ID запису"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/show.phtml:17
+msgid "Contract"
+msgstr "Договір"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:8
+msgid "Signing contracts Items"
+msgstr "Підписання договорів Елементів"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:101
+msgid "Signing Items in background jobs"
+msgstr "Підписання Елементів у фоновоивих завданнях"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:109
+msgid "Count jobs"
+msgstr "Кількість завдань"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:174
+#, php-format
+msgid "You are wanted signing contracts the following %s items:"
+msgstr "Ви бажаєте підписання договорів для наступних %s Елементів:"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:181
+#, php-format
+msgid "You are wanted signing contracts for %s items."
+msgstr "Ви бажаєте підписання договорів для %s Елементів."
+
+#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:23
+#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:72
+#: modules/ItemsReview/view/omeka/admin/item/show-status.phtml:21
+msgid "Message"
+msgstr "Повідомлення"
+
+#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:27
+#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:77
+#: modules/ItemsReview/view/omeka/admin/item/show-status.phtml:17
+msgid "Timestamp"
+msgstr "Часова мітка"
+
+#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:60
+msgid "There are no queries."
+msgstr "Запитів немає."
+
+#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:97
+#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:98
+msgid "Release review"
+msgstr "Звільнити рецензування"
+
+#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:104
+#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:105
+msgid "Take for review"
+msgstr "Взяти на рецензування"
+
+#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:111
+#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:112
+msgid "Take for edit"
+msgstr "Взяти на редагування"
+
+#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:135
+#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:136
+msgid "Reject actions"
+msgstr "Відхилити дії"
+
+#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:140
+#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:141
+msgid "Approve actions"
+msgstr "Схвалити дії"
+
+#: modules/ItemsReview/view/items-review/admin/queries/onreview.phtml:9
+#: modules/ItemsReview/view/items-review/admin/queries/request-confirm.phtml:10
+#: modules/ItemsReview/view/items-review/admin/queries/send-request.phtml:11
+#: modules/ItemsReview/view/items-review/admin/queries/send-request.phtml:18
+#: modules/ItemsReview/view/omeka/admin/item/browse.phtml:87
+#: modules/ItemsReview/view/omeka/admin/media/browse.phtml:72
+msgid "Send Request"
+msgstr "Надіслати запит"
+
+#: modules/ItemsReview/view/items-review/admin/queries/onreview.phtml:11
+msgid "Your request is being processed, please wait."
+msgstr "Ваш запит обробляється, зачекайте."
+
+#: modules/ItemsReview/view/items-review/admin/queries/request-confirm.phtml:15
+#: modules/ItemsReview/view/items-review/admin/queries/send-request.phtml:23
+msgid "Require agree contract"
+msgstr "Вимагається погодження договору"
+
+#: modules/ItemsReview/view/items-review/admin/queries/response-message.phtml:16
+msgid "Anwer"
+msgstr "Відповідь"
+
+#: modules/ItemsReview/view/items-review/admin/settings/backuping.phtml:14
+#: modules/ItemsReview/view/items-review/admin/settings/backups.phtml:15
+#: modules/ItemsReview/view/items-review/admin/settings/edit.phtml:16
+msgid "Backup"
+msgstr "Резервна копія"
+
+#: modules/ItemsReview/view/items-review/admin/settings/backups.phtml:25
+msgid "Backups file no found."
+msgstr "Резервні копії не знайдено."
+
+#: modules/ItemsReview/view/items-review/admin/settings/backups.phtml:33
+msgid "Actions"
+msgstr "Дії"
+
+#: modules/ItemsReview/view/items-review/admin/settings/details.phtml:5
+msgid "Details backup"
+msgstr "Деталі про резервну копію"
+
+#: modules/ItemsReview/view/items-review/admin/settings/details.phtml:6
+#, php-format
+msgid "File %s backup content"
+msgstr "Вміст файлу %s резервної копії"
+
+#: modules/ItemsReview/view/items-review/admin/settings/restore-confirm.phtml:3
+msgid "Confirm restore"
+msgstr "Підтвердити відновлення"
+
+#: modules/ItemsReview/view/omeka/admin/item/browse.phtml:41
+msgid "Sign contracts selected"
+msgstr "Підписати вибрані"
+
+#: modules/ItemsReview/view/omeka/admin/item/browse.phtml:42
+msgid "Sign contracts all"
+msgstr "Підписати всі"
+
+#: modules/ItemsReview/view/omeka/admin/item/form.phtml:68
+msgid "Send to review"
+msgstr "Відправити на рецензування"
+
+#: modules/ItemsReview/view/omeka/admin/item/show-status.phtml:15
+msgid "Item status"
+msgstr "Статус елементу"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/contracts-resource.phtml:92
+msgid "Request data and reset reconciliation"
+msgstr "Запит даних та скидання погодження"
+
+#: modules/ItemsReview/view/items-review/admin/contracts/contracts-resource.phtml:96
+msgid "Signed the contract"
+msgstr "Підписав договір"
+
+#: modules/ItemsReview/view/omeka/admin/item/browse.phtml:23
+#: modules/ItemsReview/view/omeka/admin/item-set/browse.phtml:24
+#: modules/ItemsReview/view/omeka/admin/media/browse.phtml:22
+msgid "Show only mine"
+msgstr "Показати тільки мої"
+
+#: modules/ItemsReview/view/omeka/admin/item/browse.phtml:25
+#: modules/ItemsReview/view/omeka/admin/item-set/browse.phtml:26
+#: modules/ItemsReview/view/omeka/admin/media/browse.phtml:24
+msgid "Show all"
+msgstr "Показати всі"
+
+#~ msgid "Sent for revisio"
+#~ msgstr "Відправлено на допрацювання"
+
+#~ msgid "Apply for other but set exclude (reviewers always excluded)"
+#~ msgstr ""
+#~ "Застосовувати на інших, але встановити винятки (рецензенти завжди у "
+#~ "винятках)"

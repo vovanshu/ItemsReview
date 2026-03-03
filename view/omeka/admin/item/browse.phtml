@@ -70,7 +70,7 @@ $params = $this->params()->fromQuery();
         <?php foreach ($items as $item): ?>
         <tr>
             <td>
-                <?php if ($this->userIsAllowed('Omeka\Api\Adapter\ItemAdapter', 'batch_update') && ($common->isAllowed('update', $item) || $common->isAllowed('delete', $item))): ?>
+                <?php if ($this->userIsAllowed('Omeka\Api\Adapter\ItemAdapter', 'batch_update') && ($common->isAllowed($item, 'update') || $common->isAllowed($item, 'delete'))): ?>
                 <input type="checkbox" name="resource_ids[]" value="<?php echo $item->id(); ?>" aria-label="<?php echo $translate('Select item'); ?>">
                 <?php endif; ?>
                 <?php echo $item->linkPretty(); ?>
@@ -87,13 +87,13 @@ $params = $this->params()->fromQuery();
                         'title' => $translate('Send Request'),
                     ]) ?></li>
                     <?php endif; ?>
-                    <?php if ($common->isAllowed('update', $item)): ?>
+                    <?php if ($common->isAllowed($item, 'update')): ?>
                     <li><?php echo $item->link('', 'edit', [
                         'class' => 'o-icon-edit',
                         'title' => $translate('Edit'),
                     ]); ?></li>
                     <?php endif; ?>
-                    <?php if ($common->isAllowed('delete', $item)): ?>
+                    <?php if ($common->isAllowed($item, 'delete')): ?>
                     <li><?php echo $this->hyperlink('', '#', [
                         'data-sidebar-selector' => '#sidebar',
                         'data-sidebar-content-url' => $item->url('delete-confirm'),

@@ -71,13 +71,13 @@ $this->htmlElement('body')->appendAttribute('class', 'media browse');
                         'class' => 'o-icon- fa-clipboard-check sidebar-content',
                         'title' => $translate('Send Request'),
                     ]) ?></li>
-                    <?php if ($media->userIsAllowed('update') && $common->isMediaAllowed($media)): ?>
+                    <?php if ($common->isMediaAllowed($media, 'update')): ?>
                     <li><?php echo $media->link('', 'edit', [
                         'class' => 'o-icon-edit',
                         'title' => $translate('Edit'),
                     ]); ?></li>
                     <?php endif; ?>
-                    <?php if ($media->userIsAllowed('delete') && $common->isMediaAllowed($media)): ?>
+                    <?php if ($common->isMediaAllowed($media, 'delete')): ?>
                     <li><?php echo $this->hyperlink('', '#', [
                         'data-sidebar-selector' => '#sidebar',
                         'data-sidebar-content-url' => $media->url('delete-confirm'),

@@ -11,7 +11,7 @@ namespace ItemsReview;
 // use Omeka\Api\Representation\AbstractEntityRepresentation;
 // use Omeka\Entity\AbstractEntity;
 use Omeka\Entity\Value;
-// use Omeka\Permissions\Acl;
+use Omeka\Permissions\Acl;
 // use Omeka\Api\Request;
 use Omeka\Api\Response;
 // use Interop\Container\ContainerInterface;
@@ -460,12 +460,15 @@ trait Common
 
     }
 
-    public function isAllowed($action, $item)
+    public function isAllowed($item, $action)
     {
 
         $status = $this->getStatus($item);
         $denyedit = $this->getSets('denyeditforcontributors');
-        if($item->userIsAllowed($action)){
+        if($this->roleIsReviewer() && $media->userIsAllowed($action) || $this->getRoleCurentUser() == Acl::ROLE_GLOBAL_ADMIN){
+            return True;
+
+        }elseif($item->userIsAllowed($action)){
             if($this->roleIsContributor()){
                 if($item->isPublic() && $denyedit !== 'never'){
                     return False;
@@ -504,12 +507,15 @@ trait Common
 
     }
 
-    public function isMediaAllowed($media)
+    public function isMediaAllowed($media, $action = 'update')
     {
 
         $status = $this->getStatus($media->item(), True);
         $denyedit = $this->getSets('denyeditforcontributors');
-        if($this->roleIsContributor()){
+
+        if($this->roleIsReviewer() && $media->userIsAllowed($action) || $this->getRoleCurentUser() == Acl::ROLE_GLOBAL_ADMIN){
+            return True;
+        }elseif($this->roleIsContributor()){
             if($denyedit == 'never'){
                 return True;
             }elseif(!empty($status) && !$status['is_public'] && $denyedit = 'ifpublic'){

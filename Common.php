@@ -465,7 +465,7 @@ trait Common
 
         $status = $this->getStatus($item);
         $denyedit = $this->getSets('denyeditforcontributors');
-        if($this->roleIsReviewer() && $media->userIsAllowed($action) || $this->getRoleCurentUser() == Acl::ROLE_GLOBAL_ADMIN){
+        if($this->roleIsReviewer() && $item->userIsAllowed($action) || $this->getRoleCurentUser() == Acl::ROLE_GLOBAL_ADMIN){
             return True;
 
         }elseif($item->userIsAllowed($action)){

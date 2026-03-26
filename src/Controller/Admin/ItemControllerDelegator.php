@@ -25,7 +25,7 @@ class ItemControllerDelegator extends \Omeka\Controller\Admin\ItemController
     {
 
         $item = $this->api()->read('items', $this->params('id'))->getContent();
-        if ($this->isAllowed('delete', $item)){
+        if ($this->isAllowed($item, 'delete')){
             return parent::deleteConfirmAction();
         }else{
             return $this->redirect()->toRoute('admin/item-review', ['action' => 'request-confirm', 'request' => 'delete', 'id' => $item->id()]);
@@ -37,7 +37,7 @@ class ItemControllerDelegator extends \Omeka\Controller\Admin\ItemController
     {
 
         $item = $this->api()->read('items', $this->params('id'))->getContent();
-        if ($this->isAllowed('delete', $item)){
+        if ($this->isAllowed($item, 'delete')){
             return parent::deleteAction();
         }else{
             return $this->redirect()->toRoute('admin/item-review', ['action' => 'send-request', 'request' => 'delete', 'id' => $item->id()]);
@@ -103,7 +103,7 @@ class ItemControllerDelegator extends \Omeka\Controller\Admin\ItemController
     {
 
         $item = $this->api()->read('items', $this->params('id'))->getContent();
-        if ($this->isAllowed('update', $item)){
+        if ($this->isAllowed($item, 'update')){
             $isPublic = $item->isPublic();
             $form = $this->getForm(ResourceForm::class, ['resource' => $item]);
             $form->setAttribute('action', $this->url()->fromRoute(null, [], true));

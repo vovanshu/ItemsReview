@@ -24,6 +24,7 @@ return [
             'backups' => 'Backups',  // @translate
             'approve' => 'Approve',  // @translate
             'reject' => 'Reject', // @translate
+            'send-message' => 'Send Message', // @translate
             'request' => 'Request', // @translate
             'response' => 'Response', // @translate
             'browse_contracts' => 'Browse contracts',  // @translate
@@ -57,6 +58,9 @@ return [
                     ],
                     'reject' => [
                         'reject', 'reject-item'
+                    ],
+                    'send-message' => [
+                        'send-message', 'send-message-confirm'
                     ],
                     'request' => [
                         'request', 'request-confirm', 'request-details', 'send-request'
@@ -362,6 +366,19 @@ return [
                 'savedateaccepted' => 'items_review_save_date_accepted',
             ],
             'tpl_str_msg_contract' => 'Contract "%s" was "%s" by user "%s" in "%s"', // @translate
+            'tpl_subject_msg_sentto_contributor' => 'Message from Reviewer', // @translate
+            'tpl_str_msg_sentto_contributor' => 'Message sent from %1$s
+
+            %2$s
+
+            The message is about an Item: "%3$s"
+            %5$s
+
+            The owner of which is: "%4$s"
+            %6$s
+
+            Link to the list of the contributor\'s items
+            %7$s', // @translate
             'tpl_str_msg_contributor_sent_request' => 'The contributor sent a request to the %1$s for %2$s
 
             Request for an Item: "%3$s"
@@ -385,6 +402,7 @@ return [
 
             Link to the list of the contributor\'s items
             %7$s', // @translate
+            // '',
             'ops_contracts' => [
                 '0' => 'Never', // @translate
                 '3' => 'Show', // @translate

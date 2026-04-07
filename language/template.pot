@@ -11,6 +11,23 @@ msgstr ""
 #: modules/ItemsReview/config/module.config.php::249
 #, php-format
 msgid ""
+"Message sent from %1$s\n"
+"\n"
+"            %2$s\n"
+"\n"
+"            The message is about an Item: "%3$s"\n"
+"            %5$s\n"
+"\n"
+"            The owner of which is: "%4$s"\n"
+"            %6$s\n"
+"\n"
+"            Link to the list of the contributor\'s items\n"
+"            %7$s\n"
+msgstr ""
+
+#: modules/ItemsReview/config/module.config.php::249
+#, php-format
+msgid ""
 "The contributor sent a request to the %1$s for %2$s\n"
 "\n"
 "            Request for an Item: \"%3$s\"\n"
@@ -65,6 +82,12 @@ msgid "Reject"
 msgstr ""
 
 #: modules/ItemsReview/config/module.config.php:27
+#: modules/ItemsReview/view/items-review/admin/queries/send-message.phtml:10
+#: modules/ItemsReview/view/omeka/admin/item/browse.phtml:87
+msgid "Send Message"
+msgstr ""
+
+#: modules/ItemsReview/config/module.config.php:28
 msgid "Request"
 msgstr ""
 
@@ -131,6 +154,10 @@ msgid "Contract \"%s\" was \"%s\" by user \"%s\" in \"%s\""
 msgstr ""
 
 #: modules/ItemsReview/config/module.config.php:404
+msgid "Message from Reviewer"
+msgstr ""
+
+#: modules/ItemsReview/config/module.config.php:411
 msgid "Imitate"
 msgstr ""
 
@@ -874,3 +901,10 @@ msgstr ""
 #: modules/ItemsReview/view/omeka/admin/media/browse.phtml:24
 msgid "Show all"
 msgstr ""
+
+msgid "Add draft"
+msgstr ""
+
+msgid "Save draft"
+msgstr ""
+

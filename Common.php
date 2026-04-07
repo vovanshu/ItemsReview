@@ -426,39 +426,39 @@ trait Common
 
     }
 
-    public function allowedTypeRequet($item = Null)
-    {
+    // public function allowedTypeRequet($item = Null)
+    // {
 
-        // $rc = [];
-        $types = $this->getConf('request_type');
-        // if($this->roleIsReviewer()){
-        // }
-        if($this->roleIsContributor()){
-            unset($types['rereview']);
-        }
-        if(!empty($item)){
-            if($item->isPublic()){
-                if($this->roleIsReviewer()){
-                    unset($types['review']);
-                    unset($types['edit']);
-                }
-                if($this->roleIsContributor()){
-                    unset($types['review']);
-                }
-            }else{
-                if($this->roleIsReviewer()){
-                    unset($types['rereview']);
-                }
-                if($this->roleIsContributor()){
-                    unset($types['edit']);
-                    unset($types['delete']);
-                    unset($types['correct']);
-                }
-            }
-        }
-        return $types;
+    //     // $rc = [];
+    //     $types = $this->getConf('request_type');
+    //     // if($this->roleIsReviewer()){
+    //     // }
+    //     if($this->roleIsContributor()){
+    //         unset($types['rereview']);
+    //     }
+    //     if(!empty($item)){
+    //         if($item->isPublic()){
+    //             if($this->roleIsReviewer()){
+    //                 unset($types['review']);
+    //                 unset($types['edit']);
+    //             }
+    //             if($this->roleIsContributor()){
+    //                 unset($types['review']);
+    //             }
+    //         }else{
+    //             if($this->roleIsReviewer()){
+    //                 unset($types['rereview']);
+    //             }
+    //             if($this->roleIsContributor()){
+    //                 unset($types['edit']);
+    //                 unset($types['delete']);
+    //                 unset($types['correct']);
+    //             }
+    //         }
+    //     }
+    //     return $types;
 
-    }
+    // }
 
     public function isAllowed($item, $action)
     {
@@ -641,6 +641,50 @@ trait Common
             $this->getConnection()->executeQuery($q);
         }
 
+    }
+
+    private function setOwner($item, $owner_id)
+    {
+
+        if(!empty($item)){
+            if(is_object($item)){
+                $id = $item->id();
+            }else{
+                return False;
+            }
+            $this->getConnection()->executeQuery('UPDATE `resource` SET `owner_id` = '.$owner_id.' WHERE `id` = '.$id.';');
+            $ids = [];
+            $medias = $item->media();
+            if ($medias){
+                foreach ($medias as $media){
+                    $ids[] = $media->id();
+                }
+                $this->getConnection()->executeQuery('UPDATE `resource` SET `owner_id` = '.$owner_id.' WHERE `id` IN ('.join(', ', $ids).');');
+            }
+            $this->clearnSignedContractItem($id);
+        }
+
+    }
+
+    private function clearnSignedContractItem($item_id)
+    {
+
+        $prop = $this->getSets('propertyofcommon');
+        if(!empty($prop)){
+            $propr = explode(':', $prop);
+            $proprc = $this->getConnection()->executeQuery("SELECT `property`.`id` FROM `property` LEFT JOIN `vocabulary` ON `vocabulary`.`id` = `property`.`vocabulary_id` WHERE `vocabulary`.`prefix` = '{$propr[0]}' AND `property`.`local_name` = '{$propr[1]}' LIMIT 1;")->fetchAssociative();
+            // $rc = $this->getConnection()->executeQuery("SELECT * FROM `value` WHERE `resource_id` = '{$item_id}' AND `property_id` = '{$proprc['id']}';")->fetchAll();
+            // if(!empty($rc)){
+                // foreach($rc as $vala){
+                    // if(!empty($vala['value_annotation_id'])){
+                        // $this->getConnection()->executeQuery("DELETE FROM `resource` WHERE `id` = '{$vala['value_annotation_id']}';");
+                    // }
+                // }
+                $this->getConnection()->executeQuery("DELETE FROM `value` WHERE `resource_id` = '{$item_id}' AND `property_id` = '{$proprc['id']}';");
+            // }
+
+        }
+      
     }
 
     protected function prepareQueryByOwner($resource = Null, $result = False)
@@ -1046,22 +1090,53 @@ trait Common
 
     }
 
-    protected function sendMail($receivers, $subject, $text)
+    protected function sendMail($receivers, $subject, $message, $item = Null, $tpl = Null)
     {
 
-        if($this->getSets('sendingnotification')){
+        if(!empty($item) && !empty($tpl)){
 
-            $params = [
-                'process' => 'SentMail',
-                'receivers' => $receivers,
-                'subject' => $subject,
-                'text' => $text
-            ];
+            $installationTitle = $this->getSettings()->get('installation_title', 'Omeka S');
+            $urlItem = $this->url()->fromRoute('admin/default', ['controller' => 'item'], ['force_canonical' => true]);
+            $urlItem .= '/'.$item->id();
+            $urlOwner = $this->url()->fromRoute('admin/default', ['controller' => 'user'], ['force_canonical' => true]);
+            $urlOwner .= '/'.$item->owner()->id();
+            $urlItems = $this->url()->fromRoute('admin/default', ['controller' => 'item'], ['query' => ['owner_id' => $item->owner()->id()], 'force_canonical' => true]);
+            $urlUser = $this->url()->fromRoute('admin/default', ['controller' => 'user'], ['force_canonical' => true]);
+            $urlUser .= '/'.$this->getCurentUserID();
 
-            // $dispatcher = $ctl->jobDispatcher();
-            $this->jobDispatcher()->dispatch(\ItemsReview\Job\SendMail::class, $params);
+            $user = $this->whoIt();
+            
+            $tpl = $this->translate($tpl);
 
+            $text = sprintf(
+                $tpl,
+                $installationTitle,
+                $message,
+                $item->title(),
+                $item->owner()->name(),
+                $urlItem,
+                $urlOwner,
+                $urlItems,
+                $user['name'],
+                $urlUser
+            );
+        }elseif(!empty($message)){
+            $text = $message;
+        }else{
+            $text = $subject;
         }
+
+        $params = [
+            'process' => 'SentMail',
+            'receivers' => $receivers,
+            'subject' => $subject,
+            'text' => $text
+        ];
+
+        // $dispatcher = $ctl->jobDispatcher();
+        $this->jobDispatcher()->dispatch(\ItemsReview\Job\SendMail::class, $params);
+
+        // }
 
     }
 
@@ -1106,64 +1181,20 @@ trait Common
     {
 
         if($this->getSets('sendingnotification')){
-            $installationTitle = $this->getSettings()->get('installation_title', 'Omeka S');
-            $urlItem = $this->url()->fromRoute('admin/default', ['controller' => 'item'], ['force_canonical' => true]);
-            $urlItem .= '/'.$item->id();
-            $urlOwner = $this->url()->fromRoute('admin/default', ['controller' => 'user'], ['force_canonical' => true]);
-            $urlOwner .= '/'.$item->owner()->id();
-            $urlItems = $this->url()->fromRoute('admin/default', ['controller' => 'item'], ['query' => ['owner_id' => $item->owner()->id()], 'force_canonical' => true]);
-
-            $text = sprintf(
-                $this->getStrConf('tpl_str_msg_contributor_sent_request'),
-                $installationTitle,
-                $message,
-                $item->title(),
-                $item->owner()->name(),
-                $urlItem,
-                $urlOwner,
-                $urlItems
-            );
-
             $receivers = $this->getReceiversReviewer();
             if(!empty($receivers)){
-                $this->sendMail($receivers, $subject, $text);
+                $this->sendMail($receivers, $subject, $message, $item, $this->getStrConf('tpl_str_msg_contributor_sent_request'));
             }
         }
 
     }
 
-
     protected function sendNoticeMailContributor($item, $subject, $message)
     {
 
         if($this->getSets('sendingnotification')){
-            $installationTitle = $this->getSettings()->get('installation_title', 'Omeka S');
-            $urlItem = $this->url()->fromRoute('admin/default', ['controller' => 'item'], ['force_canonical' => true]);
-            $urlItem .= '/'.$item->id();
-            $urlOwner = $this->url()->fromRoute('admin/default', ['controller' => 'user'], ['force_canonical' => true]);
-            $urlOwner .= '/'.$item->owner()->id();
-            $urlItems = $this->url()->fromRoute('admin/default', ['controller' => 'item'], ['query' => ['owner_id' => $item->owner()->id()], 'force_canonical' => true]);
-            $urlUser = $this->url()->fromRoute('admin/default', ['controller' => 'user'], ['force_canonical' => true]);
-            $urlUser .= '/'.$this->getCurentUserID();
-
-            $user = $this->whoIt();
-
-            $text = sprintf(
-                $this->getStrConf('tpl_str_msg_reviewer_responded'),
-                $installationTitle,
-                $message,
-                $item->title(),
-                $item->owner()->name(),
-                $urlItem,
-                $urlOwner,
-                $urlItems,
-                $user['name'],
-                $urlUser
-            );
-
             $owner = $this->whoIt($item->owner()->id());
-
-            $this->sendMail($owner['email'], $subject, $text);
+            $this->sendMail($owner['email'], $subject, $message, $item, $this->getStrConf('tpl_str_msg_reviewer_responded'));
         }
 
     }

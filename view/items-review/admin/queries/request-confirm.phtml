@@ -9,7 +9,7 @@ $common = $this->ItemsReviewCommon();
     <div id="sidebar-confirm">
         <h3><?= $translate('Send Request') ?></h3>
         <?php
-            if($common->checkRequeredContracts($item)){
+            if($this->form){
                 echo $this->form($this->form);
             }else{
                 echo $translate('Require agree contract');

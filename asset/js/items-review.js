@@ -330,5 +330,15 @@ $(document).ready(function() {
 	});
 	
 	checkRequireAgree();
+
+	$('[id=send_to_review]').on('change', function() {
+		if ($(this).is(':checked')) {
+			$('[name=add-item-submit-draft]').addClass('hidden');
+			$('[name=add-item-submit]').removeClass('hidden');
+		} else {
+			$('[name=add-item-submit]').addClass('hidden');
+			$('[name=add-item-submit-draft]').removeClass('hidden');
+		}
+	});
 	
 });

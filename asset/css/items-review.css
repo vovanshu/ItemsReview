@@ -27,3 +27,12 @@
 .full-width {
     width: 100% !important;
 }
+
+.hidden {
+	display: none !important;
+}
+
+.add-item-submit-draft {
+    background-color: red;
+    color: yellow;
+}

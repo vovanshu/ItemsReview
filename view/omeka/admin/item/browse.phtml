@@ -79,7 +79,16 @@ $params = $this->params()->fromQuery();
                 <?php endif; ?>
                 <ul class="actions">
                     <?php $this->trigger('view.browse.actions', ['resource' => $item]); ?>
-                    <?php if ($this->userIsAllowed('ItemsReview\Controller\Admin\QueriesController', 'request')): ?>
+                    <?php if ($this->userIsAllowed('ItemsReview\Controller\Admin\QueriesController', 'send-message')): ?>
+                    <li><?= $this->hyperlink('', '#', [
+                        'data-sidebar-selector' => '#sidebar',
+                        'data-sidebar-content-url' => $this->url('admin/item-review', ['action' => 'send-message-confirm', 'id' => $item->id()]),
+                        'class' => 'o-icon- fa-paper-plane sidebar-content',
+                        'title' => $translate('Send Message'),
+                    ]) ?></li>
+                    <?php endif; ?>
+
+                    <?php if ($this->userIsAllowed('ItemsReview\Controller\Admin\QueriesController', 'request') && !$common->isReviewer()): ?>
                     <li><?= $this->hyperlink('', '#', [
                         'data-sidebar-selector' => '#sidebar',
                         'data-sidebar-content-url' => $this->url('admin/item-review', ['action' => 'request-confirm', 'id' => $item->id()]),

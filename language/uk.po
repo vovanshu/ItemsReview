@@ -12,7 +12,36 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 "X-Domain: ItemsReview\n"
-"X-Generator: Poedit 3.6\n"
+"X-Generator: Poedit 3.8\n"
+
+#: modules/ItemsReview/config/module.config.php::249
+#, php-format
+msgid ""
+"Message sent from %1$s\n"
+"\n"
+"            %2$s\n"
+"\n"
+"            The message is about an Item: \"%3$s\"\n"
+"            %5$s\n"
+"\n"
+"            The owner of which is: \"%4$s\"\n"
+"            %6$s\n"
+"\n"
+"            Link to the list of the contributor's items\n"
+"            %7$s\n"
+msgstr ""
+"Повідомлення відправлено із %1$s \n"
+"\n"
+"%2$s\n"
+"\n"
+"            Повідомлення пов'язане з Елементом: \"%3$s\"\n"
+"            %5$s\n"
+"\n"
+"            Власник якого є: \"%4$s\"\n"
+"            %6$s\n"
+"\n"
+"            Посилання на перелік елементів депозитора\n"
+"            %7$s\n"
 
 #: modules/ItemsReview/config/module.config.php::249
 #, php-format
@@ -73,7 +102,7 @@ msgstr ""
 #: modules/ItemsReview/Common.php:1649
 #: modules/ItemsReview/config/module.config.php:464
 msgid "agree"
-msgstr "Погоджено"
+msgstr "погоджено"
 
 #: modules/ItemsReview/config/module.config.php:23
 #: modules/ItemsReview/view/items-review/admin/settings/edit.phtml:18
@@ -94,6 +123,12 @@ msgid "Reject"
 msgstr "Відмова"
 
 #: modules/ItemsReview/config/module.config.php:27
+#: modules/ItemsReview/view/items-review/admin/queries/send-message.phtml:10
+#: modules/ItemsReview/view/omeka/admin/item/browse.phtml:87
+msgid "Send Message"
+msgstr "ВІдправити Повідомлення"
+
+#: modules/ItemsReview/config/module.config.php:28
 msgid "Request"
 msgstr "Запит"
 
@@ -160,6 +195,10 @@ msgid "Contract \"%s\" was \"%s\" by user \"%s\" in \"%s\""
 msgstr "Договір \"%s\" був \"%s\" користувачем \"%s\" о \"%s\""
 
 #: modules/ItemsReview/config/module.config.php:404
+msgid "Message from Reviewer"
+msgstr "Повідомлення від Рецензента"
+
+#: modules/ItemsReview/config/module.config.php:411
 msgid "Imitate"
 msgstr "Наслідувати"
 
@@ -288,7 +327,7 @@ msgstr "Елемент був оновлено"
 
 #: modules/ItemsReview/config/module.config.php:465
 msgid "disagree"
-msgstr "Відхилено"
+msgstr "відхилено"
 
 #: modules/ItemsReview/src/Api/Adapter/ContractsAdapter.php:219
 #, php-format
@@ -537,10 +576,8 @@ msgid "Signing contracts"
 msgstr "Підписання договорів"
 
 #: modules/ItemsReview/src/Form/SignContractsForm.php:57
-#, fuzzy
-#| msgid "No signing"
 msgid "Do signing"
-msgstr "Не підписано"
+msgstr "Виконати підписання"
 
 #: modules/ItemsReview/src/Form/SignContractsForm.php:87
 msgid "Defaults contracts for signing"
@@ -552,21 +589,23 @@ msgstr "Підписати як Власник"
 
 #: modules/ItemsReview/src/Form/SignContractsForm.php:117
 msgid "Sign contracts assigned for owners"
-msgstr ""
+msgstr "Підпис договору призначені для власника"
 
 #: modules/ItemsReview/src/Form/SignContractsForm.php:130
 msgid "Items will be public"
-msgstr ""
+msgstr "Елементи будуть загальнодоступними"
 
 #: modules/ItemsReview/src/Form/SignContractsForm.php:131
 msgid ""
 "If checked, the items will be publicly accessible, if not, they will not be "
 "changed."
 msgstr ""
+"Якщо позначено, елементи будуть загальнодоступними, якщо ні, то вони не "
+"будуть змінені."
 
 #: modules/ItemsReview/src/Form/SignContractsForm.php:144
 msgid "Action if metada no exists"
-msgstr ""
+msgstr "Дії якщо метадані не існують"
 
 #: modules/ItemsReview/src/Form/SignContractsForm.php:161
 msgid "Sining timestamp"
@@ -594,7 +633,7 @@ msgstr "Елементів не занайдено які б потребува�
 #: modules/ItemsReview/src/Job/DoSignContracts.php:38
 #: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:45
 msgid "Does not match the template"
-msgstr ""
+msgstr "Не відповідає шаблону"
 
 #: modules/ItemsReview/src/Job/DoSignContracts.php:41
 #: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:55
@@ -604,7 +643,7 @@ msgstr "Помилка Погодження"
 #: modules/ItemsReview/src/Job/DoSignContracts.php:44
 #: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:65
 msgid "Body of contract no correct"
-msgstr ""
+msgstr "Тыло договору не вырне"
 
 #: modules/ItemsReview/src/Job/DoSignContracts.php:47
 #: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:75
@@ -619,7 +658,7 @@ msgstr "Помилка в інших властивостях договору"
 #: modules/ItemsReview/src/Job/DoSignContracts.php:54
 #: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:97
 msgid "Result signing"
-msgstr ""
+msgstr "Результат пыдписання"
 
 #: modules/ItemsReview/src/Job/DoSignContracts.php:56
 #: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:119
@@ -915,6 +954,12 @@ msgstr "Показати тільки мої"
 #: modules/ItemsReview/view/omeka/admin/media/browse.phtml:24
 msgid "Show all"
 msgstr "Показати всі"
+
+msgid "Add draft"
+msgstr "Додати чернетку"
+
+msgid "Save draft"
+msgstr "Зберегти чернетку"
 
 #~ msgid "Sent for revisio"
 #~ msgstr "Відправлено на допрацювання"

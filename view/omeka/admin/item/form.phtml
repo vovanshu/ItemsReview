@@ -85,7 +85,8 @@ $disabled = ' disabled';
     <?php endif; ?>
     <?php echo (isset($deleteButton)) ? $deleteButton : ''; ?>
     <?php echo $this->cancelButton(); ?>
-    <button type="submit" name="add-item-submit"><?php echo $escape($submitLabel); ?></button>
+    <button type="submit" name="add-item-submit" class="add-item-submit<?= $common->roleIsContributor() ? ' hidden' : '' ?>"><?php echo $escape($submitLabel); ?></button>
+    <button type="submit" name="add-item-submit-draft" class="add-item-submit-draft<?= !$common->roleIsContributor() ? ' hidden' : '' ?>"><?php echo $escape($submitDraftLabel); ?></button>
 </div>
 
 <?php $this->trigger("view.$action.form.after", ['form' => $form]); ?>

@@ -1,0 +1,17 @@
+<?php
+$translate = $this->plugin('translate');
+$common = $this->ItemsReviewCommon();
+?>
+<?php if ($this->wrapSidebar): ?>
+<div id="delete" class="sidebar">
+    <?php echo $this->hyperlink('', '#', ['class' => 'sidebar-close o-icon-close', 'title' => $translate('Close')]); ?>
+<?php endif; ?>
+    <div id="sidebar-confirm">
+        <h3><?= $translate('Send Message') ?></h3>
+        <?php echo $this->form($this->form); ?>
+    </div>
+<?php if ($this->wrapSidebar): ?>
+</div>
+<?php endif; ?>
+
+<?php echo $this->partial($this->partialPath); ?>

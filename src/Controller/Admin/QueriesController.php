@@ -46,6 +46,24 @@ class QueriesController extends AbstractActionController
 
     }
 
+    public function sendMessageAction()
+    {
+
+        $post = $this->getRequest()->getPost();
+        if ($post) {
+            $response = $this->api()->read('items', $post['item_id']);
+            $item = $response->getContent();
+            $subject = $this->getConf('tpl_subject_msg_sentto_contributor');
+            $subject = $this->translate($subject);
+            $owner = $this->whoIt($item->owner()->id());
+            $this->sendMail($owner['email'], $subject, $post['message'], $item, $this->getStrConf('tpl_str_msg_sentto_contributor'));
+            $sucmsg = $this->translate('Sent Message'); // @translate
+            $this->messenger()->addSuccess($sucmsg.': '. $subject);
+            return $this->redirect()->toRoute('admin/default', ['controller' => 'item', 'action' => 'browse', 'resource' => 'Omeka\Controller\Admin\Item'], true);
+        }
+
+    }
+
     public function requestAction()
     {
 
@@ -61,16 +79,43 @@ class QueriesController extends AbstractActionController
             if(!empty($request['request_message'])){
                 $message .= ': '.$request['request_message'];
             }
-            $this->putQuerie($request->request_type, $item, $message);
-            $this->setStatus($request->request_type, $item, $message);
-            if($request->request_type == 'review'){
-                $this->setItemValue($request['item_id'], $this->getSets('savedatesubmitted'), date('Y-m-d H:i:s'));
+            if($request->request_type == 'message'){
+                $this->sendNoticeMailContributor($item, $subject, $message);
+                $sucmsg = $this->translate('Message sent '); // @translate
+            }else{
+                $this->putQuerie($request->request_type, $item, $message);
+                $this->setStatus($request->request_type, $item, $message);
+                if($request->request_type == 'review'){
+                    $this->setItemValue($request['item_id'], $this->getSets('savedatesubmitted'), date('Y-m-d H:i:s'));
+                }
+                $this->sendNoticeMailReviewers($item, $subject, $message);
+                $sucmsg = $this->translate('Sent Request'); // @translate
             }
-            $this->sendNoticeMailReviewers($item, $subject, $message);
-            $sucmsg = $this->translate('Sent Request'); // @translate
             $this->messenger()->addSuccess($sucmsg.': '. $subject);
             return $this->redirect()->toRoute('admin/default', ['controller' => 'item', 'action' => 'browse', 'resource' => 'Omeka\Controller\Admin\Item'], true);
         }
+
+    }
+
+    public function sendMessageConfirmAction()
+    {
+
+        $linkTitle = (bool) $this->params()->fromQuery('link-title', true);
+        $response = $this->api()->read('items', $this->params('id'));
+        $item = $response->getContent();
+        $status = $this->getStatus($item);
+        $values = $item->valueRepresentation();
+        $form = $this->messageForm($item);
+        $view = new ViewModel;
+        $view->setTerminal(true);
+        $view->setTemplate('items-review/admin/queries/send-message');
+        $view->setVariable('form', $form);
+        $view->setVariable('resource', $item);
+        $view->setVariable('item', $item);
+        $view->setVariable('partialPath', 'omeka/admin/item/show-details');
+        $view->setVariable('linkTitle', $linkTitle);
+        $view->setVariable('values', json_encode($values));
+        return $view;
 
     }
 
@@ -145,6 +190,51 @@ class QueriesController extends AbstractActionController
         // $view->setVariable('item', $item);
         $view->setVariable('values', json_encode($values));
         return $view;
+
+    }
+
+    private function messageForm($item)
+    {
+
+        $form = $this->getForm(ConfirmForm::class);
+        $form->setAttribute('action', $this->url()->fromRoute('admin/item-review', ['action' => 'send-message']));
+        $form->setAttribute('id', 'send-message-confirm');
+
+        $form
+            ->add([
+                'name' => 'item_id',
+                'type' => 'hidden',
+                'attributes' => [
+                    'value' => $item->id()
+                ],
+            ]);
+        $form
+            ->add([
+                'name' => 'message',
+                'type' => 'textarea',
+                'options' => [
+                    'label' => 'Message', // @translate
+                    '' // ''
+                ],
+                'attributes' => [
+                    'id' => 'message',
+                    'required' => true,
+                    'rows' => 5,
+                    'maxlength' => 1000,
+                    'data-placeholder' => 'Enter reason…', // @translate
+                    'value' => Null
+                ],
+            ]);
+        $form
+            ->add([
+                'type' => 'submit',
+                'name' => 'submit',
+                'attributes' => [
+                    'value' => 'Send', // @translate
+                    // '' // ''
+                ],
+            ]);
+        return $form;
 
     }
 
@@ -314,7 +404,11 @@ class QueriesController extends AbstractActionController
             if(!empty($request_item)){
                 $item = $request_item->getContent();
                 $values = $item->valueRepresentation();
-
+                $requester_is_owner = True;
+                if($request->user_id() !== $item->owner()->id()){
+                    $requester_is_owner = False;    
+                }
+                $requester = $this->whoIt($request->user_id())['name'];
                 $msg = $this->getConf('action_type', $type);
                 if(!$msg){
                     $msg = $this->getConf('response_type', $type);
@@ -403,6 +497,8 @@ class QueriesController extends AbstractActionController
             $view->setVariable('form', $form);
             $view->setVariable('message', $msg);
             $view->setVariable('resource', $item);
+            $view->setVariable('requester_is_owner', $requester_is_owner);
+            $view->setVariable('requester', $requester);
             $view->setVariable('partialPath', 'omeka/admin/item/show-details');
             $view->setVariable('values', json_encode($values));
         }else{
@@ -418,6 +514,8 @@ class QueriesController extends AbstractActionController
 
         $response = $this->getRequest()->getPost();
         if(!empty($response)){
+            $querie = $this->api()->read('queries', $response->query_id);
+            $request = $querie->getContent();
             $resource = $this->api()->read('items', $response->item_id);
             $item = $resource->getContent();
             $subject = $this->getConf('response_type', $response->response_status);
@@ -434,6 +532,9 @@ class QueriesController extends AbstractActionController
             }elseif($response->response_status == 'approved_edit'){
                 $response->response_status = 'updated';
                 $this->setPublic($response->item_id, False);
+                if($request->user_id() !== $item->owner()->id()){
+                    $this->setOwner($item, $request->user_id());
+                }
             }elseif(in_array($response->response_status, ['onedit', 'sent_revision'])){
                 $this->setPublic($response->item_id, False);
             }elseif($response->response_status == 'approved_item'){

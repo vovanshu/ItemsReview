@@ -14,6 +14,10 @@ var valuesJson = <?php echo json_encode($resource->values()); ?>;
 <?php endif; ?>
     <div id="sidebar-confirm">
         <h3><?php echo $translate('Anwer'); ?></h3>
+        <?php if (!$this->requester_is_owner): ?>
+        <h4><?= $translate('Request from').': '.$this->requester ?></h4><hr/>
+        <h4><?= $translate('Owner').': '.$this->resource->owner()->name() ?></h4><hr/>
+        <?php endif; ?>
         <h4><?php echo $translate($message); ?></h4><hr/>
         <?php if(!empty($this->form)) echo $this->form($this->form); ?>
     </div>

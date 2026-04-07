@@ -69,12 +69,12 @@ class ItemControllerDelegator extends \Omeka\Controller\Admin\ItemController
                     }
                     $status = 'created';
                     $send_message = '';
-                    if(!empty($data['send_to_review'])){
-                        $status = 'review';
-                        $send_message = $this->translate('Request for review'); // @translate
-                        $this->putQuerie($status, $item, $send_message);
-                        $this->sendNoticeMailReviewers($item, $send_message, $send_message);
-                    }
+                    // if(!empty($data['send_to_review'])){
+                        // $status = 'review';
+                        // $send_message = $this->translate('Request for review'); // @translate
+                        // $this->putQuerie($status, $item, $send_message);
+                        // $this->sendNoticeMailReviewers($item, $send_message, $send_message);
+                    // }
                     $this->setStatus($status, $item, $send_message);
                     $message = new Message(
                         'Item successfully created. %s', // @translate
@@ -85,6 +85,9 @@ class ItemControllerDelegator extends \Omeka\Controller\Admin\ItemController
                         ));
                     $message->setEscapeHtml(false);
                     $this->messenger()->addSuccess($message);
+                    if(!empty($data['send_to_review'])){
+                        return $this->redirect()->toRoute('admin/item-review', ['action' => 'send-request', 'request' => 'review', 'id' => $item->id()]);
+                    }
                     return $this->redirect()->toUrl($item->url());
                 }
             } else {
@@ -139,14 +142,17 @@ class ItemControllerDelegator extends \Omeka\Controller\Admin\ItemController
                             $this->sendNoticeMailContributor($item, $send_message, $send_message);
                             $this->clearQueries($item->id());
                         }
-                        if(!empty($data['send_to_review'])){
-                            $status = 'review';
-                            $send_message = $this->translate('Request for review'); // @translate
-                            $this->putQuerie($status, $item, $send_message);
-                            $this->sendNoticeMailReviewers($item, $send_message, $send_message);
-                        }
+                        // if(!empty($data['send_to_review'])){
+                            // $status = 'review';
+                            // $send_message = $this->translate('Request for review'); // @translate
+                            // $this->putQuerie($status, $item, $send_message);
+                            // $this->sendNoticeMailReviewers($item, $send_message, $send_message);
+                        // }
                         $this->setStatus($status, $item, $send_message);
                         $this->messenger()->addSuccess('Item successfully updated'); // @translate
+                        if(!empty($data['send_to_review'])){
+                            return $this->redirect()->toRoute('admin/item-review', ['action' => 'send-request', 'request' => 'review', 'id' => $item->id()]);
+                        }
                         return $this->redirect()->toUrl($item->url());
                     }
                 } else {

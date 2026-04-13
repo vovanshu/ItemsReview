@@ -12,9 +12,7 @@ if (!class_exists(\Common\TraitModule::class)) {
     require_once dirname(__DIR__) . '/Common/TraitModule.php';
 }
 
-if (!class_exists(\ItemsReview\Common::class)) {
-    require_once __DIR__ . '/Common.php';
-}
+require_once __DIR__ . '/src/General.php';
 
 // use Doctrine\ORM\Events;
 use Omeka\Module\AbstractModule;
@@ -28,7 +26,7 @@ use Laminas\Mvc\MvcEvent;
 // use Laminas\Permissions\Acl\Assertion\AssertionAggregate;
 // use ItemsReview\Controller\Admin\SettingsController;
 use Common\TraitModule;
-use ItemsReview\Common;
+use ItemsReview\General;
 
 /**
  * ItemsReview
@@ -38,8 +36,7 @@ class Module extends AbstractModule
 {
 
     use TraitModule;
-
-    use Common;
+    use General;
     
     const NAMESPACE = __NAMESPACE__;
 

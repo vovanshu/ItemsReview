@@ -12,7 +12,7 @@ use Omeka\Form\Element\PropertySelect;
 // use Omeka\Form\VocabularyForm;
 use Omeka\Stdlib\Message;
 use Common\Form\Element as CommonElement;
-use ItemsReview\Common;
+use ItemsReview\General;
 
 // use Omeka\Form\ModuleStateChangeForm;
 use Omeka\Module\Exception\ModuleCannotInstallException;
@@ -30,7 +30,7 @@ use Laminas\Form\Element;
 class SettingsController extends AbstractActionController
 {
 
-    use Common;
+    use General;
 
     public function __construct($serviceLocator = Null, $requestedName = Null, $options = Null)
     {
@@ -64,7 +64,6 @@ class SettingsController extends AbstractActionController
 
         $form = $this->getForm(Form::class);
         $roles = $this->getAcl()->getRoleLabels();
-        // $common = $this->getPluginManager()->get('ItemsReviewCommon');
 
         // $this->connection = $this->services->get('Omeka\Connection');
         // $this->apiManager = $this->services->get('Omeka\ApiManager');

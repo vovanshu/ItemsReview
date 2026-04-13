@@ -1,337 +1,18 @@
-<?php declare(strict_types=1);
+<?php
 
 namespace ItemsReview;
 
-// use Interop\Container\ContainerInterface;
-// use Laminas\ServiceManager\Factory\FactoryInterface;
-// use ItemsReview\Controller\Admin\SettingsController;
-// use Doctrine\ORM\EntityManager;
-// use Laminas\Mvc\Controller\Plugin\AbstractPlugin;
-// use Omeka\Api\Manager as ApiManager;
-// use Omeka\Api\Representation\AbstractEntityRepresentation;
-// use Omeka\Entity\AbstractEntity;
-use Omeka\Entity\Value;
-use Omeka\Permissions\Acl;
-// use Omeka\Api\Request;
-use Omeka\Api\Response;
-// use Interop\Container\ContainerInterface;
+require_once __DIR__ . '/Common.php';
 
-trait Common
+use Omeka\Api\Response;
+use Omeka\Permissions\Acl;
+use Omeka\Entity\Value;
+use ItemsReview\Common;
+
+trait General
 {
 
-    protected $configName = 'itemsreview';
-
-    protected $serviceLocator;
-
-    protected $requestedName;
-
-    protected $acl;
-
-    protected $connection;
-
-    protected $settings;
-
-    protected $config;
-
-    protected $apiManager;
-
-    protected $ApiAdapter = [];
-
-    protected $entityManager;
-
-    protected $logger;
-
-    protected $translator;
-
-    /**
-     * Set the service locator.
-     *
-     * @param $serviceLocator
-     */
-    public function setServiceLocator($serviceLocator)
-    {
-        $this->serviceLocator = $serviceLocator;
-    }
-
-    /**
-     * Get the service locator.
-     *
-     */
-    public function getServiceLocator()
-    {
-        return $this->serviceLocator;
-    }
-    
-    public function getAdapter($resourceName = null)
-    {
-
-        if($this->getServiceLocator() && !empty($resourceName)){
-            if(empty($this->ApiAdapter[$resourceName])){
-                $this->ApiAdapter[$resourceName] = $this->getServiceLocator()->get('Omeka\ApiAdapterManager')->get($resourceName);
-            }
-            return $this->ApiAdapter[$resourceName];
-        }else{
-            if(class_exists('parent') && method_exists(parent::class, 'getAdapter')){
-                return prent::getAdapter();
-            }
-        }
-        return;
-
-    }
-
-    public function getConnection()
-    {
-
-        if($this->getServiceLocator()){
-            if(!$this->connection){
-                $this->connection = $this->getServiceLocator()->get('Omeka\Connection');
-            }
-            return $this->connection;
-        }
-        return;
-
-    }
-
-    public function getLogger()
-    {
-
-        if($this->getServiceLocator()){
-            if(!$this->logger){
-                $this->logger = $this->getServiceLocator()->get('Omeka\Logger');
-            }
-            return $this->logger;
-        }
-        return;
-
-    }
-
-    public function getApiManager()
-    {
-
-        if($this->getServiceLocator()){
-            if(!$this->apiManager){
-                $this->apiManager = $this->getServiceLocator()->get('Omeka\ApiManager');
-            }
-            return $this->apiManager;
-        }
-        return;
-
-    }
-
-    public function getEntityManager()
-    {
-
-        if($this->getServiceLocator()){
-            if(!$this->entityManager){
-                $this->entityManager = $this->getServiceLocator()->get('Omeka\EntityManager');
-            }
-            return $this->entityManager;
-        }
-        return;
-
-    }
-
-    public function getAcl()
-    {
-
-        if($this->getServiceLocator()){
-            if(!$this->acl){
-                $this->acl = $this->getServiceLocator()->get('Omeka\Acl');
-            }
-            return $this->acl;
-        }
-        return;
-
-    }
-
-    public function getSettings()
-    {
-
-        if($this->getServiceLocator()){
-            if(!$this->settings){
-                $this->settings = $this->getServiceLocator()->get('Omeka\Settings');
-            }
-            return $this->settings;
-        }
-        return;
-
-    }
-
-    public function getUserSettings()
-    {
-
-        if($this->getServiceLocator()){
-            if(!$this->userSettings){
-                $this->userSettings = $this->getServiceLocator()->get('Omeka\Settings\User');
-            }
-            return $this->userSettings;
-        }
-        return;
-
-    }
-
-    public function getConfigs()
-    {
-
-        if($this->getServiceLocator()){
-            if(!$this->config){
-                $this->config = $this->getServiceLocator()->get('Config');
-            }
-            return $this->config;
-        }
-        return;
-        
-    }
-
-    public function getTranslator()
-    {
-
-        if($this->getServiceLocator()){
-            if(!$this->translator){
-                $this->translator = $this->getServiceLocator()->get('MvcTranslator');
-            }
-            return $this->translator;
-        }
-        return;
-        
-    }
-
-
-    public function getFormElementManager()
-    {
-
-        if($this->getServiceLocator()){
-            if(!$this->formElementManager){
-                $this->formElementManager = $this->getServiceLocator()->get('FormElementManager');
-            }
-            return $this->formElementManager;
-        }
-        return;
-        
-    }
-
-    public function getConf($name = Null, $param = Null, $all = False)
-    {
-
-        $config = $this->getConfigs()[$this->configName];
-        if(!empty($name)){
-            if(!empty($config[$name])){
-                if(!empty($param)){
-                    if(!empty($config[$name][$param])){
-                        return $config[$name][$param];
-                    }else{
-                        return False;
-                    }
-                }else{
-                    return $config[$name];
-                }
-            }
-        }else{
-            if($all){
-                return $config;
-            }else{
-                return False;
-            }
-        }
-
-    }
-
-    public function getOps($name)
-    {
-
-        $config = $this->getConfigs()[$this->configName];
-        if(!empty($name)){
-            if(!empty($config['options']) && !empty($config['options'][$name])){
-                return $config['options'][$name];
-            }
-        }
-        return False;
-
-    }
-
-    public function getSets($name, $callback = [])
-    {
-        
-        $name = (($opt = $this->getOps($name)) ? $opt : $name);
-        $r = ($this->getSettings()->get($name) ? $this->getSettings()->get($name) : ($this->getConf('settings', $name) ? $this->getConf('settings', $name) : Null));
-        if(!empty($callback)){
-            $r = call_user_func_array($callback, [$r]);
-        }
-        return $r;
-        
-    }
-
-    public function setSets($name, $value)
-    {
-        
-        $name = (($opt = $this->getOps($name)) ? $opt : $name);
-        $this->getSettings()->set($name, $value);
-        
-    }
-
-    public function getCurentUserID()
-    {
-
-        $user = $this->getAcl()->getAuthenticationService()->getIdentity();
-        if($user){
-            return $user->getId();
-        }
-        return Null;
-
-    }
-    
-    private function getRoleCurentUser()
-    {
-
-        $r = 'public';
-        $rc = $this->getAcl()->getAuthenticationService()->getIdentity();
-        if($rc){
-            $r = $rc->getRoleId();
-        }
-        return $r;
-
-    }
-
-    private function getRoleUser($userID)
-    {
-
-        $r = $this->getUser($userID);
-        if(!empty($r['role'])){
-            return $r['role'];
-        }
-        return False;
-
-    }
-
-    private function getUser($userID)
-    {
-
-        $rc = $this->getConnection()->executeQuery("SELECT id, name, email, role, created FROM `user` WHERE `id` = '{$userID}' LIMIT 1;");
-        if(!empty($rc)){
-            return $rc->fetchAssociative();
-        }
-        return False;
-
-    }
-
-    public function getUserEntry($id)
-    {
-        return $this->getAdapter('users')->findEntity($id);
-    }
-
-    public function whoIt($userID = Null)
-    {
-
-        if(empty($userID)){
-            $userID = $this->getCurentUserID();
-        }
-        $rc = $this->getConnection()->executeQuery("SELECT name, email, role FROM `user` WHERE `id` = '{$userID}' LIMIT 1;");
-        if(!empty($rc)){
-            return $rc->fetchAssociative();
-        }
-        return False;
-
-    }
+    use Common;
 
     public function getReceiversReviewer()
     {
@@ -358,7 +39,7 @@ trait Common
     {
 
         if(!$role){
-            $role = $this->getRoleCurentUser();
+            $role = $this->getRoleCurrentUser();
         }
         $reviewers = $this->getSets('reviewers');
         if(!empty($reviewers) && !empty($role) && in_array($role, $reviewers)){
@@ -379,7 +60,7 @@ trait Common
         if($userID){
             $role = $this->getRoleUser($userID);
         }else{
-            $role = $this->getRoleCurentUser();
+            $role = $this->getRoleCurrentUser();
         }
         return $this->roleIsReviewer($role);
 
@@ -389,7 +70,7 @@ trait Common
     {
 
         if(!$role){
-            $role = $this->getRoleCurentUser();
+            $role = $this->getRoleCurrentUser();
         }
         if(!$this->roleIsReviewer($role)){
             $contributors = $this->getSets('contributors');
@@ -420,52 +101,18 @@ trait Common
         if($userID){
             $role = $this->getRoleUser($userID);
         }else{
-            $role = $this->getRoleCurentUser();
+            $role = $this->getRoleCurrentUser();
         }
         return $this->roleIsContributor($role);
 
     }
 
-    // public function allowedTypeRequet($item = Null)
-    // {
-
-    //     // $rc = [];
-    //     $types = $this->getConf('request_type');
-    //     // if($this->roleIsReviewer()){
-    //     // }
-    //     if($this->roleIsContributor()){
-    //         unset($types['rereview']);
-    //     }
-    //     if(!empty($item)){
-    //         if($item->isPublic()){
-    //             if($this->roleIsReviewer()){
-    //                 unset($types['review']);
-    //                 unset($types['edit']);
-    //             }
-    //             if($this->roleIsContributor()){
-    //                 unset($types['review']);
-    //             }
-    //         }else{
-    //             if($this->roleIsReviewer()){
-    //                 unset($types['rereview']);
-    //             }
-    //             if($this->roleIsContributor()){
-    //                 unset($types['edit']);
-    //                 unset($types['delete']);
-    //                 unset($types['correct']);
-    //             }
-    //         }
-    //     }
-    //     return $types;
-
-    // }
-
-    public function isAllowed($item, $action)
+        public function isAllowed($item, $action)
     {
 
         $status = $this->getStatus($item);
         $denyedit = $this->getSets('denyeditforcontributors');
-        if($this->roleIsReviewer() && $item->userIsAllowed($action) || $this->getRoleCurentUser() == Acl::ROLE_GLOBAL_ADMIN){
+        if($this->roleIsReviewer() && $item->userIsAllowed($action) || $this->getRoleCurrentUser() == Acl::ROLE_GLOBAL_ADMIN){
             return True;
 
         }elseif($item->userIsAllowed($action)){
@@ -513,7 +160,7 @@ trait Common
         $status = $this->getStatus($media->item(), True);
         $denyedit = $this->getSets('denyeditforcontributors');
 
-        if($this->roleIsReviewer() && $media->userIsAllowed($action) || $this->getRoleCurentUser() == Acl::ROLE_GLOBAL_ADMIN){
+        if($this->roleIsReviewer() && $media->userIsAllowed($action) || $this->getRoleCurrentUser() == Acl::ROLE_GLOBAL_ADMIN){
             return True;
         }elseif($this->roleIsContributor()){
             if($denyedit == 'never'){
@@ -603,13 +250,13 @@ trait Common
                 if(!empty($item_status = $this->getStatus($id, 1))){
                     $q = 'UPDATE `items_review_status` SET ';
                     $q .= "`timestamp` = current_timestamp(), ";
-                    $q .= "`user_id` = '{$this->getCurentUserID()}', ";
+                    $q .= "`user_id` = '{$this->getCurrentUserID()}', ";
                     $q .= "`status` = '{$status}', ";
                     $q .= "`message` = '{$message}'";
                     $q .= ' WHERE `id` = '.$item_status['id'];
                 }else{
                     $q = 'INSERT INTO `items_review_status` (`id`, `timestamp`, `user_id`, `item_id`, `status`, `message`) VALUES (NULL, current_timestamp(), \'';
-                    $q .= $this->getCurentUserID().'\', \'';
+                    $q .= $this->getCurrentUserID().'\', \'';
                     $q .= $item->id().'\', \'';
                     $q .= $status.'\', \'';
                     $q .= $message.'\')';
@@ -698,8 +345,8 @@ trait Common
                 $defaults = $this->getSets('defscontractsforcontributors');
             }
 
-            if($this->getRoleCurentUser() !== $this->getRoleUser($owner)){
-                $for = $this->getRoleCurentUser();
+            if($this->getRoleCurrentUser() !== $this->getRoleUser($owner)){
+                $for = $this->getRoleCurrentUser();
                 if($this->isReviewer()){
                     $defaultsfor = $this->getSets('defscontractsforreviewers');
                 }elseif($this->isContributor()){
@@ -707,7 +354,7 @@ trait Common
                 }
             }
         }else{
-            $for = $this->getRoleCurentUser();
+            $for = $this->getRoleCurrentUser();
             if($this->isReviewer()){
                 $defaultsfor = $this->getSets('defscontractsforreviewers');
             }elseif($this->isContributor()){
@@ -769,8 +416,8 @@ trait Common
                         $rq[] = '`id` IN ('.join(', ', $defc).')';
                     }
                 }
-                if($this->getRoleCurentUser() !== $this->getRoleUser($owner)){
-                    $for = $this->getRoleCurentUser();
+                if($this->getRoleCurrentUser() !== $this->getRoleUser($owner)){
+                    $for = $this->getRoleCurrentUser();
                     if($assigned){
                         $rq[] = '`audience` LIKE \'%'.$for.'%\'';
                     }
@@ -792,7 +439,7 @@ trait Common
                 }
             }
         }else{
-            $for = $this->getRoleCurentUser();
+            $for = $this->getRoleCurrentUser();
             if($assigned){
                 $rq[] = '`audience` LIKE \'%'.$for.'%\'';
             }
@@ -871,8 +518,9 @@ trait Common
                             $IDs = array_merge($IDs, $defc);
                         }
                     }
-                    if(!$onlyowner && $this->getRoleCurentUser() !== $this->getRoleUser($owner)){
-                        $for = $this->getRoleCurentUser();
+                    if(!$onlyowner){
+                        // && $this->getRoleCurrentUser() !== $this->getRoleUser($owner)
+                        $for = $this->getRoleCurrentUser();
                         if($assigned){
                             $q['audience'] = "%$for%";
                         }
@@ -898,7 +546,7 @@ trait Common
                 $IDs = $resource;
             }
         }else{
-            $for = $this->getRoleCurentUser();
+            $for = $this->getRoleCurrentUser();
             if($assigned){
                 // $rq[] = '`audience` LIKE \'%'.$for.'%\'';
                 $q['audience'] = "%$for%";
@@ -920,6 +568,7 @@ trait Common
             $q['active'] = True;
             // print_r($IDs);
             $q['id'] = array_unique($IDs);
+            
 
             $rc = $this->getApiManager()->search('contracts', $q)->getContent();
             if(!empty($rc)){
@@ -1068,7 +717,7 @@ trait Common
                 return False;
             }
             $q = 'INSERT INTO `items_review_queries` (`id`, `timestamp`, `user_id`, `item_id`, `status`, `message`) VALUES (NULL, current_timestamp(), \'';
-            $q .= $this->getCurentUserID().'\', \'';
+            $q .= $this->getCurrentUserID().'\', \'';
             $q .= $id.'\', \'';
             $q .= $status.'\', \'';
             $q .= $message.'\')';
@@ -1102,9 +751,9 @@ trait Common
             $urlOwner .= '/'.$item->owner()->id();
             $urlItems = $this->url()->fromRoute('admin/default', ['controller' => 'item'], ['query' => ['owner_id' => $item->owner()->id()], 'force_canonical' => true]);
             $urlUser = $this->url()->fromRoute('admin/default', ['controller' => 'user'], ['force_canonical' => true]);
-            $urlUser .= '/'.$this->getCurentUserID();
+            $urlUser .= '/'.$this->getCurrentUserID();
 
-            $user = $this->whoIt();
+            $user = $this->getUser($this->getCurrentUserID());
             
             $tpl = $this->translate($tpl);
 
@@ -1140,43 +789,6 @@ trait Common
 
     }
 
-    public function getTplStrByConf($name, $param = Null)
-    {
-
-        $rc = $this->getConf($name, $param);
-        if(!empty($rc)){
-            return $this->translate($rc);
-        }
-        return False;
-
-    }
-
-    public function translate($message, $textDomain = 'default', $locale = null)
-    {
-        return $this->getTranslator()->translate($message, $textDomain, $locale);
-    }
-    
-    public function getStrConf($name, $param = Null)
-    {
-
-        if(is_array($name)){
-            $rc = $this->getConf($name[0], $name[0]);
-        }else{
-            $rc = $this->getConf($name, Null);
-        }
-        if(!empty($rc)){
-            $str = $this->translate($rc);
-            if(!empty($param)){
-                return vsprintf($str, $param);
-            }else{
-                return $str;
-            }
-            
-        }
-        return False;
-
-    }
-
     protected function sendNoticeMailReviewers($item, $subject, $message)
     {
 
@@ -1193,7 +805,7 @@ trait Common
     {
 
         if($this->getSets('sendingnotification')){
-            $owner = $this->whoIt($item->owner()->id());
+            $owner = $this->getUser($item->owner()->id());
             $this->sendMail($owner['email'], $subject, $message, $item, $this->getStrConf('tpl_str_msg_reviewer_responded'));
         }
 
@@ -1398,9 +1010,9 @@ trait Common
     public function getAllowedItemSets()
     {
 
-        if($this->getServiceLocator()->has('RolesManager\Common')){
-            $RMC = $this->getServiceLocator()->get('RolesManager\Common');
-            return $RMC->getCurrentRoleOps('o:allowed_item_sets');
+        $RolesManager = $this->getServiceLocator()->has('RolesManager');
+        if($RolesManager){
+            return $RolesManager->getCurrentRoleOps('o:allowed_item_sets');
         }
         return False;
 
@@ -1632,8 +1244,8 @@ trait Common
             if(!empty($data['signasowner'])){
                 $signer = $item->owner();
             }else{
-                // $signer = $this->getCurentUserID();
-                $signer = $this->getUserEntry($this->getCurentUserID());
+                // $signer = $this->getCurrentUserID();
+                $signer = $this->getUserEntry($this->getCurrentUserID());
             }
 
             $tplId = $this->getSets('tplcontrannot');
@@ -1832,7 +1444,7 @@ trait Common
                                         // echo $owner->name().' | ';
                                         $signer = $owner->id();
                                     }else{
-                                        $signer = $this->getUserEntry($this->getCurentUserID());
+                                        $signer = $this->getUserEntry($this->getCurrentUserID());
                                         // echo $signer->getName().' | ';
                                     }
 
@@ -1883,12 +1495,6 @@ trait Common
         $result['needsign'] = array_unique($needsign);
         return $result;
 
-    }
-
-    public function getIt($name = Null)
-    {
-        $this->getLogger()->notice('Deprecated function getIt om Common');
-        return $this->getSets($name);
     }
 
 }

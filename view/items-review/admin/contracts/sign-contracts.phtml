@@ -1,7 +1,7 @@
 <?php
 $translate = $this->plugin('translate');
 $escape = $this->plugin('escapeHtml');
-$common = $this->ItemsReviewCommon();
+$ItemsReview = $this->ItemsReview();
 $form->prepare();
 $this->htmlElement('body')->appendAttribute('class', 'sign-contracts items configure');
 ?>
@@ -158,7 +158,7 @@ $this->htmlElement('body')->appendAttribute('class', 'sign-contracts items confi
 
 <?php
 
-if($common->getConf('developing') && !empty($result)){
+if($ItemsReview->getConf('developing') && !empty($result)){
     echo '<div><pre>';
     print_r($result);
     echo '</pre></div>';

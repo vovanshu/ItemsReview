@@ -181,7 +181,7 @@ return [
             // 'itemSetSelector' => View\Helper\ItemSetSelector::class,
         // ],
         'factories' => [
-            'ItemsReviewCommon' => Service\ControllerPlugin\CommonPluginFactory::class,
+            'ItemsReview' => Service\ControllerPlugin\GeneralPluginFactory::class,
             // 'getContracts' => Service\ViewHelper\getContractsFactory::class,
             // 'getServices' => Service\ControllerPlugin\getServicesFactory::class,
             // 'getSettings' => Service\ControllerPlugin\SettingsControllerFactory::class,
@@ -213,15 +213,9 @@ return [
             // ]
         ]
     ],
-    // 'controller_plugins' => [
-        // 'factories' => [
-            // 'ItemsReviewCommon' => Service\ControllerPlugin\CommonPluginFactory::class
-    //         'getSettings' => Service\ControllerPlugin\SettingsControllerFactory::class,
-        // ],
-    // ],
     'service_manager' => [
         'factories' => [
-            'ItemsReview\Common' => Service\ControllerPlugin\CommonPluginFactory::class
+            'ItemsReview' => Service\ControllerPlugin\GeneralPluginFactory::class
         ],
     ],
     'navigation' => [
@@ -326,7 +320,7 @@ return [
             ],
         ],
     ],
-    'itemsreview' => [
+    'ItemsReview' => [
         // 'config' => [
             'developing' => False,
             'backups' => OMEKA_PATH.'/files/backup/ItemsReview/',
@@ -334,7 +328,7 @@ return [
             'settings' => [
 
             ],
-            'options' =>  [
+            'options' => [
                 'reviewers' => 'items_review_roles_reviewers',
                 'contributors' => 'items_review_roles_contributors',
                 'listcontributorsis' => 'items_review_list_contributors_is',

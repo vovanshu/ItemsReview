@@ -8,12 +8,12 @@ use Omeka\Media\Ingester\Manager;
 use Omeka\Stdlib\Message;
 use Laminas\Mvc\Controller\AbstractActionController;
 use Laminas\View\Model\ViewModel;
-use ItemsReview\Common;
+use ItemsReview\General;
 
 class ItemControllerDelegator extends \Omeka\Controller\Admin\ItemController
 {
 
-    use Common;
+    use General;
 
     public function __construct($serviceLocator = Null, $requestedName = Null, $options = Null)
     {
@@ -121,13 +121,6 @@ class ItemControllerDelegator extends \Omeka\Controller\Admin\ItemController
                     $fileData = $this->getRequest()->getFiles()->toArray();
                     $response = $this->api($form)->update('items', $this->params('id'), $data, $fileData);
                     if ($response) {
-                        // $entity = $response->getContent();
-
-                        // echo var_export($item->isPublic(), True);
-                        // echo var_export($entity->isPublic(), True);
-                        // echo var_export($isPublic, True);
-                        
-                        // print_r(get_class_methods($entity));
                         $status = $this->getStatus($item);
                         if($status != 'onedit'){
                             $status = 'updated';
@@ -142,12 +135,6 @@ class ItemControllerDelegator extends \Omeka\Controller\Admin\ItemController
                             $this->sendNoticeMailContributor($item, $send_message, $send_message);
                             $this->clearQueries($item->id());
                         }
-                        // if(!empty($data['send_to_review'])){
-                            // $status = 'review';
-                            // $send_message = $this->translate('Request for review'); // @translate
-                            // $this->putQuerie($status, $item, $send_message);
-                            // $this->sendNoticeMailReviewers($item, $send_message, $send_message);
-                        // }
                         $this->setStatus($status, $item, $send_message);
                         $this->messenger()->addSuccess('Item successfully updated'); // @translate
                         if(!empty($data['send_to_review'])){
@@ -192,7 +179,7 @@ class ItemControllerDelegator extends \Omeka\Controller\Admin\ItemController
             if($key == 'conforms'){
                 return $cid;
             }elseif($key == 'signed'){
-                return $this->getCurentUserID();
+                return $this->getCurrentUserID();
             }elseif($key == 'timestamp'){
                 if(!empty($vid['data'])){
                     $data = json_decode($vid['data'], True, 1024000, JSON_UNESCAPED_UNICODE);
@@ -223,7 +210,7 @@ class ItemControllerDelegator extends \Omeka\Controller\Admin\ItemController
         $ignoreToChange = $this->getContractsIgnoreToChange($item);
         if(!empty($data['contract'])){
 
-            $signer = $this->getUser($this->getCurentUserID());
+            $signer = $this->getUser($this->getCurrentUserID());
             $tplId = $this->getSets('tplcontrannot');
             $tplProp = $this->getTemplateForPropContract($data);
             $tpl = $this->getResourceTemplate($tplId);
@@ -357,7 +344,7 @@ class ItemControllerDelegator extends \Omeka\Controller\Admin\ItemController
         
         //     foreach($data['contract'] as $conid => $contval){
         //         if(empty($contval['signed'])){
-        //             $data['contract'][$conid]['signed'] = $this->getCurentUserID();
+        //             $data['contract'][$conid]['signed'] = $this->getCurrentUserID();
         //         }
         //         if(!empty($contval['data'])){
         //             $data['contract'][$conid]['data'] = json_decode($contval['data'], True, 1048576, JSON_UNESCAPED_UNICODE);

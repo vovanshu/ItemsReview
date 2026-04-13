@@ -20,13 +20,13 @@ use Omeka\Mvc\Exception;
 use Laminas\Form\Form;
 use Laminas\View\Renderer\PhpRenderer;
 use Omeka\Stdlib\RdfImporter;
-use ItemsReview\Common;
+use ItemsReview\General;
 // use Laminas\Mail\Exception\ExceptionInterface as MailException;
 
 class QueriesController extends AbstractActionController
 {
 
-    use Common;
+    use General;
 
     public function __construct($serviceLocator = Null, $requestedName = Null, $options = Null)
     {
@@ -55,7 +55,7 @@ class QueriesController extends AbstractActionController
             $item = $response->getContent();
             $subject = $this->getConf('tpl_subject_msg_sentto_contributor');
             $subject = $this->translate($subject);
-            $owner = $this->whoIt($item->owner()->id());
+            $owner = $this->getUser($item->owner()->id());
             $this->sendMail($owner['email'], $subject, $post['message'], $item, $this->getStrConf('tpl_str_msg_sentto_contributor'));
             $sucmsg = $this->translate('Sent Message'); // @translate
             $this->messenger()->addSuccess($sucmsg.': '. $subject);
@@ -408,7 +408,7 @@ class QueriesController extends AbstractActionController
                 if($request->user_id() !== $item->owner()->id()){
                     $requester_is_owner = False;    
                 }
-                $requester = $this->whoIt($request->user_id())['name'];
+                $requester = $this->getUser($request->user_id())['name'];
                 $msg = $this->getConf('action_type', $type);
                 if(!$msg){
                     $msg = $this->getConf('response_type', $type);

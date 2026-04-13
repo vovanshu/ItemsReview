@@ -1,7 +1,7 @@
 <?php
 $translate = $this->plugin('translate');
 $escape = $this->plugin('escapeHtml');
-$common = $this->ItemsReviewCommon();
+$ItemsReview = $this->ItemsReview();
 $this->htmlElement('body')->appendAttribute('class', 'items show');
 if ($owner = $item->owner()) {
     $ownerText = $escape($item->owner()->name());
@@ -23,9 +23,9 @@ $itemMedia = $item->media();
     <?php echo $item->link($translate('Edit item'), 'edit', ['class' => 'button']); ?>
     <?php
 
-    if($common->isReviewer()){
+    if($ItemsReview->isReviewer()){
 
-    }elseif($common->isContributor()){
+    }elseif($ItemsReview->isContributor()){
 
     }
 

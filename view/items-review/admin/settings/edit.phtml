@@ -1,7 +1,7 @@
 <?php
 
 $plugins = $this->getHelperPluginManager();
-$common = $this->ItemsReviewCommon();
+$ItemsReview = $this->ItemsReview();
 $translate = $plugins->get('translate');
 $hyperlink = $plugins->get('hyperlink');
 
@@ -14,7 +14,7 @@ $form->prepare();
 
 <div id="page-actions">
     <?= $hyperlink($translate('Backup'), $this->url('admin/item-review-settings', ['action' => 'backups'], true), ['class' => 'button']) ?>
-    <?php if ($common->getConf('developing')): ?>
+    <?php if ($ItemsReview->getConf('developing')): ?>
     <?= $hyperlink($translate('Update Doctrine'), $this->url('admin/item-review-settings', ['action' => 'updoctrine'], true), ['class' => 'button']) ?>
     <?php endif; ?>
     <button type="submit"><?= $translate('Save') ?></button>

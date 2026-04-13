@@ -8,17 +8,17 @@ $filterLocale = (bool) $this->fallbackSetting('filter_locale_values', ['site'], 
 $showValueAnnotations = (bool) $this->fallbackSetting('show_value_annotations', ['site'], true);
 $lang = $this->lang();
 
-$common = $this->ItemsReviewCommon();
+$ItemsReview = $this->ItemsReview();
 
-$hiddingProps['reconciliation'] = $common->getSets('propertyofcontreconciliation');
-$hiddingLabel['content'] = $common->getSets('propertyofcontracts');
-$hiddingProps['required'] = $common->getSets('propertyofcontrequired');
-$hiddingProps['data'] = $common->getSets('propertyofcontdata');
-$hiddingProps['need'] = $common->getSets('propertyofcontneed');
-$hiddingProps['name'] = $common->getSets('propertyofcontname');
-$hiddingProps['signed'] = $common->getSets('propertyofcontsigned');
-$hiddingProps['conforms'] = $common->getSets('propertyofcontconforms');
-$hiddingProps['timestamp'] = $common->getSets('propertyofcontdt');
+$hiddingProps['reconciliation'] = $ItemsReview->getSets('propertyofcontreconciliation');
+$hiddingLabel['content'] = $ItemsReview->getSets('propertyofcontracts');
+$hiddingProps['required'] = $ItemsReview->getSets('propertyofcontrequired');
+$hiddingProps['data'] = $ItemsReview->getSets('propertyofcontdata');
+$hiddingProps['need'] = $ItemsReview->getSets('propertyofcontneed');
+$hiddingProps['name'] = $ItemsReview->getSets('propertyofcontname');
+$hiddingProps['signed'] = $ItemsReview->getSets('propertyofcontsigned');
+$hiddingProps['conforms'] = $ItemsReview->getSets('propertyofcontconforms');
+$hiddingProps['timestamp'] = $ItemsReview->getSets('propertyofcontdt');
 
 $filterLocaleCallback = function ($value) use ($lang) {
     $valueLang = $value->lang();
@@ -29,7 +29,7 @@ $filterLocaleCallback = function ($value) use ($lang) {
 <dl>
 <?php
 foreach ($values as $term => $propertyData):
-    if($common->isContributor() && !in_array($term, $hiddingProps) || !$common->isContributor()):
+    if($ItemsReview->isContributor() && !in_array($term, $hiddingProps) || !$ItemsReview->isContributor()):
     $propertyValues = $propertyData['values'];
     if ($filterLocale) {
         $propertyValues = array_filter($propertyValues, $filterLocaleCallback);
@@ -48,7 +48,7 @@ foreach ($values as $term => $propertyData):
     }
 ?>
     <div class="property">
-        <?php if($common->isContributor() && !in_array($term, $hiddingLabel) || !$common->isContributor()): ?>
+        <?php if($ItemsReview->isContributor() && !in_array($term, $hiddingLabel) || !$ItemsReview->isContributor()): ?>
         <dt>
         <?php echo $escape($propertyLabel); ?>
         <?php if ($propertyTerm !== null): ?>
@@ -69,7 +69,7 @@ foreach ($values as $term => $propertyData):
             $class[] = 'uri';
         }
         ?>
-        <dd class="<?php echo implode(' ', $class); ?><?= ($common->isContributor() && in_array($term, $hiddingLabel)) ? ' full-width' : '' ?>" lang="<?php echo $escape($valueLang); ?>">
+        <dd class="<?php echo implode(' ', $class); ?><?= ($ItemsReview->isContributor() && in_array($term, $hiddingLabel)) ? ' full-width' : '' ?>" lang="<?php echo $escape($valueLang); ?>">
             <?php if ($showLocale && $valueLang): ?>
             <span class="language"><?php echo $valueLang; ?></span>
             <?php endif; ?>

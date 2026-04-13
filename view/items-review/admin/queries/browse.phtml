@@ -11,7 +11,7 @@ $escape = $plugins->get('escapeHtml');
 $translate = $plugins->get('translate');
 $hyperlink = $plugins->get('hyperlink');
 $assetUrl = $plugins->get('assetUrl');
-$common = $this->ItemsReviewCommon();
+$ItemsReview = $this->ItemsReview();
 
 $this->htmlElement('body')->appendAttribute('class', 'item-review browse');
 
@@ -69,11 +69,11 @@ $batchDeleteRight = False;
                 <?php if ($batchDeleteRight): ?>
                 <input type="checkbox" class="select-all">
                 <?php endif; ?>
-                <?= $translate('Message') ?>
+                <?= $translate('Item') ?>
             </th>
-            <th><?= $translate('User') ?></th>
-            <th><?= $translate('Item') ?></th>
             <th><?= $translate('Owner') ?></th>
+            <th><?= $translate('Message') ?></th>
+            <th><?= $translate('User') ?></th>
             <th><?= $translate('Timestamp') ?></th>
         </tr>
     </thead>
@@ -93,10 +93,10 @@ $batchDeleteRight = False;
                 <?php if ($batchDeleteRight): ?>
                     <input type="checkbox" name="resource_ids[]" value="<?= $querie->id() ?>">
                 <?php endif; ?>
-                <span class="queries-name" ><?= $querie->message(); ?></span>
+                <span class="queries-label"><?= $item_link; ?></span>
                 <ul class="actions">
                     <?php if ($querie->userIsAllowed('update')): ?>
-                        <?php if ($querie->status() == 'onreview' && $querie->user_id() !== $common->getCurentUserID()): ?>
+                        <?php if ($querie->status() == 'onreview' && $querie->user_id() !== $ItemsReview->getCurrentUserID()): ?>
                     <li><a href="#"
                         data-sidebar-content-url="<?= $escape($querie->url('release-review')) ?>"
                         class="o-icon-edit sidebar-content"
@@ -122,7 +122,7 @@ $batchDeleteRight = False;
                         aria-label="<?= $escape($translate('Request for clarification')) ?>"
                         title="<?= $escape($translate('Request for clarification')) ?>"></a></li>
                         <?php endif; ?>
-                        <?php if ((in_array($querie->status(), ['onreview', 'onedit']) && $querie->user_id() == $common->getCurentUserID()) || in_array($querie->status(), ['review', 'rereview'])): ?>
+                        <?php if ((in_array($querie->status(), ['onreview', 'onedit']) && $querie->user_id() == $ItemsReview->getCurrentUserID()) || in_array($querie->status(), ['review', 'rereview'])): ?>
                     <li><a href="#"
                         data-sidebar-content-url="<?= $escape($querie->url('send-revision')) ?>"
                         class="o-icon-edit fa-reply sidebar-content"
@@ -155,13 +155,13 @@ $batchDeleteRight = False;
                 </ul>
             </td>
             <td>
-                <span class="queries-user"><?= $common->whoIt($querie->user_id())['name']; ?></span>
-            </td>
-            <td>
-                <span class="queries-label"><?= $item_link; ?></span>
-            </td>
-            <td>
                 <span class="queries-owner"><?= $item_owner_name; ?></span>
+            </td>
+            <td>
+                <span class="queries-name" ><?= $querie->message(); ?></span>
+            </td>
+            <td>
+                <span class="queries-user"><?= $ItemsReview->getUser($querie->user_id())['name']; ?></span>
             </td>
             <td>
                 <span class="queries-timestamp"><?= $querie->timestamp(); ?></span>

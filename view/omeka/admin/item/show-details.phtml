@@ -1,6 +1,7 @@
 <?php
 $translate = $this->plugin('translate');
 $escape = $this->plugin('escapeHtml');
+$ItemsReview = $this->ItemsReview();
  ?>
 <div class="resource-details" data-resource-values="<?php echo $escape($values); ?>">
     <?php if ($linkTitle): ?>
@@ -53,7 +54,7 @@ $escape = $this->plugin('escapeHtml');
     <?php include __DIR__.'/show-status.phtml'; ?>
 
     <?php
-    if(!empty($propCommon = $common->getSets('propertyofcommon')) && !empty($resource->values()[$propCommon]['values'])){
+    if(!empty($propCommon = $ItemsReview->getSets('propertyofcommon')) && !empty($resource->values()[$propCommon]['values'])){
     ?>
         <div class="meta-group">
         <h4><?php echo $translate($resource->values()[$propCommon]['property']->label()); ?></h4>

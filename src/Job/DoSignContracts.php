@@ -4,12 +4,12 @@ namespace ItemsReview\Job;
 
 use Omeka\Job\AbstractJob;
 use Laminas\Mail\Exception\ExceptionInterface as MailException;
-use ItemsReview\Common;
+use ItemsReview\General;
 
 class DoSignContracts extends AbstractJob
 {
 
-    use Common;
+    use General;
     
     public function perform(): void
     {

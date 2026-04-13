@@ -3,12 +3,12 @@ namespace ItemsReview\Controller\Admin;
 
 use Laminas\View\Model\ViewModel;
 use Laminas\Mvc\Controller\AbstractActionController;
-use ItemsReview\Common;
+use ItemsReview\General;
 
 class IndexController extends \Omeka\Controller\Admin\IndexController
 {
 
-    use Common;
+    use General;
 
     public function __construct($serviceLocator = Null)
     {
@@ -27,7 +27,7 @@ class IndexController extends \Omeka\Controller\Admin\IndexController
         
         $myItemCount = 0;
         if($this->roleIsContributor()){
-            $myItemsResponse = $this->api()->search('items', ['owner_id' => $this->getCurentUserID()]);
+            $myItemsResponse = $this->api()->search('items', ['owner_id' => $this->getCurrentUserID()]);
             $myItemCount = $myItemsResponse->getTotalResults();
         }
 

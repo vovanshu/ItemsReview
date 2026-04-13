@@ -3,7 +3,7 @@ $translate = $this->plugin('translate');
 $escape = $this->plugin('escapeHtml');
 $formLabel = $this->plugin('formLabel');
 $formElement = $this->plugin('formElement');
-$common = $this->ItemsReviewCommon();
+$ItemsReview = $this->ItemsReview();
 
 $nav = [
     'resource-values' => $translate('Values'),
@@ -63,7 +63,7 @@ $disabled = ' disabled';
 ]); ?>
 
 <div id="page-actions">
-    <?php if($common->roleIsContributor()) : ?>
+    <?php if($ItemsReview->roleIsContributor()) : ?>
     <div class="sending_to_review">
         <label for="send_to_review"><?= $translate('Send to review') ?></label>
         <input type="checkbox" name="send_to_review" id="send_to_review" value="1"<?= $checked ?><?= $disabled ?>>
@@ -85,8 +85,8 @@ $disabled = ' disabled';
     <?php endif; ?>
     <?php echo (isset($deleteButton)) ? $deleteButton : ''; ?>
     <?php echo $this->cancelButton(); ?>
-    <button type="submit" name="add-item-submit" class="add-item-submit<?= $common->roleIsContributor() ? ' hidden' : '' ?>"><?php echo $escape($submitLabel); ?></button>
-    <button type="submit" name="add-item-submit-draft" class="add-item-submit-draft<?= !$common->roleIsContributor() ? ' hidden' : '' ?>"><?php echo $escape($submitDraftLabel); ?></button>
+    <button type="submit" name="add-item-submit" class="add-item-submit<?= $ItemsReview->roleIsContributor() ? ' hidden' : '' ?>"><?php echo $escape($submitLabel); ?></button>
+    <button type="submit" name="add-item-submit-draft" class="add-item-submit-draft<?= !$ItemsReview->roleIsContributor() ? ' hidden' : '' ?>"><?php echo $escape($submitDraftLabel); ?></button>
 </div>
 
 <?php $this->trigger("view.$action.form.after", ['form' => $form]); ?>

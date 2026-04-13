@@ -1,7 +1,7 @@
 <?php
 $translate = $this->plugin('translate');
 $escape = $this->plugin('escapeHtml');
-$common = $this->ItemsReviewCommon();
+$ItemsReview = $this->ItemsReview();
 $this->htmlElement('body')->appendAttribute('class', 'media browse');
 ?>
 
@@ -71,13 +71,13 @@ $this->htmlElement('body')->appendAttribute('class', 'media browse');
                         'class' => 'o-icon- fa-clipboard-check sidebar-content',
                         'title' => $translate('Send Request'),
                     ]) ?></li>
-                    <?php if ($common->isMediaAllowed($media, 'update')): ?>
+                    <?php if ($ItemsReview->isMediaAllowed($media, 'update')): ?>
                     <li><?php echo $media->link('', 'edit', [
                         'class' => 'o-icon-edit',
                         'title' => $translate('Edit'),
                     ]); ?></li>
                     <?php endif; ?>
-                    <?php if ($common->isMediaAllowed($media, 'delete')): ?>
+                    <?php if ($ItemsReview->isMediaAllowed($media, 'delete')): ?>
                     <li><?php echo $this->hyperlink('', '#', [
                         'data-sidebar-selector' => '#sidebar',
                         'data-sidebar-content-url' => $media->url('delete-confirm'),

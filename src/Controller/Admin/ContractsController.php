@@ -19,12 +19,12 @@ use Omeka\Mvc\Exception;
 // use Omeka\Stdlib\RdfImporter;
 use ItemsReview\Form\ContractsForm;
 use ItemsReview\Form\SignContractsForm;
-use ItemsReview\Common;
+use ItemsReview\General;
 
 class ContractsController extends AbstractActionController
 {
 
-    use Common;
+    use General;
 
     /**
      * @var PhpRenderer

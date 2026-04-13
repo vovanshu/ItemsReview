@@ -3,14 +3,14 @@
 namespace ItemsReview\Mvc\Controller\Plugin;
 
 use Laminas\Mvc\Controller\Plugin\AbstractPlugin;
-use ItemsReview\Common;
+use ItemsReview\General;
 
-class CommonPlugin extends AbstractPlugin
+class GeneralPlugin extends AbstractPlugin
 {
 
-    use Common;
+    use General;
 
-    public function __construct($serviceLocator, $requestedName = Null, array $options = null)
+    public function __construct($serviceLocator, $requestedName = Null, ?array $options = null)
     {
         $this->setServiceLocator($serviceLocator);
     }

@@ -716,7 +716,7 @@ msgstr "Підписант"
 
 #: modules/ItemsReview/view/items-review/admin/contracts/edit.phtml:12
 msgid "Edit contract"
-msgstr "Редагуввати договр"
+msgstr "Редагувати договір"
 
 #: modules/ItemsReview/view/items-review/admin/contracts/edit.phtml:26
 msgid "Required inputs"

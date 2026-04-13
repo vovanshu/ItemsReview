@@ -1,14 +1,14 @@
 
 <?php
-$common = $this->ItemsReviewCommon();
-if (!empty($status = $common->getStatus($resource, 1))):
+$ItemsReview = $this->ItemsReview();
+if (!empty($status = $ItemsReview->getStatus($resource, 1))):
 
-$status_title = $common->getConf('action_type', $status['status']);
+$status_title = $ItemsReview->getConf('action_type', $status['status']);
 if(!$status_title){
-    $status_title = $common->getConf('response_type', $status['status']);
+    $status_title = $ItemsReview->getConf('response_type', $status['status']);
 }
 if(!$status_title){
-    $status_title = $common->getConf('request_type', $status['status']);
+    $status_title = $ItemsReview->getConf('request_type', $status['status']);
 }
 ?>
 <div class="meta-group">

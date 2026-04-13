@@ -2,7 +2,7 @@
 $translate = $this->plugin('translate');
 $escape = $this->plugin('escapeHtml');
 $this->htmlElement('body')->appendAttribute('class', 'items browse');
-$common = $this->ItemsReviewCommon();
+$ItemsReview = $this->ItemsReview();
 $params = $this->params()->fromQuery();
 ?>
 
@@ -70,7 +70,7 @@ $params = $this->params()->fromQuery();
         <?php foreach ($items as $item): ?>
         <tr>
             <td>
-                <?php if ($this->userIsAllowed('Omeka\Api\Adapter\ItemAdapter', 'batch_update') && ($common->isAllowed($item, 'update') || $common->isAllowed($item, 'delete'))): ?>
+                <?php if ($this->userIsAllowed('Omeka\Api\Adapter\ItemAdapter', 'batch_update') && ($ItemsReview->isAllowed($item, 'update') || $ItemsReview->isAllowed($item, 'delete'))): ?>
                 <input type="checkbox" name="resource_ids[]" value="<?php echo $item->id(); ?>" aria-label="<?php echo $translate('Select item'); ?>">
                 <?php endif; ?>
                 <?php echo $item->linkPretty(); ?>
@@ -88,7 +88,7 @@ $params = $this->params()->fromQuery();
                     ]) ?></li>
                     <?php endif; ?>
 
-                    <?php if ($this->userIsAllowed('ItemsReview\Controller\Admin\QueriesController', 'request') && !$common->isReviewer()): ?>
+                    <?php if ($this->userIsAllowed('ItemsReview\Controller\Admin\QueriesController', 'request') && !$ItemsReview->isReviewer()): ?>
                     <li><?= $this->hyperlink('', '#', [
                         'data-sidebar-selector' => '#sidebar',
                         'data-sidebar-content-url' => $this->url('admin/item-review', ['action' => 'request-confirm', 'id' => $item->id()]),
@@ -96,13 +96,13 @@ $params = $this->params()->fromQuery();
                         'title' => $translate('Send Request'),
                     ]) ?></li>
                     <?php endif; ?>
-                    <?php if ($common->isAllowed($item, 'update')): ?>
+                    <?php if ($ItemsReview->isAllowed($item, 'update')): ?>
                     <li><?php echo $item->link('', 'edit', [
                         'class' => 'o-icon-edit',
                         'title' => $translate('Edit'),
                     ]); ?></li>
                     <?php endif; ?>
-                    <?php if ($common->isAllowed($item, 'delete')): ?>
+                    <?php if ($ItemsReview->isAllowed($item, 'delete')): ?>
                     <li><?php echo $this->hyperlink('', '#', [
                         'data-sidebar-selector' => '#sidebar',
                         'data-sidebar-content-url' => $item->url('delete-confirm'),

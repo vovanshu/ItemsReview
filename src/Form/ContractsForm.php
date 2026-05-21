@@ -9,13 +9,13 @@ use Interop\Container\ContainerInterface;
 use Laminas\EventManager\EventManagerAwareTrait;
 use Laminas\EventManager\Event;
 use Omeka\Permissions\Acl;
-use ItemsReview\Common;
+use ItemsReview\TraitGeneral;
 
 class ContractsForm extends Form
 {
 
     use EventManagerAwareTrait;
-    use Common;
+    use TraitGeneral;
 
     /**
      * @var array

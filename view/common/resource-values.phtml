@@ -10,15 +10,15 @@ $lang = $this->lang();
 
 $ItemsReview = $this->ItemsReview();
 
-$hiddingProps['reconciliation'] = $ItemsReview->getSets('propertyofcontreconciliation');
-$hiddingLabel['content'] = $ItemsReview->getSets('propertyofcontracts');
-$hiddingProps['required'] = $ItemsReview->getSets('propertyofcontrequired');
-$hiddingProps['data'] = $ItemsReview->getSets('propertyofcontdata');
-$hiddingProps['need'] = $ItemsReview->getSets('propertyofcontneed');
-$hiddingProps['name'] = $ItemsReview->getSets('propertyofcontname');
-$hiddingProps['signed'] = $ItemsReview->getSets('propertyofcontsigned');
-$hiddingProps['conforms'] = $ItemsReview->getSets('propertyofcontconforms');
-$hiddingProps['timestamp'] = $ItemsReview->getSets('propertyofcontdt');
+$hiddingProps['reconciliation'] = $ItemsReview->getSets('items_review_property_of_contract_reconciliation');
+$hiddingLabel['content'] = $ItemsReview->getSets('items_review_property_of_contracts');
+$hiddingProps['required'] = $ItemsReview->getSets('items_review_property_of_contract_required');
+$hiddingProps['data'] = $ItemsReview->getSets('items_review_property_of_contract_data');
+$hiddingProps['need'] = $ItemsReview->getSets('items_review_property_of_contract_need');
+$hiddingProps['name'] = $ItemsReview->getSets('items_review_property_of_contract_name');
+$hiddingProps['signed'] = $ItemsReview->getSets('items_review_property_of_contract_signed');
+$hiddingProps['conforms'] = $ItemsReview->getSets('items_review_property_of_contract_conforms');
+$hiddingProps['timestamp'] = $ItemsReview->getSets('items_review_property_of_contract_timestamp');
 
 $filterLocaleCallback = function ($value) use ($lang) {
     $valueLang = $value->lang();

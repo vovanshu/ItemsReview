@@ -8,12 +8,13 @@ use Omeka\Media\Ingester\Manager;
 use Omeka\Stdlib\Message;
 use Laminas\Mvc\Controller\AbstractActionController;
 use Laminas\View\Model\ViewModel;
-use ItemsReview\General;
+use Laminas\View\Model\JsonModel;
+use ItemsReview\TraitGeneral;
 
 class ItemControllerDelegator extends \Omeka\Controller\Admin\ItemController
 {
 
-    use General;
+    use TraitGeneral;
 
     public function __construct($serviceLocator = Null, $requestedName = Null, $options = Null)
     {
@@ -67,15 +68,7 @@ class ItemControllerDelegator extends \Omeka\Controller\Admin\ItemController
                     if($this->isContributor()){
                         $this->setPublic($item, False);
                     }
-                    $status = 'created';
-                    $send_message = '';
-                    // if(!empty($data['send_to_review'])){
-                        // $status = 'review';
-                        // $send_message = $this->translate('Request for review'); // @translate
-                        // $this->putQuerie($status, $item, $send_message);
-                        // $this->sendNoticeMailReviewers($item, $send_message, $send_message);
-                    // }
-                    $this->setStatus($status, $item, $send_message);
+                    $this->setStatus('created', $item);
                     $message = new Message(
                         'Item successfully created. %s', // @translate
                         sprintf(
@@ -115,7 +108,7 @@ class ItemControllerDelegator extends \Omeka\Controller\Admin\ItemController
             if ($this->getRequest()->isPost()) {
                 $data = $this->params()->fromPost();
                 $data = $this->mergeValuesJson($data);
-                $data = $this->prepareContracts($item, $data);
+                $data = $this->prepareContracts($item, $data);               
                 $form->setData($data);
                 if ($form->isValid()) {
                     $fileData = $this->getRequest()->getFiles()->toArray();
@@ -184,7 +177,7 @@ class ItemControllerDelegator extends \Omeka\Controller\Admin\ItemController
                 if(!empty($vid['data'])){
                     $data = json_decode($vid['data'], True, 1024000, JSON_UNESCAPED_UNICODE);
                     if(!empty($data['%TIMESTAMP%'])){
-                        return $data['%TIMESTAMP%'];
+                        return intval($data['%TIMESTAMP%']);
                     }elseif(!empty($data['%DATE%']) && !empty($data['%TIME%'])){
                         return strtotime($data['%DATE%'].' '.$data['%TIME%']);
                     }elseif(!empty($data['%DATE%'])){
@@ -203,15 +196,15 @@ class ItemControllerDelegator extends \Omeka\Controller\Admin\ItemController
     private function prepareContracts($item, $data)
     {
 
-        $prop = $this->getSets('propertyofcommon');
-        $propData = $this->getSets('propertyofcontdata');
-        $propReconciliation = $this->getSets('propertyofcontreconciliation');
-        $propTimestamp = $this->getSets('propertyofcontdt');
+        $prop = $this->getSets('items_review_property_of_common');
+        $propData = $this->getSets('items_review_property_of_contract_data');
+        $propReconciliation = $this->getSets('items_review_property_of_contract_reconciliation');
+        $propTimestamp = $this->getSets('items_review_property_of_contract_timestamp');
         $ignoreToChange = $this->getContractsIgnoreToChange($item);
         if(!empty($data['contract'])){
 
             $signer = $this->getUser($this->getCurrentUserID());
-            $tplId = $this->getSets('tplcontrannot');
+            $tplId = $this->getSets('items_review_template_annotations_contracts');
             $tplProp = $this->getTemplateForPropContract($data);
             $tpl = $this->getResourceTemplate($tplId);
             $tplCont = $tpl->getResourceTemplateProperties()->toArray();
@@ -329,32 +322,6 @@ class ItemControllerDelegator extends \Omeka\Controller\Admin\ItemController
                 $data[$prop] = [];
             }
         }
-
-        // echo '<pre>';
-        // print_r(get_class_methods($item->resourceTemplate()->resourceTemplateProperties()[0]));
-        // print_r(get_class_methods($item->resourceTemplate()->resourceTemplateProperties()[0]->property()));
-
-        // print_r($keys);
-        // print_r($ignoreToChange);
-        // print_r($data['contract']);
-        // print_r($data[$prop]);
-        // echo '</pre>';
-        // exit;
-
-        
-        //     foreach($data['contract'] as $conid => $contval){
-        //         if(empty($contval['signed'])){
-        //             $data['contract'][$conid]['signed'] = $this->getCurrentUserID();
-        //         }
-        //         if(!empty($contval['data'])){
-        //             $data['contract'][$conid]['data'] = json_decode($contval['data'], True, 1048576, JSON_UNESCAPED_UNICODE);
-        //         }
-        //         if(!empty($contval['need'])){
-        //             $data['contract'][$conid]['need'] = json_decode($contval['need'], True, 1048576, JSON_UNESCAPED_UNICODE);
-        //         }
-        //     }
-        // }
-
         return $data;
 
     }

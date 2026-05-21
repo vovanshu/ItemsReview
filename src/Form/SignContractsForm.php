@@ -11,13 +11,13 @@ use Laminas\EventManager\Event;
 use Omeka\Permissions\Acl;
 use Omeka\Form\Element\PropertySelect;
 use Common\Form\Element as CommonElement;
-use ItemsReview\Common;
+use ItemsReview\TraitGeneral;
 
 class SignContractsForm extends Form
 {
 
     use EventManagerAwareTrait;
-    use Common;
+    use TraitGeneral;
 
     public function __construct($serviceLocator)
     {

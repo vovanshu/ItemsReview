@@ -19,12 +19,12 @@ use Omeka\Mvc\Exception;
 // use Omeka\Stdlib\RdfImporter;
 use ItemsReview\Form\ContractsForm;
 use ItemsReview\Form\SignContractsForm;
-use ItemsReview\General;
+use ItemsReview\TraitGeneral;
 
 class ContractsController extends AbstractActionController
 {
 
-    use General;
+    use TraitGeneral;
 
     /**
      * @var PhpRenderer
@@ -198,12 +198,12 @@ class ContractsController extends AbstractActionController
     {
 
         $entity = $this->getEntity();
-        $countUsers = $this->viewHelpers()->get('countUsersByRole');
-        $countUsersVal = $countUsers($entity->name());
-        $allowDelete = True;
-        if($entity->created() && $countUsersVal > 0){
-            $allowDelete = False;
-        }
+        // $countUsers = $this->viewHelpers()->get('countUsersByRole');
+        // $countUsersVal = $countUsers($entity->name());
+        // $allowDelete = True;
+        // if($entity->created() && $countUsersVal > 0){
+            // $allowDelete = False;
+        // }
         $view = new ViewModel([
             'resource' => $entity,
             'resourceLabel' => 'Contract', // @translate

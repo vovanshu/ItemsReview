@@ -20,13 +20,13 @@ use Omeka\Mvc\Exception;
 use Laminas\Form\Form;
 use Laminas\View\Renderer\PhpRenderer;
 use Omeka\Stdlib\RdfImporter;
-use ItemsReview\General;
+use ItemsReview\TraitGeneral;
 // use Laminas\Mail\Exception\ExceptionInterface as MailException;
 
 class QueriesController extends AbstractActionController
 {
 
-    use General;
+    use TraitGeneral;
 
     public function __construct($serviceLocator = Null, $requestedName = Null, $options = Null)
     {
@@ -86,7 +86,7 @@ class QueriesController extends AbstractActionController
                 $this->putQuerie($request->request_type, $item, $message);
                 $this->setStatus($request->request_type, $item, $message);
                 if($request->request_type == 'review'){
-                    $this->setItemValue($request['item_id'], $this->getSets('savedatesubmitted'), date('Y-m-d H:i:s'));
+                    $this->setItemValue($request['item_id'], $this->getSets('items_review_save_date_submitted'), date('Y-m-d H:i:s'));
                 }
                 $this->sendNoticeMailReviewers($item, $subject, $message);
                 $sucmsg = $this->translate('Sent Request'); // @translate
@@ -552,7 +552,7 @@ class QueriesController extends AbstractActionController
             $this->messenger()->addSuccess($sucmsg.': '. $subject);
             // return $this->redirect()->toRoute('admin/default', ['controller' => 'item', 'action' => 'browse', 'resource' => 'Omeka\Controller\Admin\Item'], true);
             if(in_array($response->response_type, ['take_review', 'take_edit'])){
-                $this->setItemValue($response->item_id, $this->getSets('savedateaccepted'), date('Y-m-d H:i:s'));
+                $this->setItemValue($response->item_id, $this->getSets('items_review_save_date_accepted'), date('Y-m-d H:i:s'));
                 return $this->redirect()->toUrl($resource->getContent()->url());
             }else{
                 return $this->redirect()->toRoute('admin/item-review', ['action' => 'browse']);

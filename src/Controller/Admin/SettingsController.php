@@ -11,18 +11,18 @@ use Omeka\Form\ConfirmForm;
 use Omeka\Form\Element\PropertySelect;
 // use Omeka\Form\VocabularyForm;
 use Omeka\Stdlib\Message;
-use Common\Form\Element as CommonElement;
-use ItemsReview\General;
-
-// use Omeka\Form\ModuleStateChangeForm;
-use Omeka\Module\Exception\ModuleCannotInstallException;
-// use Omeka\Module\Manager as OmekaModuleManager;
-// use Laminas\ModuleManager\ModuleManager;
 use Omeka\Mvc\Exception;
+use Omeka\Module\Exception\ModuleCannotInstallException;
 use Laminas\Form\Form;
 use Laminas\Form\Element;
+use Common\Form\Element as CommonElement;
+use ItemsReview\TraitGeneral;
 
-// use Common\Form\Element as CommonElement;
+// use Omeka\Form\ModuleStateChangeForm;
+
+// use Omeka\Module\Manager as OmekaModuleManager;
+// use Laminas\ModuleManager\ModuleManager;
+
 
 // use Laminas\View\Renderer\PhpRenderer;
 // use Omeka\Stdlib\RdfImporter;
@@ -30,7 +30,7 @@ use Laminas\Form\Element;
 class SettingsController extends AbstractActionController
 {
 
-    use General;
+    use TraitGeneral;
 
     public function __construct($serviceLocator = Null, $requestedName = Null, $options = Null)
     {
@@ -40,7 +40,7 @@ class SettingsController extends AbstractActionController
     public function updoctrineAction()
     {
 
-        if($this->getConf('developing')){
+        if ($this->isAppDevMode() && $this->userIsAllowed('ItemsReview\Controller\Admin\SettingsController', 'updoctrine')){
             $params = [
                 'process' => 'UpdateDoctrine',
             ];
@@ -59,23 +59,38 @@ class SettingsController extends AbstractActionController
 
     }
 
+
+    public function uplocaletplAction()
+    {
+
+        if ($this->isAppDevMode() && $this->userIsAllowed('ItemsReview\Controller\Admin\SettingsController', 'uplocaletpl')){
+            $params = [
+                'process' => 'UpdateLocaleTemplate',
+            ];
+            $this->jobDispatcher()->dispatch(\ItemsReview\Job\UpdateLocaleTemplate::class, $params);
+            $message = new Message(
+                'Update Locale template add to Jobs.' // @translate
+            );
+            $this->messenger()->addSuccess($message);
+        }else{
+            $message = new Message(
+                'Update Locale template not allowed.' // @translate
+            );
+            $this->messenger()->addError($message);
+        }
+        return $this->redirect()->toRoute('admin/item-review-settings', ['action' => 'edit']);
+
+    }
+
     public function editAction()
     {
 
         $form = $this->getForm(Form::class);
         $roles = $this->getAcl()->getRoleLabels();
 
-        // $this->connection = $this->services->get('Omeka\Connection');
-        // $this->apiManager = $this->services->get('Omeka\ApiManager');
-        // $this->acl = $this->services->get('Omeka\Acl');
-        // $this->settings = $this->services->get('Omeka\Settings');
-        // $this->config = $this->services->get('Config');
-        // $configs = $this->config['ItemsReview']['config'];
-        // $options = $configs['options'];
-
         $form
             ->add([
-                'name' => $this->getOps('reviewers'),
+                'name' => 'items_review_roles_reviewers',
                 'type' => 'select',
                 'options' => [
                     'label' => 'Reviewers', // @translate
@@ -83,17 +98,17 @@ class SettingsController extends AbstractActionController
                     'use_hidden_element' => true,
                 ],
                 'attributes' => [
-                    'id' => $this->getOps('reviewers'),
+                    'id' => 'items_review_roles_reviewers',
                     'multiple' => true,
                     'required' => false,
                     'class' => 'chosen-select',
                     'data-placeholder' => 'Select roles…', // @translate
-                    'value' => $this->getSets('reviewers')
+                    'value' => $this->getSets('items_review_roles_reviewers')
                 ],
             ]);
         $form
             ->add([
-                'name' => $this->getOps('listcontributorsis'),
+                'name' => 'items_review_list_contributors_is',
                 'type' => 'radio',
                 'options' => [
                     'label' => 'List contributors is', // @translate
@@ -104,13 +119,13 @@ class SettingsController extends AbstractActionController
                     ],
                 ],
                 'attributes' => [
-                    'id' => $this->getOps('listcontributorsis'),
-                    'value' => $this->getSets('listcontributorsis') ? $this->getSets('listcontributorsis') : 'list'
+                    'id' => 'items_review_list_contributors_is',
+                    'value' => $this->getSets('items_review_list_contributors_is')
                 ],
             ]);
         $form
             ->add([
-                'name' => $this->getOps('contributors'),
+                'name' => 'items_review_roles_contributors',
                 'type' => 'select',
                 'options' => [
                     'label' => 'List contributors (excludes)', // @translate
@@ -118,44 +133,45 @@ class SettingsController extends AbstractActionController
                     'use_hidden_element' => true,
                 ],
                 'attributes' => [
-                    'id' => $this->getOps('contributors'),
+                    'id' => 'items_review_roles_contributors',
                     'multiple' => true,
                     'required' => false,
                     'class' => 'chosen-select',
                     'data-placeholder' => 'Select roles…', // @translate
-                    'value' => $this->getSets('contributors')
+                    'value' => $this->getSets('items_review_roles_contributors')
                 ],
             ]);
         $form
             ->add([
-                'name' => $this->getOps('sendingnotification'),
+                'name' => 'items_review_sending_notification',
                 'type' => 'checkbox',
                 'options' => [
                     'label' => 'Sending mail notification', // @translate
-                    '' // ''
+                    'checked_value' => 'true',
+                    'unchecked_value' => 'false',
                 ],
                 'attributes' => [
-                    'id' => $this->getOps('sendingnotification'),
-                    'value' => $this->getSets('sendingnotification')
+                    'id' => 'items_review_sending_notification',
+                    'value' => $this->getSets('items_review_sending_notification')
                 ],
             ]);
         $form
             ->add([
-                'name' => $this->getOps('denyeditforcontributors'),
+                'name' => 'items_review_deny_edit_for_contributors',
                 'type' => 'radio',
                 'options' => [
                     'label' => 'Deny items edit for contributors', // @translate
                     'value_options' => $this->getConf('ops_denyedit'),
                 ],
                 'attributes' => [
-                    'id' => $this->getOps('denyeditforcontributors'),
-                    'value' => $this->getSets('denyeditforcontributors') ? $this->getSets('denyeditforcontributors') : 'never'
+                    'id' => 'items_review_deny_edit_for_contributors',
+                    'value' => $this->getSets('items_review_deny_edit_for_contributors')
                 ],
             ]);
 
 
         $form->add([
-            'name' => $this->getOps('savedatecreated'),
+            'name' => 'items_review_save_date_created',
             'type' => PropertySelect::class,
             'options' => [
                 'label' => 'Save date created Item', // @translate
@@ -164,13 +180,13 @@ class SettingsController extends AbstractActionController
                 'term_as_value' => true,
             ],
             'attributes' => [
-                'id' => $this->getOps('savedatecreated'),
+                'id' => 'items_review_save_date_created',
                 'class' => 'chosen-select',
-                'value' => $this->getSets('savedatecreated'),
+                'value' => $this->getSets('items_review_save_date_created'),
             ],
         ]);
         $form->add([
-            'name' => $this->getOps('savedateupdated'),
+            'name' => 'items_review_save_date_updated',
             'type' => PropertySelect::class,
             'options' => [
                 'label' => 'Save date updated Item', // @translate
@@ -179,13 +195,13 @@ class SettingsController extends AbstractActionController
                 'term_as_value' => true,
             ],
             'attributes' => [
-                'id' => $this->getOps('savedateupdated'),
+                'id' => 'items_review_save_date_updated',
                 'class' => 'chosen-select',
-                'value' => $this->getSets('savedateupdated'),
+                'value' => $this->getSets('items_review_save_date_updated'),
             ],
         ]);
         $form->add([
-            'name' => $this->getOps('savedateavailable'),
+            'name' => 'items_review_save_date_available',
             'type' => PropertySelect::class,
             'options' => [
                 'label' => 'Save date available Item', // @translate
@@ -194,13 +210,13 @@ class SettingsController extends AbstractActionController
                 'term_as_value' => true,
             ],
             'attributes' => [
-                'id' => $this->getOps('savedateavailable'),
+                'id' => 'items_review_save_date_available',
                 'class' => 'chosen-select',
-                'value' => $this->getSets('savedateavailable'),
+                'value' => $this->getSets('items_review_save_date_available'),
             ],
         ]);
         $form->add([
-            'name' => $this->getOps('savedatesubmitted'),
+            'name' => 'items_review_save_date_submitted',
             'type' => PropertySelect::class,
             'options' => [
                 'label' => 'Save date submitted Item', // @translate
@@ -209,13 +225,13 @@ class SettingsController extends AbstractActionController
                 'term_as_value' => true,
             ],
             'attributes' => [
-                'id' => $this->getOps('savedatesubmitted'),
+                'id' => 'items_review_save_date_submitted',
                 'class' => 'chosen-select',
-                'value' => $this->getSets('savedatesubmitted'),
+                'value' => $this->getSets('items_review_save_date_submitted'),
             ],
         ]);
         $form->add([
-            'name' => $this->getOps('savedateaccepted'),
+            'name' => 'items_review_save_date_accepted',
             'type' => PropertySelect::class,
             'options' => [
                 'label' => 'Save date accepted Item', // @translate
@@ -224,42 +240,42 @@ class SettingsController extends AbstractActionController
                 'term_as_value' => true,
             ],
             'attributes' => [
-                'id' => $this->getOps('savedateaccepted'),
+                'id' => 'items_review_save_date_accepted',
                 'class' => 'chosen-select',
-                'value' => $this->getSets('savedateaccepted'),
+                'value' => $this->getSets('items_review_save_date_accepted'),
             ],
         ]);
 
         $form
             ->add([
-                'name' => $this->getOps('showcontracts'),
+                'name' => 'items_review_show_contracts',
                 'type' => 'radio',
                 'options' => [
                     'label' => 'Show contracts', // @translate
                     'value_options' => $this->getConf('ops_showcontracts'),
                 ],
                 'attributes' => [
-                    'id' => $this->getOps('showcontracts'),
-                    'value' => $this->getSets('showcontracts') ? $this->getSets('showcontracts') : 'everywhere'
+                    'id' => 'items_review_show_contracts',
+                    'value' => $this->getSets('items_review_show_contracts')
                 ],
             ]);
         $form
             ->add([
-                'name' => $this->getOps('requirecfr'),
+                'name' => 'items_review_require_contracts_from_reviewers',
                 'type' => 'radio',
                 'options' => [
                     'label' => 'Required contracts from reviewers', // @translate
                     'value_options' => $this->getConf('ops_contracts'),
                 ],
                 'attributes' => [
-                    'id' => $this->getOps('requirecfr'),
+                    'id' => 'items_review_require_contracts_from_reviewers',
                     'required' => false,
-                    'value' => $this->getSets('requirecfr') ? $this->getSets('requirecfr') : '0'
+                    'value' => $this->getSets('items_review_require_contracts_from_reviewers')
                 ],
             ]);
         $form
             ->add([
-                'name' =>$this->getOps('defscontractsforreviewers'),
+                'name' => 'items_review_defaults_contracts_for_reviewers',
                 'type' => 'select',
                 'options' => [
                     'label' => 'Defaults contracts for reviewers', // @translate
@@ -267,31 +283,31 @@ class SettingsController extends AbstractActionController
                     'use_hidden_element' => true,
                 ],
                 'attributes' => [
-                    'id' => $this->getOps('defscontractsforreviewers'),
+                    'id' => 'items_review_defaults_contracts_for_reviewers',
                     'multiple' => true,
                     'required' => false,
                     'class' => 'chosen-select',
                     'data-placeholder' => 'Select contracts…', // @translate
-                    'value' => $this->getSets('defscontractsforreviewers')
+                    'value' => $this->getSets('items_review_defaults_contracts_for_reviewers')
                 ],
             ]);
         $form
             ->add([
-                'name' => $this->getOps('requirecfc'),
+                'name' => 'items_review_require_contracts_from_contributors',
                 'type' => 'radio',
                 'options' => [
                     'label' => 'Required contracts from contributors', // @translate
                     'value_options' => $this->getConf('ops_contracts'),
                 ],
                 'attributes' => [
-                    'id' => $this->getOps('requirecfc'),
+                    'id' => 'items_review_require_contracts_from_contributors',
                     'required' => false,
-                    'value' => $this->getSets('requirecfc') ? $this->getSets('requirecfc') : '0'
+                    'value' => $this->getSets('items_review_require_contracts_from_contributors')
                 ],
             ]);
         $form
             ->add([
-                'name' => $this->getOps('defscontractsforcontributors'),
+                'name' => 'items_review_defaults_contracts_for_contributors',
                 'type' => 'select',
                 'options' => [
                     'label' => 'Defaults contracts for contributors', // @translate
@@ -299,32 +315,32 @@ class SettingsController extends AbstractActionController
                     'use_hidden_element' => true,
                 ],
                 'attributes' => [
-                    'id' => $this->getOps('defscontractsforcontributors'),
+                    'id' => 'items_review_defaults_contracts_for_contributors',
                     'multiple' => true,
                     'required' => false,
                     'class' => 'chosen-select',
                     'data-placeholder' => 'Select contracts…', // @translate
-                    'value' => $this->getSets('defscontractsforcontributors')
+                    'value' => $this->getSets('items_review_defaults_contracts_for_contributors')
                 ],
             ]);
         $form
             ->add([
-                'name' => $this->getOps('usedefscontracts'),
+                'name' => 'items_review_use_defaults_contracts',
                 'type' => 'radio',
                 'options' => [
                     'label' => 'Use default contracts', // @translate
                     'value_options' => $this->getConf('ops_usedefscontracts'),
                 ],
                 'attributes' => [
-                    'id' => $this->getOps('usedefscontracts'),
+                    'id' => 'items_review_use_defaults_contracts',
                     'required' => false,
-                    'value' => $this->getSets('usedefscontracts') ? $this->getSets('usedefscontracts') : 'ifnotset'
+                    'value' => $this->getSets('items_review_use_defaults_contracts')
                 ],
             ]);
 
 
         $form->add([
-                'name' => $this->getOps('tplcontrannot'),
+                'name' => 'items_review_template_annotations_contracts',
                 'type' => CommonElement\OptionalResourceSelect::class,
                 'options' => [
                     'label' => 'Template for contract annotations', // @translate
@@ -339,15 +355,15 @@ class SettingsController extends AbstractActionController
                     ],
                 ],
                 'attributes' => [
-                    'id' => $this->getOps('tplcontrannot'),
+                    'id' => 'items_review_template_annotations_contracts',
                     'class' => 'chosen-select setting',
                     // 'data-setting-key' => 'value_annotations_template',
-                    'value' => $this->getSets('tplcontrannot'),
+                    'value' => $this->getSets('items_review_template_annotations_contracts'),
                 ],
             ]);
 
         $form->add([
-                'name' => $this->getOps('propertyofcommon'),
+                'name' => 'items_review_property_of_common',
                 'type' => PropertySelect::class,
                 'options' => [
                     'label' => 'Property for save general info of contracts', // @translate
@@ -355,14 +371,14 @@ class SettingsController extends AbstractActionController
                     'term_as_value' => true,
                 ],
                 'attributes' => [
-                    'id' => $this->getOps('propertyofcommon'),
+                    'id' => 'items_review_property_of_common',
                     'class' => 'chosen-select',
-                    'value' => $this->getSets('propertyofcommon') ? $this->getSets('propertyofcommon') : 'dcterms:rights',
+                    'value' => $this->getSets('items_review_property_of_common'),
                 ],
             ]);
 
         $form->add([
-                'name' => $this->getOps('propertyofcontracts'),
+                'name' => 'items_review_property_of_contracts',
                 'type' => PropertySelect::class,
                 'options' => [
                     'label' => 'Property for save of contracts', // @translate
@@ -370,14 +386,14 @@ class SettingsController extends AbstractActionController
                     'term_as_value' => true,
                 ],
                 'attributes' => [
-                    'id' => $this->getOps('propertyofcontracts'),
+                    'id' => 'items_review_property_of_contracts',
                     'class' => 'chosen-select',
-                    'value' => $this->getSets('propertyofcontracts') ? $this->getSets('propertyofcontracts') : 'dcterms:license',
+                    'value' => $this->getSets('items_review_property_of_contracts'),
                 ],
             ]);
 
         $form->add([
-                'name' => $this->getOps('propertyofcontdt'),
+                'name' => 'items_review_property_of_contract_timestamp',
                 'type' => PropertySelect::class,
                 'options' => [
                     'label' => 'Property for save timestamp of contracts', // @translate
@@ -385,14 +401,14 @@ class SettingsController extends AbstractActionController
                     'term_as_value' => true,
                 ],
                 'attributes' => [
-                    'id' => $this->getOps('propertyofcontdt'),
+                    'id' => 'items_review_property_of_contract_timestamp',
                     'class' => 'chosen-select',
-                    'value' => $this->getSets('propertyofcontdt') ? $this->getSets('propertyofcontdt') : 'dcterms:dateCopyrighted',
+                    'value' => $this->getSets('items_review_property_of_contract_timestamp'),
                 ],
             ]);
 
         $form->add([
-                'name' => $this->getOps('propertyofcontreconciliation'),
+                'name' => 'items_review_property_of_contract_reconciliation',
                 'type' => PropertySelect::class,
                 'options' => [
                     'label' => 'Property for save of contract reconciliation', // @translate
@@ -400,14 +416,14 @@ class SettingsController extends AbstractActionController
                     'term_as_value' => true,
                 ],
                 'attributes' => [
-                    'id' => $this->getOps('propertyofcontreconciliation'),
+                    'id' => 'items_review_property_of_contract_reconciliation',
                     'class' => 'chosen-select',
-                    'value' => $this->getSets('propertyofcontreconciliation') ? $this->getSets('propertyofcontreconciliation') : 'dcterms:relation',
+                    'value' => $this->getSets('items_review_property_of_contract_reconciliation'),
                 ],
             ]);
 
         $form->add([
-                'name' => $this->getOps('propertyofcontrequired'),
+                'name' => 'items_review_property_of_contract_required',
                 'type' => PropertySelect::class,
                 'options' => [
                     'label' => 'Property for save of contract required', // @translate
@@ -415,14 +431,14 @@ class SettingsController extends AbstractActionController
                     'term_as_value' => true,
                 ],
                 'attributes' => [
-                    'id' => $this->getOps('propertyofcontrequired'),
+                    'id' => 'items_review_property_of_contract_required',
                     'class' => 'chosen-select',
-                    'value' => $this->getSets('propertyofcontrequired') ? $this->getSets('propertyofcontrequired') : 'dcterms:requires',
+                    'value' => $this->getSets('items_review_property_of_contract_required'),
                 ],
             ]);
 
         $form->add([
-                'name' => $this->getOps('propertyofcontdata'),
+                'name' => 'items_review_property_of_contract_data',
                 'type' => PropertySelect::class,
                 'options' => [
                     'label' => 'Property for save of contract data', // @translate
@@ -430,14 +446,14 @@ class SettingsController extends AbstractActionController
                     'term_as_value' => true,
                 ],
                 'attributes' => [
-                    'id' => $this->getOps('propertyofcontdata'),
+                    'id' => 'items_review_property_of_contract_data',
                     'class' => 'chosen-select',
-                    'value' => $this->getSets('propertyofcontdata') ? $this->getSets('propertyofcontdata') : 'dcterms:tableOfContents',
+                    'value' => $this->getSets('items_review_property_of_contract_data'),
                 ],
             ]);
 
         $form->add([
-                'name' => $this->getOps('propertyofcontneed'),
+                'name' => 'items_review_property_of_contract_need',
                 'type' => PropertySelect::class,
                 'options' => [
                     'label' => 'Property for save of contract need', // @translate
@@ -445,15 +461,15 @@ class SettingsController extends AbstractActionController
                     'term_as_value' => true,
                 ],
                 'attributes' => [
-                    'id' => $this->getOps('propertyofcontneed'),
+                    'id' => 'items_review_property_of_contract_need',
                     'class' => 'chosen-select',
-                    'value' => $this->getSets('propertyofcontneed') ? $this->getSets('propertyofcontneed') : 'dcterms:isRequiredBy',
+                    'value' => $this->getSets('items_review_property_of_contract_need'),
                 ],
             ]);
 
 
         $form->add([
-                'name' => $this->getOps('propertyofcontname'),
+                'name' => 'items_review_property_of_contract_name',
                 'type' => PropertySelect::class,
                 'options' => [
                     'label' => 'Property for save of contract name', // @translate
@@ -461,14 +477,14 @@ class SettingsController extends AbstractActionController
                     'term_as_value' => true,
                 ],
                 'attributes' => [
-                    'id' => $this->getOps('propertyofcontname'),
+                    'id' => 'items_review_property_of_contract_name',
                     'class' => 'chosen-select',
-                    'value' => $this->getSets('propertyofcontname') ? $this->getSets('propertyofcontname') : 'dcterms:title',
+                    'value' => $this->getSets('items_review_property_of_contract_name'),
                 ],
             ]);
 
         $form->add([
-                'name' => $this->getOps('propertyofcontsigned'),
+                'name' => 'items_review_property_of_contract_signed',
                 'type' => PropertySelect::class,
                 'options' => [
                     'label' => 'Property for save of contract signer', // @translate
@@ -476,14 +492,14 @@ class SettingsController extends AbstractActionController
                     'term_as_value' => true,
                 ],
                 'attributes' => [
-                    'id' => $this->getOps('propertyofcontsigned'),
+                    'id' => 'items_review_property_of_contract_signed',
                     'class' => 'chosen-select',
-                    'value' => $this->getSets('propertyofcontsigned') ? $this->getSets('propertyofcontsigned') : 'dcterms:rightsHolder',
+                    'value' => $this->getSets('items_review_property_of_contract_signed'),
                 ],
             ]);
 
         $form->add([
-                'name' => $this->getOps('propertyofcontconforms'),
+                'name' => 'items_review_property_of_contract_conforms',
                 'type' => PropertySelect::class,
                 'options' => [
                     'label' => 'Property for save of contract conforms', // @translate
@@ -491,16 +507,16 @@ class SettingsController extends AbstractActionController
                     'term_as_value' => true,
                 ],
                 'attributes' => [
-                    'id' => $this->getOps('propertyofcontconforms'),
+                    'id' => 'items_review_property_of_contract_conforms',
                     'class' => 'chosen-select',
-                    'value' => $this->getSets('propertyofcontconforms') ? $this->getSets('propertyofcontconforms') : 'dcterms:conformsTo',
+                    'value' => $this->getSets('items_review_property_of_contract_conforms'),
                 ],
             ]);
 
         $request = $this->getRequest();
         if ($request->isPost()) {
             $post = $request->getPost()->toArray();
-            foreach($this->getConf('options') as $key){
+            foreach($this->getConf('settings') as $key => $defval){
                 if(isset($post[$key])){
                     $this->setSets($key, $post[$key]);
                 }
@@ -534,10 +550,10 @@ class SettingsController extends AbstractActionController
     public function backupingAction()
     {
 
-        $options = $this->getConf('options');
+        $settings = $this->getConf('settings');
         $tables = ['items_review_contracts', 'items_review_queries', 'items_review_status'];
         $path = $this->getConf('backups');
-        $r = $this->backuping_data($options, $tables, $path);
+        $r = $this->backuping_data($settings, $tables, $path);
         $view = new ViewModel;
         $view->setVariable('result', $r);
         return $view;
@@ -648,7 +664,7 @@ class SettingsController extends AbstractActionController
 
     }
 
-    private function backuping_data($options, $tables, $path) 
+    private function backuping_data($settings, $tables, $path) 
     {
 
         $time_zone = $this->getSets('time_zone');
@@ -666,8 +682,8 @@ class SettingsController extends AbstractActionController
         $result .= "--\n-- Backup Settings\n--\n\n";
 
         $oi = 1;
-        foreach($options as $key => $name){
-            $value = $this->getSets($key);
+        foreach($settings as $name => $defval){
+            $value = $this->getSets($name);
             if(!empty($value)){
                 if(is_array($value)){
                     $value = json_encode($value);

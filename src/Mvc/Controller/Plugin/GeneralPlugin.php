@@ -3,12 +3,12 @@
 namespace ItemsReview\Mvc\Controller\Plugin;
 
 use Laminas\Mvc\Controller\Plugin\AbstractPlugin;
-use ItemsReview\General;
+use ItemsReview\TraitGeneral;
 
 class GeneralPlugin extends AbstractPlugin
 {
 
-    use General;
+    use TraitGeneral;
 
     public function __construct($serviceLocator, $requestedName = Null, ?array $options = null)
     {

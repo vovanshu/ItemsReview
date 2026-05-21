@@ -8,11 +8,8 @@
  */
 namespace ItemsReview;
 
-if (!class_exists(\Common\TraitModule::class)) {
-    require_once dirname(__DIR__) . '/Common/TraitModule.php';
-}
-
-require_once __DIR__ . '/src/General.php';
+require_once __DIR__ . '/src/TraitGeneral.php';
+require_once __DIR__ . '/src/TraitModule.php';
 
 // use Doctrine\ORM\Events;
 use Omeka\Module\AbstractModule;
@@ -21,12 +18,12 @@ use Omeka\Permissions\Acl;
 use Laminas\EventManager\Event;
 use Laminas\EventManager\SharedEventManagerInterface;
 use Laminas\Mvc\MvcEvent;
-// use Laminas\View\Renderer\PhpRenderer;
+use Laminas\View\Renderer\PhpRenderer;
 // use Laminas\Mvc\Controller\AbstractController;
 // use Laminas\Permissions\Acl\Assertion\AssertionAggregate;
 // use ItemsReview\Controller\Admin\SettingsController;
-use Common\TraitModule;
-use ItemsReview\General;
+use ItemsReview\TraitGeneral;
+use ItemsReview\TraitModule;
 
 /**
  * ItemsReview
@@ -35,10 +32,11 @@ use ItemsReview\General;
 class Module extends AbstractModule
 {
 
+    use TraitGeneral;
     use TraitModule;
-    use General;
     
-    const NAMESPACE = __NAMESPACE__;
+    
+    // const NAMESPACE = __NAMESPACE__;
 
     // protected $acl;
     // protected $logger;
@@ -55,19 +53,19 @@ class Module extends AbstractModule
     //     return require __DIR__ . '/config/module.config.php';
     // }
 
-    public function onBootstrap(MvcEvent $event): void
-    {
+    // public function onBootstrap(MvcEvent $event): void
+    // {
 
-        parent::onBootstrap($event);
+    //     parent::onBootstrap($event);
+    //     $this->setMvcEvent($event);
+    //     // $services = $this->getServiceLocator();
+    //     // $this->acl = $services->get('Omeka\Acl');
+    //     // $this->settings = $services->get('Omeka\Settings');
+    //     // $this->common = $services->get('ItemsReview\Common');
+    //     // $this->config = $services->get('Config')['ItemsReview']['config'];
+    //     $this->addDefAclRules();
 
-        // $services = $this->getServiceLocator();
-        // $this->acl = $services->get('Omeka\Acl');
-        // $this->settings = $services->get('Omeka\Settings');
-        // $this->common = $services->get('ItemsReview\Common');
-        // $this->config = $services->get('Config')['ItemsReview']['config'];
-        $this->addDefAclRules();
-
-    }
+    // }
 
     /**
      * Add ACL rules for this module.
@@ -172,7 +170,7 @@ class Module extends AbstractModule
         $routeMatch = $this->getServiceLocator()->get('Application')->getMvcEvent()->getRouteMatch();
         if(!empty($routeMatch) && is_object($routeMatch) && method_exists($routeMatch, 'getParam')){
             if($routeMatch->getParam('__ADMIN__') && $routeMatch->getParam('action') && ($routeMatch->getParam('action') == 'add' || $routeMatch->getParam('action') == 'edit')){
-                if($this->getSets('savedatecreated') || $this->getSets('savedateupdated') || $this->getSets('savedateavailable')){
+                if($this->getSets('items_review_save_date_created') || $this->getSets('items_review_save_date_updated') || $this->getSets('items_review_save_date_available')){
                 
                     $itemID = $routeMatch->getParam('id');
                     if(!empty($itemID)){
@@ -185,21 +183,11 @@ class Module extends AbstractModule
                     $request = $event->getParam('request');
                     $data = $request->getContent();
 
-                    // $entity = $event->getParam('entity');
-                    // $request = $event->getParam('request');
-                    // $params = $request->getContent();
-
-                    // $this->getSets('savedatecreated')
-                    // $this->getSets('savedateupdated')
-                    // $this->getSets('savedateavailable')
-                    // $this->getSets('savedatesubmitted')
-                    // $this->getSets('savedateaccepted')
-
-                    if($routeMatch->getParam('action') == 'add' && !empty($prop = $this->getSets('savedatecreated'))){
+                    if($routeMatch->getParam('action') == 'add' && !empty($prop = $this->getSets('items_review_save_date_created'))){
                         $data = $this->prepProperty($data, $prop, date('Y-m-d H:i:s'));
                     }
 
-                    if($routeMatch->getParam('action') == 'edit' && !empty($prop = $this->getSets('savedateupdated'))){
+                    if($routeMatch->getParam('action') == 'edit' && !empty($prop = $this->getSets('items_review_save_date_updated'))){
                         $data = $this->prepProperty($data, $prop, date('Y-m-d H:i:s'));
                     }
 
@@ -218,16 +206,16 @@ class Module extends AbstractModule
                         }
                     }
                     if($setAvailable){
-                        if($this->getSets('savedateavailable')){
-                            $propAvailable = $this->getSets('savedateavailable');
+                        if($this->getSets('items_review_save_date_available')){
+                            $propAvailable = $this->getSets('items_review_save_date_available');
                             $data = $this->prepProperty($data, $propAvailable, date('Y-m-d H:i:s'));
                         }
                         // $status = 'approved_item';
                         // $send_message = $this->getConf('response_type', $status);
                         // $this->sendNoticeMailContributor($item, $send_message, $send_message);
                     }
-                    if(!empty($data['send_to_review']) && $this->getSets('savedatesubmitted')){
-                        $data = $this->prepProperty($data, $this->getSets('savedatesubmitted'), date('Y-m-d H:i:s'));
+                    if(!empty($data['send_to_review']) && $this->getSets('items_review_save_date_submitted')){
+                        $data = $this->prepProperty($data, $this->getSets('items_review_save_date_submitted'), date('Y-m-d H:i:s'));
                     }
 
                     // echo '<pre>';
@@ -269,12 +257,19 @@ class Module extends AbstractModule
     public function hidePropertiesInItemForm(Event $event): void
     {
 
-        if(!empty($hidingprop = $this->getSets('propertyofcontracts'))){
+        if(!empty($hidingprop = $this->getSets('items_review_property_of_contracts'))){
             $s = '<style>';
             $s .= '[data-property-term="'.$hidingprop.'"]{display: none;}';
             $s .= '</style>';
             // echo $s;
         }
+
+    }
+
+    public function getConfigForm(PhpRenderer $renderer)
+    {
+
+        return $this->redirecToURL($renderer->url('admin/item-review-settings', ['action' => 'edit']));
 
     }
 

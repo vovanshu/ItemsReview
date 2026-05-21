@@ -54,7 +54,7 @@ $ItemsReview = $this->ItemsReview();
     <?php include __DIR__.'/show-status.phtml'; ?>
 
     <?php
-    if(!empty($propCommon = $ItemsReview->getSets('propertyofcommon')) && !empty($resource->values()[$propCommon]['values'])){
+    if(!empty($propCommon = $ItemsReview->getSets('items_review_property_of_common')) && !empty($resource->values()[$propCommon]['values'])){
     ?>
         <div class="meta-group">
         <h4><?php echo $translate($resource->values()[$propCommon]['property']->label()); ?></h4>

@@ -1,910 +1,1059 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
 msgid ""
 msgstr ""
-"Content-Transfer-Encoding: 8bit\n"
-"Content-Type: text/plain; charset=UTF-8\n"
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-20 09:43+0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
-"POT-Creation-Date: 2025-10-28 14:27+0200\n"
-"Project-Id-Version: ItemsReview\n"
-"X-Domain: ItemsReview\n"
-"X-Generator: LanguagesManager\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
 
-#: modules/ItemsReview/config/module.config.php::249
-#, php-format
-msgid ""
-"Message sent from %1$s\n"
-"\n"
-"            %2$s\n"
-"\n"
-"            The message is about an Item: "%3$s"\n"
-"            %5$s\n"
-"\n"
-"            The owner of which is: "%4$s"\n"
-"            %6$s\n"
-"\n"
-"            Link to the list of the contributor\'s items\n"
-"            %7$s\n"
+#: src/Controller/Admin/QueriesController.php:60
+msgid "Sent Message"
 msgstr ""
 
-#: modules/ItemsReview/config/module.config.php::249
-#, php-format
-msgid ""
-"The contributor sent a request to the %1$s for %2$s\n"
-"\n"
-"            Request for an Item: \"%3$s\"\n"
-"            %5$s\n"
-"\n"
-"            The owner of which is: \"%4$s\"\n"
-"            %6$s\n"
-"\n"
-"            Link to the list of the contributor's items\n"
-"            %7$s"
+#: src/Controller/Admin/QueriesController.php:84
+msgid "Message sent "
 msgstr ""
 
-#: modules/ItemsReview/config/module.config.php::259
-#, php-format
-msgid ""
-"The reviewer responded on the %1$s, namely %2$s\n"
-"\n"
-"            Reviewer is: %8$s\n"
-"            %9$s\n"
-"\n"
-"            Response for item: \"%3$s\"\n"
-"            %5$s\n"
-"\n"
-"            The owner of which is: \"%4$s\"\n"
-"            %6$s\n"
-"\n"
-"            Link to the list of the contributor's items\n"
-"            %7$s"
+#: src/Controller/Admin/QueriesController.php:92
+msgid "Sent Request"
 msgstr ""
 
-#: modules/ItemsReview/Common.php:1649
-#: modules/ItemsReview/config/module.config.php:464
-msgid "agree"
+#: src/Controller/Admin/QueriesController.php:551
+msgid "Sent Response"
 msgstr ""
 
-#: modules/ItemsReview/config/module.config.php:23
-#: modules/ItemsReview/view/items-review/admin/settings/edit.phtml:18
-msgid "Update Doctrine"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:24
-#: modules/ItemsReview/view/items-review/admin/settings/backuping.phtml:18
-msgid "Backups"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:25
-msgid "Approve"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:26
-msgid "Reject"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:27
-#: modules/ItemsReview/view/items-review/admin/queries/send-message.phtml:10
-#: modules/ItemsReview/view/omeka/admin/item/browse.phtml:87
-msgid "Send Message"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:28
-msgid "Request"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:28
-msgid "Response"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:29
-msgid "Browse contracts"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:30
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:239
-msgid "Show contracts"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:31
-msgid "Add contracts"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:32
-msgid "Delete contracts"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:33
-msgid "Edit contracts"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:34
-msgid "Sign contracts"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:35
-msgid "Batch Actions"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:236
-#: modules/ItemsReview/view/items-review/admin/contracts/add.phtml:12
-#: modules/ItemsReview/view/items-review/admin/contracts/browse.phtml:26
-#: modules/ItemsReview/view/items-review/admin/contracts/edit.phtml:12
-#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:39
-#: modules/ItemsReview/view/items-review/admin/queries/send-request.phtml:11
-#: modules/ItemsReview/view/items-review/admin/settings/backuping.phtml:14
-#: modules/ItemsReview/view/items-review/admin/settings/backups.phtml:15
-#: modules/ItemsReview/view/items-review/admin/settings/edit.phtml:12
-msgid "Items Review"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:243
-#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:39
-msgid "Queries"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:250
-#: modules/ItemsReview/view/items-review/admin/contracts/browse.phtml:26
-#: modules/ItemsReview/view/items-review/admin/contracts/show.phtml:58
-#: modules/ItemsReview/view/omeka/admin/item/form.phtml:16
-msgid "Contracts"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:373
-#, php-format
-msgid "Contract \"%s\" was \"%s\" by user \"%s\" in \"%s\""
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:404
-msgid "Message from Reviewer"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:411
-msgid "Imitate"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:410
-msgid "Only in the form"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:413
-msgid "Everywhere"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:418
-msgid "On request the reviewing"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:419
-#: modules/ItemsReview/config/module.config.php:449
-msgid "On the reviewing"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:420
-msgid "If public"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:424
-msgid "If not set audience"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:429
-msgid "Reviewing the item"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:430
-msgid "Repeat reviewing the item"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:432
-msgid "Delete item"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:433
-msgid "To correct data"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:437
-#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:128
-#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:129
-msgid "Approve item"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:438
-msgid "Approved item"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:439
-msgid "Send item to revision"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:440
-#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:123
-#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:124
-msgid "Sent item to revision"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:441
-msgid "Approve edit"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:442
-msgid "Approved edit"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:443
-msgid "Reject edit"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:444
-msgid "Rejected edit"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:445
-msgid "Approve delete"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:446
-msgid "Approved delete"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:447
-msgid "Reject delete"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:448
-msgid "Rejected delete"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:450
-msgid "On the editing"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:455
-msgid "Take for reviewing"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:456
-msgid "Take for editing"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:457
-#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:116
-#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:117
-msgid "Request for clarification"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:458
-msgid "Release the reviewing"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:459
-msgid "Send for revision"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:460
-msgid "Item was updated"
-msgstr ""
-
-#: modules/ItemsReview/config/module.config.php:465
-msgid "disagree"
-msgstr ""
-
-#: modules/ItemsReview/src/Api/Adapter/ContractsAdapter.php:219
-#, php-format
-msgid "The name \"%s\" is already taken."
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/ContractsController.php:188
-msgid "Contract successfully deleted."
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/QueriesController.php:209
-msgid "Request for"
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/QueriesController.php:217
-msgid "Select reason…"
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/QueriesController.php:226
-msgid "Message (as needed)"
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/QueriesController.php:234
-msgid "Enter reason…"
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:82
-msgid "Reviewers"
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:91
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:126
-msgid "Select roles…"
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:100
-msgid "List contributors is"
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:102
-msgid "Specify below"
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:117
-msgid "List contributors (excludes)"
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:135
-msgid "Sending mail notification"
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:148
-msgid "Deny items edit for contributors"
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:162
-msgid "Save date created Item"
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:163
-msgid "Select property for save date Item when was created."
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:177
-msgid "Save date updated Item"
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:178
-msgid "Select property for save date Item when was updated."
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:192
-msgid "Save date available Item"
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:193
-msgid "Select property for save date Item when was available."
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:207
-msgid "Save date submitted Item"
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:208
-msgid "Select property for save date Item when was submitted."
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:222
-msgid "Save date accepted Item"
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:223
-msgid "Select property for save date Item when was accepted."
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:252
-msgid "Required contracts from reviewers"
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:266
-msgid "Defaults contracts for reviewers"
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:275
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:307
-msgid "Select contracts…"
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:284
-msgid "Required contracts from contributors"
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:298
-msgid "Defaults contracts for contributors"
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:316
-msgid "Use default contracts"
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:331
-#: modules/ItemsReview/src/Form/SignContractsForm.php:177
-msgid "Template for contract annotations"
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:354
-#: modules/ItemsReview/src/Form/SignContractsForm.php:201
-msgid "Property for save general info of contracts"
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:355
-#: modules/ItemsReview/src/Form/SignContractsForm.php:202
-msgid "Select property for save general info of contracts."
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:369
-#: modules/ItemsReview/src/Form/SignContractsForm.php:218
-msgid "Property for save of contracts"
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:370
-#: modules/ItemsReview/src/Form/SignContractsForm.php:219
-msgid "Select property for save of contracts."
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:384
-#: modules/ItemsReview/src/Form/SignContractsForm.php:234
-msgid "Property for save timestamp of contracts"
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:385
-#: modules/ItemsReview/src/Form/SignContractsForm.php:235
-msgid "Select property for save timestamp of contracts."
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:399
-#: modules/ItemsReview/src/Form/SignContractsForm.php:250
-msgid "Property for save of contract reconciliation"
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:400
-#: modules/ItemsReview/src/Form/SignContractsForm.php:251
-msgid "Select property for save of contract reconciliation."
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:414
-#: modules/ItemsReview/src/Form/SignContractsForm.php:266
-msgid "Property for save of contract required"
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:415
-#: modules/ItemsReview/src/Form/SignContractsForm.php:267
-msgid "Select property for save of contract required."
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:429
-#: modules/ItemsReview/src/Form/SignContractsForm.php:282
-msgid "Property for save of contract data"
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:430
-#: modules/ItemsReview/src/Form/SignContractsForm.php:283
-msgid "Select property for save of contract data."
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:444
-#: modules/ItemsReview/src/Form/SignContractsForm.php:298
-msgid "Property for save of contract need"
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:445
-#: modules/ItemsReview/src/Form/SignContractsForm.php:299
-msgid "Select property for save of contract need."
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:460
-#: modules/ItemsReview/src/Form/SignContractsForm.php:315
-msgid "Property for save of contract name"
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:461
-#: modules/ItemsReview/src/Form/SignContractsForm.php:316
-msgid "Select property for save of contract name."
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:475
-#: modules/ItemsReview/src/Form/SignContractsForm.php:331
-msgid "Property for save of contract signer"
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:476
-#: modules/ItemsReview/src/Form/SignContractsForm.php:332
-msgid "Select property for save of contract signer."
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:490
-#: modules/ItemsReview/src/Form/SignContractsForm.php:347
-#: modules/ItemsReview/src/Form/SignContractsForm.php:363
-msgid "Property for save of contract conforms"
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:491
-#: modules/ItemsReview/src/Form/SignContractsForm.php:348
-#: modules/ItemsReview/src/Form/SignContractsForm.php:364
-msgid "Select property for save of contract conforms."
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:559
-msgid "Restore successfully."
-msgstr ""
-
-#: modules/ItemsReview/src/Controller/Admin/SettingsController.php:598
-msgid "File backup successfully deleted."
-msgstr ""
-
-#: modules/ItemsReview/src/Form/SignContractsForm.php:39
-msgid "Signing contracts"
-msgstr ""
-
-#: modules/ItemsReview/src/Form/SignContractsForm.php:57
-msgid "Do signing"
-msgstr ""
-
-#: modules/ItemsReview/src/Form/SignContractsForm.php:87
-msgid "Defaults contracts for signing"
-msgstr ""
-
-#: modules/ItemsReview/src/Form/SignContractsForm.php:104
-msgid "Sign as Owner"
-msgstr ""
-
-#: modules/ItemsReview/src/Form/SignContractsForm.php:117
-msgid "Sign contracts assigned for owners"
-msgstr ""
-
-#: modules/ItemsReview/src/Form/SignContractsForm.php:130
-msgid "Items will be public"
-msgstr ""
-
-#: modules/ItemsReview/src/Form/SignContractsForm.php:131
-msgid "If checked, the items will be publicly accessible, if not, they will not be changed."
-msgstr ""
-
-#: modules/ItemsReview/src/Form/SignContractsForm.php:144
-msgid "Action if metada no exists"
-msgstr ""
-
-#: modules/ItemsReview/src/Form/SignContractsForm.php:161
-msgid "Sining timestamp"
-msgstr ""
-
-#: modules/ItemsReview/src/Form/SignContractsForm.php:162
-msgid "Select property for timestamp of contracts."
-msgstr ""
-
-#: modules/ItemsReview/src/Job/DoSignContracts.php:31
-#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:25
+#: src/Job/DoSignContracts.php:31
+#: view/items-review/admin/contracts/sign-contracts.phtml:25
 msgid "Result checking"
 msgstr ""
 
-#: modules/ItemsReview/src/Job/DoSignContracts.php:33
-#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:29
+#: src/Job/DoSignContracts.php:33
+#: view/items-review/admin/contracts/sign-contracts.phtml:29
 msgid "Need signing"
 msgstr ""
 
-#: modules/ItemsReview/src/Job/DoSignContracts.php:35
-#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:38
+#: src/Job/DoSignContracts.php:35
+#: view/items-review/admin/contracts/sign-contracts.phtml:38
 msgid "No Items found that are required to sign the contract"
 msgstr ""
 
-#: modules/ItemsReview/src/Job/DoSignContracts.php:38
-#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:45
+#: src/Job/DoSignContracts.php:38
+#: view/items-review/admin/contracts/sign-contracts.phtml:45
 msgid "Does not match the template"
 msgstr ""
 
-#: modules/ItemsReview/src/Job/DoSignContracts.php:41
-#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:55
+#: src/Job/DoSignContracts.php:41
+#: view/items-review/admin/contracts/sign-contracts.phtml:55
 msgid "Reconciliation no correct"
 msgstr ""
 
-#: modules/ItemsReview/src/Job/DoSignContracts.php:44
-#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:65
+#: src/Job/DoSignContracts.php:44
+#: view/items-review/admin/contracts/sign-contracts.phtml:65
 msgid "Body of contract no correct"
 msgstr ""
 
-#: modules/ItemsReview/src/Job/DoSignContracts.php:47
-#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:75
+#: src/Job/DoSignContracts.php:47
+#: view/items-review/admin/contracts/sign-contracts.phtml:75
 msgid "Signer of contract no correct"
 msgstr ""
 
-#: modules/ItemsReview/src/Job/DoSignContracts.php:50
-#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:85
+#: src/Job/DoSignContracts.php:50
+#: view/items-review/admin/contracts/sign-contracts.phtml:85
 msgid "Other properties of contract no correct"
 msgstr ""
 
-#: modules/ItemsReview/src/Job/DoSignContracts.php:54
-#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:97
+#: src/Job/DoSignContracts.php:54
+#: view/items-review/admin/contracts/sign-contracts.phtml:97
 msgid "Result signing"
 msgstr ""
 
-#: modules/ItemsReview/src/Job/DoSignContracts.php:56
-#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:119
+#: src/Job/DoSignContracts.php:56
+#: view/items-review/admin/contracts/sign-contracts.phtml:119
 msgid "Succes signed"
 msgstr ""
 
-#: modules/ItemsReview/src/Job/DoSignContracts.php:59
-#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:129
+#: src/Job/DoSignContracts.php:59
+#: view/items-review/admin/contracts/sign-contracts.phtml:129
 msgid "Signing fail"
 msgstr ""
 
-#: modules/ItemsReview/src/Job/DoSignContracts.php:62
-#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:139
+#: src/Job/DoSignContracts.php:62
+#: view/items-review/admin/contracts/sign-contracts.phtml:139
 msgid "No signing"
 msgstr ""
 
-#: modules/ItemsReview/src/Job/DoSignContracts.php:65
-#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:149
+#: src/Job/DoSignContracts.php:65
+#: view/items-review/admin/contracts/sign-contracts.phtml:149
 msgid "Metadata have error"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/add.phtml:12
+#: src/TraitGeneral.php:1330
+msgid "agree"
+msgstr ""
+
+#: view/items-review/admin/contracts/add.phtml:12
 msgid "New contract"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/browse.phtml:49
+#: view/items-review/admin/contracts/add.phtml:12
+#: view/items-review/admin/contracts/browse.phtml:26
+#: view/items-review/admin/contracts/edit.phtml:12
+#: view/items-review/admin/queries/browse.phtml:39
+#: view/items-review/admin/queries/send-request.phtml:11
+#: view/items-review/admin/settings/backuping.phtml:14
+#: view/items-review/admin/settings/backups.phtml:15
+#: view/items-review/admin/settings/edit.phtml:16
+msgid "Items Review"
+msgstr ""
+
+#: view/items-review/admin/contracts/browse.phtml:26
+#: view/items-review/admin/contracts/show.phtml:58
+#: view/omeka/admin/item/form.phtml:16
+msgid "Contracts"
+msgstr ""
+
+#: view/items-review/admin/contracts/browse.phtml:49
 msgid "There are no contracts."
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/browse.phtml:76
-#: modules/ItemsReview/view/items-review/admin/contracts/browse.phtml:77
+#: view/items-review/admin/contracts/browse.phtml:76
+#: view/items-review/admin/contracts/browse.phtml:77
 msgid "Edit name"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/contracts-resource.phtml:59
-#: modules/ItemsReview/view/items-review/admin/contracts/contracts-resource.phtml:90
+#: view/items-review/admin/contracts/contracts-resource.phtml:59
+#: view/items-review/admin/contracts/contracts-resource.phtml:90
 msgid "Wait data from form"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/contracts-resource.phtml:71
+#: view/items-review/admin/contracts/contracts-resource.phtml:71
 msgid "Request data"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/contracts-resource.phtml:95
+#: view/items-review/admin/contracts/contracts-resource.phtml:95
 msgid "I disagree"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/contracts-resource.phtml:96
+#: view/items-review/admin/contracts/contracts-resource.phtml:96
 msgid "I agree"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/contracts-resource.phtml:100
+#: view/items-review/admin/contracts/contracts-resource.phtml:100
 msgid "Signer"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/edit.phtml:12
+#: view/items-review/admin/contracts/edit.phtml:12
 msgid "Edit contract"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/edit.phtml:26
+#: view/items-review/admin/contracts/edit.phtml:26
 msgid "Required inputs"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:23
+#: view/items-review/admin/contracts/header-form.phtml:23
 msgid "Add auto-text from Properties"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:28
+#: view/items-review/admin/contracts/header-form.phtml:28
 msgid "Time"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:29
+#: view/items-review/admin/contracts/header-form.phtml:29
 msgid "TimeStamp"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:36
+#: view/items-review/admin/contracts/header-form.phtml:36
 msgid "Titles"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:37
+#: view/items-review/admin/contracts/header-form.phtml:37
 msgid "1st Title"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:38
+#: view/items-review/admin/contracts/header-form.phtml:38
 msgid "2nd Title"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:39
+#: view/items-review/admin/contracts/header-form.phtml:39
 msgid "3th Title"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:42
+#: view/items-review/admin/contracts/header-form.phtml:42
 msgid "Creators"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:43
+#: view/items-review/admin/contracts/header-form.phtml:43
 msgid "1st Creator"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:44
+#: view/items-review/admin/contracts/header-form.phtml:44
 msgid "2nd Creator"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:45
+#: view/items-review/admin/contracts/header-form.phtml:45
 msgid "3th Creator"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:48
+#: view/items-review/admin/contracts/header-form.phtml:48
 msgid "Issueds"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:49
+#: view/items-review/admin/contracts/header-form.phtml:49
 msgid "1st Issued"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:50
+#: view/items-review/admin/contracts/header-form.phtml:50
 msgid "2nd Issued"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:51
+#: view/items-review/admin/contracts/header-form.phtml:51
 msgid "3th Issued"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:54
+#: view/items-review/admin/contracts/header-form.phtml:54
 msgid "Publishers"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:55
+#: view/items-review/admin/contracts/header-form.phtml:55
 msgid "1st Publisher"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:56
+#: view/items-review/admin/contracts/header-form.phtml:56
 msgid "2nd Publisher"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/header-form.phtml:57
+#: view/items-review/admin/contracts/header-form.phtml:57
 msgid "3th Publisher"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/show-details.phtml:16
-#: modules/ItemsReview/view/items-review/admin/contracts/show.phtml:31
+#: view/items-review/admin/contracts/show-details.phtml:16
+#: view/items-review/admin/contracts/show.phtml:31
 msgid "Internal id"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/show.phtml:17
+#: view/items-review/admin/contracts/show.phtml:17
 msgid "Contract"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:8
+#: view/items-review/admin/contracts/sign-contracts.phtml:8
 msgid "Signing contracts Items"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:101
+#: view/items-review/admin/contracts/sign-contracts.phtml:101
 msgid "Signing Items in background jobs"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:109
+#: view/items-review/admin/contracts/sign-contracts.phtml:109
 msgid "Count jobs"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:174
+#: view/items-review/admin/contracts/sign-contracts.phtml:174
 #, php-format
 msgid "You are wanted signing contracts the following %s items:"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/sign-contracts.phtml:181
+#: view/items-review/admin/contracts/sign-contracts.phtml:181
 #, php-format
 msgid "You are wanted signing contracts for %s items."
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:23
-#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:72
-#: modules/ItemsReview/view/omeka/admin/item/show-status.phtml:21
+#: view/items-review/admin/queries/browse.phtml:23
+#: view/items-review/admin/queries/browse.phtml:75
+#: view/omeka/admin/item/show-status.phtml:21
 msgid "Message"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:27
-#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:77
-#: modules/ItemsReview/view/omeka/admin/item/show-status.phtml:17
+#: view/items-review/admin/queries/browse.phtml:27
+#: view/items-review/admin/queries/browse.phtml:77
+#: view/omeka/admin/item/show-status.phtml:17
 msgid "Timestamp"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:60
+#: view/items-review/admin/queries/browse.phtml:39
+msgid "Queries"
+msgstr ""
+
+#: view/items-review/admin/queries/browse.phtml:60
 msgid "There are no queries."
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:97
-#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:98
+#: view/items-review/admin/queries/browse.phtml:103
+#: view/items-review/admin/queries/browse.phtml:104
 msgid "Release review"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:104
-#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:105
+#: view/items-review/admin/queries/browse.phtml:110
+#: view/items-review/admin/queries/browse.phtml:111
 msgid "Take for review"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:111
-#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:112
+#: view/items-review/admin/queries/browse.phtml:117
+#: view/items-review/admin/queries/browse.phtml:118
 msgid "Take for edit"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:135
-#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:136
+#: view/items-review/admin/queries/browse.phtml:122
+#: view/items-review/admin/queries/browse.phtml:123
+msgid "Request for clarification"
+msgstr ""
+
+#: view/items-review/admin/queries/browse.phtml:129
+#: view/items-review/admin/queries/browse.phtml:130
+msgid "Sent item to revision"
+msgstr ""
+
+#: view/items-review/admin/queries/browse.phtml:134
+#: view/items-review/admin/queries/browse.phtml:135
+msgid "Approve item"
+msgstr ""
+
+#: view/items-review/admin/queries/browse.phtml:141
+#: view/items-review/admin/queries/browse.phtml:142
 msgid "Reject actions"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:140
-#: modules/ItemsReview/view/items-review/admin/queries/browse.phtml:141
+#: view/items-review/admin/queries/browse.phtml:146
+#: view/items-review/admin/queries/browse.phtml:147
 msgid "Approve actions"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/queries/onreview.phtml:9
-#: modules/ItemsReview/view/items-review/admin/queries/request-confirm.phtml:10
-#: modules/ItemsReview/view/items-review/admin/queries/send-request.phtml:11
-#: modules/ItemsReview/view/items-review/admin/queries/send-request.phtml:18
-#: modules/ItemsReview/view/omeka/admin/item/browse.phtml:87
-#: modules/ItemsReview/view/omeka/admin/media/browse.phtml:72
+#: view/items-review/admin/queries/onreview.phtml:9
+#: view/items-review/admin/queries/request-confirm.phtml:9
+#: view/items-review/admin/queries/send-request.phtml:11
+#: view/items-review/admin/queries/send-request.phtml:18
+#: view/omeka/admin/item/browse.phtml:96 view/omeka/admin/media/browse.phtml:72
 msgid "Send Request"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/queries/onreview.phtml:11
+#: view/items-review/admin/queries/onreview.phtml:11
 msgid "Your request is being processed, please wait."
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/queries/request-confirm.phtml:15
-#: modules/ItemsReview/view/items-review/admin/queries/send-request.phtml:23
+#: view/items-review/admin/queries/request-confirm.phtml:14
+#: view/items-review/admin/queries/send-request.phtml:23
 msgid "Require agree contract"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/queries/response-message.phtml:16
+#: view/items-review/admin/queries/response-message.phtml:16
 msgid "Anwer"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/settings/backuping.phtml:14
-#: modules/ItemsReview/view/items-review/admin/settings/backups.phtml:15
-#: modules/ItemsReview/view/items-review/admin/settings/edit.phtml:16
+#: view/items-review/admin/queries/response-message.phtml:18
+msgid "Request from"
+msgstr ""
+
+#: view/items-review/admin/queries/send-message.phtml:9
+#: view/omeka/admin/item/browse.phtml:87
+msgid "Send Message"
+msgstr ""
+
+#: view/items-review/admin/settings/backuping.phtml:14
+#: view/items-review/admin/settings/backups.phtml:15
 msgid "Backup"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/settings/backups.phtml:25
+#: view/items-review/admin/settings/backuping.phtml:18
+#: view/items-review/admin/settings/edit.phtml:25
+msgid "Backups"
+msgstr ""
+
+#: view/items-review/admin/settings/backups.phtml:19
+msgid "Backuping"
+msgstr ""
+
+#: view/items-review/admin/settings/backups.phtml:25
 msgid "Backups file no found."
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/settings/backups.phtml:33
+#: view/items-review/admin/settings/backups.phtml:33
 msgid "Actions"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/settings/details.phtml:5
+#: view/items-review/admin/settings/delete-confirm.phtml:6
+msgid "Delete backup"
+msgstr ""
+
+#: view/items-review/admin/settings/delete-confirm.phtml:7
+#, php-format
+msgid "Are you sure you would like to delete the file %s?"
+msgstr ""
+
+#: view/items-review/admin/settings/details.phtml:5
 msgid "Details backup"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/settings/details.phtml:6
+#: view/items-review/admin/settings/details.phtml:6
 #, php-format
 msgid "File %s backup content"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/settings/restore-confirm.phtml:3
-msgid "Confirm restore"
+#: view/items-review/admin/settings/edit.phtml:21
+msgid "Maintenance"
 msgstr ""
 
-#: modules/ItemsReview/view/omeka/admin/item/browse.phtml:41
-msgid "Sign contracts selected"
+#: view/items-review/admin/settings/edit.phtml:30
+msgid "Update Doctrine"
 msgstr ""
 
-#: modules/ItemsReview/view/omeka/admin/item/browse.phtml:42
-msgid "Sign contracts all"
+#: view/items-review/admin/settings/edit.phtml:35
+msgid "Update Locale template"
 msgstr ""
 
-#: modules/ItemsReview/view/omeka/admin/item/form.phtml:68
-msgid "Send to review"
+#: view/items-review/admin/settings/restore-confirm.phtml:6
+msgid "Restore backup"
 msgstr ""
 
-#: modules/ItemsReview/view/omeka/admin/item/show-status.phtml:15
-msgid "Item status"
+#: view/items-review/admin/settings/restore-confirm.phtml:7
+#, php-format
+msgid "Are you sure you would like to restore data from file %s?"
 msgstr ""
 
-#: modules/ItemsReview/view/items-review/admin/contracts/contracts-resource.phtml:92
-msgid "Request data and reset reconciliation"
-msgstr ""
-
-#: modules/ItemsReview/view/items-review/admin/contracts/contracts-resource.phtml:96
-msgid "Signed the contract"
-msgstr ""
-
-#: modules/ItemsReview/view/omeka/admin/item/browse.phtml:23
-#: modules/ItemsReview/view/omeka/admin/item-set/browse.phtml:24
-#: modules/ItemsReview/view/omeka/admin/media/browse.phtml:22
-msgid "Show only mine"
-msgstr ""
-
-#: modules/ItemsReview/view/omeka/admin/item/browse.phtml:25
-#: modules/ItemsReview/view/omeka/admin/item-set/browse.phtml:26
-#: modules/ItemsReview/view/omeka/admin/media/browse.phtml:24
-msgid "Show all"
-msgstr ""
-
+#: view/omeka/admin/item/add.phtml:15
 msgid "Add draft"
 msgstr ""
 
+#: view/omeka/admin/item/browse.phtml:41
+msgid "Sign contracts selected"
+msgstr ""
+
+#: view/omeka/admin/item/browse.phtml:42
+msgid "Sign contracts all"
+msgstr ""
+
+#: view/omeka/admin/item/edit.phtml:24
 msgid "Save draft"
 msgstr ""
 
+#: view/omeka/admin/item/form.phtml:68
+msgid "Send to review"
+msgstr ""
+
+#: view/omeka/admin/item/show-status.phtml:15
+msgid "Item status"
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:49
+msgid "Update Doctrine Module add to Jobs."
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:54
+msgid "Update Doctrine Module not allowed."
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:72
+msgid "Update Locale template add to Jobs."
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:77
+msgid "Update Locale template not allowed."
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:96
+msgid "Reviewers"
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:105
+#: src/Controller/Admin/SettingsController.php:140
+#: src/Form/ContractsForm.php:54
+msgid "Select roles…"
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:114
+msgid "List contributors is"
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:116
+msgid "Specify below"
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:117
+msgid "Apply for other but set exclude (reviewers always excluded)"
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:131
+msgid "List contributors (excludes)"
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:149
+msgid "Sending mail notification"
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:163
+msgid "Deny items edit for contributors"
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:177
+msgid "Save date created Item"
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:178
+msgid "Select property for save date Item when was created."
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:192
+msgid "Save date updated Item"
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:193
+msgid "Select property for save date Item when was updated."
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:207
+msgid "Save date available Item"
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:208
+msgid "Select property for save date Item when was available."
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:222
+msgid "Save date submitted Item"
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:223
+msgid "Select property for save date Item when was submitted."
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:237
+msgid "Save date accepted Item"
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:238
+msgid "Select property for save date Item when was accepted."
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:254 config/module.config.php:31
+msgid "Show contracts"
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:267
+msgid "Required contracts from reviewers"
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:281
+msgid "Defaults contracts for reviewers"
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:290
+#: src/Controller/Admin/SettingsController.php:322
+#: src/Form/SignContractsForm.php:96
+msgid "Select contracts…"
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:299
+msgid "Required contracts from contributors"
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:313
+msgid "Defaults contracts for contributors"
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:331
+msgid "Use default contracts"
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:346
+#: src/Form/SignContractsForm.php:177
+msgid "Template for contract annotations"
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:369
+#: src/Form/SignContractsForm.php:201
+msgid "Property for save general info of contracts"
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:370
+#: src/Form/SignContractsForm.php:202
+msgid "Select property for save general info of contracts."
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:384
+#: src/Form/SignContractsForm.php:218
+msgid "Property for save of contracts"
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:385
+#: src/Form/SignContractsForm.php:219
+msgid "Select property for save of contracts."
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:399
+#: src/Form/SignContractsForm.php:234
+msgid "Property for save timestamp of contracts"
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:400
+#: src/Form/SignContractsForm.php:235
+msgid "Select property for save timestamp of contracts."
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:414
+#: src/Form/SignContractsForm.php:250
+msgid "Property for save of contract reconciliation"
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:415
+#: src/Form/SignContractsForm.php:251
+msgid "Select property for save of contract reconciliation."
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:429
+#: src/Form/SignContractsForm.php:266
+msgid "Property for save of contract required"
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:430
+#: src/Form/SignContractsForm.php:267
+msgid "Select property for save of contract required."
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:444
+#: src/Form/SignContractsForm.php:282
+msgid "Property for save of contract data"
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:445
+#: src/Form/SignContractsForm.php:283
+msgid "Select property for save of contract data."
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:459
+#: src/Form/SignContractsForm.php:298
+msgid "Property for save of contract need"
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:460
+#: src/Form/SignContractsForm.php:299
+msgid "Select property for save of contract need."
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:475
+#: src/Form/SignContractsForm.php:315
+msgid "Property for save of contract name"
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:476
+#: src/Form/SignContractsForm.php:316
+msgid "Select property for save of contract name."
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:490
+#: src/Form/SignContractsForm.php:331
+msgid "Property for save of contract signer"
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:491
+#: src/Form/SignContractsForm.php:332
+msgid "Select property for save of contract signer."
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:505
+#: src/Form/SignContractsForm.php:347 src/Form/SignContractsForm.php:363
+msgid "Property for save of contract conforms"
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:506
+#: src/Form/SignContractsForm.php:348 src/Form/SignContractsForm.php:364
+msgid "Select property for save of contract conforms."
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:525
+msgid "Settings save successfully."
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:574
+msgid "Restore successfully."
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:577
+msgid "Restore failed!"
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:580
+msgid "Restore failed - file no found!"
+msgstr ""
+
+#: src/Controller/Admin/SettingsController.php:613
+msgid "File backup successfully deleted."
+msgstr ""
+
+#: src/Controller/Admin/QueriesController.php:172
+msgid "id"
+msgstr ""
+
+#: src/Controller/Admin/QueriesController.php:224
+#: src/Controller/Admin/QueriesController.php:324
+#: src/Controller/Admin/QueriesController.php:477
+msgid "Enter reason…"
+msgstr ""
+
+#: src/Controller/Admin/QueriesController.php:233
+msgid "Send"
+msgstr ""
+
+#: src/Controller/Admin/QueriesController.php:282
+msgid "request"
+msgstr ""
+
+#: src/Controller/Admin/QueriesController.php:299
+msgid "Request for"
+msgstr ""
+
+#: src/Controller/Admin/QueriesController.php:307
+msgid "Select reason…"
+msgstr ""
+
+#: src/Controller/Admin/QueriesController.php:316
+#: src/Controller/Admin/QueriesController.php:470
+msgid "Message (as needed)"
+msgstr ""
+
+#: src/Controller/Admin/QueriesController.php:506
+msgid "Item no exists"
+msgstr ""
+
+#: src/Controller/Admin/ContractsController.php:121
+msgid "Contract successfully created."
+msgstr ""
+
+#: src/Controller/Admin/ContractsController.php:166
+msgid "Contract successfully update."
+msgstr ""
+
+#: src/Controller/Admin/ContractsController.php:188
+msgid "Contract successfully deleted."
+msgstr ""
+
+#: src/Job/SendMail.php:34
+msgid "Omeka\\Mailer"
+msgstr ""
+
+#: src/TraitModule.php:114 src/TraitModule.php:399
+msgid "This module requires the module \"{module}\"."
+msgstr ""
+
+#: src/TraitModule.php:119
+msgid "This module requires modules \"{modules}\"."
+msgstr ""
+
+#: src/TraitModule.php:129
+msgid ""
+"This module cannot install its tables, because they exist already. Try to "
+"remove them first."
+msgstr ""
+
+#: src/TraitModule.php:307
+msgid "The module removed tables \"{tables}\" from a previous broken install."
+msgstr ""
+
+#: src/TraitModule.php:394
+msgid ""
+"This module requires the module \"{module}\", version {version} or above."
+msgstr ""
+
+#: src/TraitModule.php:507
+msgid ""
+"The module \"{module}\" was automatically deactivated because the "
+"dependencies are unavailable."
+msgstr ""
+
+#: src/TraitModule.php:526
+msgid "The directory \"{path}\" is not writeable."
+msgstr ""
+
+#: src/TraitModule.php:537
+msgid "The directory \"{path}\" is not writeable: {error}."
+msgstr ""
+
+#: src/Form/ContractsForm.php:75
+msgid "Select this if you want contract to be active."
+msgstr ""
+
+#: src/Form/ContractsForm.php:105
+msgid "Content"
+msgstr ""
+
+#: src/Form/SignContractsForm.php:39
+msgid "Signing contracts"
+msgstr ""
+
+#: src/Form/SignContractsForm.php:57
+msgid "Do signing"
+msgstr ""
+
+#: src/Form/SignContractsForm.php:74
+msgid "Items by job"
+msgstr ""
+
+#: src/Form/SignContractsForm.php:87
+msgid "Defaults contracts for signing"
+msgstr ""
+
+#: src/Form/SignContractsForm.php:104
+msgid "Sign as Owner"
+msgstr ""
+
+#: src/Form/SignContractsForm.php:117
+msgid "Sign contracts assigned for owners"
+msgstr ""
+
+#: src/Form/SignContractsForm.php:130
+msgid "Items will be public"
+msgstr ""
+
+#: src/Form/SignContractsForm.php:131
+msgid ""
+"If checked, the items will be publicly accessible, if not, they will not be "
+"changed."
+msgstr ""
+
+#: src/Form/SignContractsForm.php:144
+msgid "Action if metada no exists"
+msgstr ""
+
+#: src/Form/SignContractsForm.php:161
+msgid "Sining timestamp"
+msgstr ""
+
+#: src/Form/SignContractsForm.php:162
+msgid "Select property for timestamp of contracts."
+msgstr ""
+
+#: src/Api/Adapter/ContractsAdapter.php:219
+#, php-format
+msgid "The name \"%s\" is already taken."
+msgstr ""
+
+#: config/module.config.php:25
+msgid "Approve"
+msgstr ""
+
+#: config/module.config.php:26
+msgid "Reject"
+msgstr ""
+
+#: config/module.config.php:28
+msgid "Request"
+msgstr ""
+
+#: config/module.config.php:29
+msgid "Response"
+msgstr ""
+
+#: config/module.config.php:30
+msgid "Browse contracts"
+msgstr ""
+
+#: config/module.config.php:32
+msgid "Add contracts"
+msgstr ""
+
+#: config/module.config.php:33
+msgid "Delete contracts"
+msgstr ""
+
+#: config/module.config.php:34
+msgid "Edit contracts"
+msgstr ""
+
+#: config/module.config.php:35
+msgid "Sign contracts"
+msgstr ""
+
+#: config/module.config.php:36
+msgid "Batch Actions"
+msgstr ""
+
+#: config/module.config.php:37
+msgid "Batch Actions contracts"
+msgstr ""
+
+#: config/module.config.php:243
+msgid "o-icon- fa-file-signature"
+msgstr ""
+
+#: config/module.config.php:399
+#, php-format
+msgid "Contract \"%s\" was \"%s\" by user \"%s\" in \"%s\""
+msgstr ""
+
+#: config/module.config.php:400
+msgid "Message from Reviewer"
+msgstr ""
+
+#: config/module.config.php:401
+#, php-format
+msgid ""
+"Message sent from %1$s\n"
+"\n"
+"        %2$s\n"
+"\n"
+"        The message is about an Item: \"%3$s\"\n"
+"        %5$s\n"
+"\n"
+"        The owner of which is: \"%4$s\"\n"
+"        %6$s\n"
+"\n"
+"        Link to the list of the contributor's items\n"
+"        %7$s"
+msgstr ""
+
+#: config/module.config.php:413
+#, php-format
+msgid ""
+"The contributor sent a request to the %1$s for %2$s\n"
+"\n"
+"        Request for an Item: \"%3$s\"\n"
+"        %5$s\n"
+"\n"
+"        The owner of which is: \"%4$s\"\n"
+"        %6$s\n"
+"\n"
+"        Link to the list of the contributor's items\n"
+"        %7$s"
+msgstr ""
+
+#: config/module.config.php:423
+#, php-format
+msgid ""
+"The reviewer responded on the %1$s, namely %2$s\n"
+"\n"
+"        Reviewer is: %8$s\n"
+"        %9$s\n"
+"\n"
+"        Response for item: \"%3$s\"\n"
+"        %5$s\n"
+"\n"
+"        The owner of which is: \"%4$s\"\n"
+"        %6$s\n"
+"\n"
+"        Link to the list of the contributor's items\n"
+"        %7$s"
+msgstr ""
+
+#: config/module.config.php:444
+msgid "Imitate"
+msgstr ""
+
+#: config/module.config.php:450
+msgid "Only in the form"
+msgstr ""
+
+#: config/module.config.php:453
+msgid "Everywhere"
+msgstr ""
+
+#: config/module.config.php:457
+msgid "On request the reviewing"
+msgstr ""
+
+#: config/module.config.php:458 config/module.config.php:485
+msgid "On the reviewing"
+msgstr ""
+
+#: config/module.config.php:459
+msgid "If public"
+msgstr ""
+
+#: config/module.config.php:462
+msgid "If not set audience"
+msgstr ""
+
+#: config/module.config.php:466
+msgid "Reviewing the item"
+msgstr ""
+
+#: config/module.config.php:467
+msgid "Repeat reviewing the item"
+msgstr ""
+
+#: config/module.config.php:469
+msgid "Delete item"
+msgstr ""
+
+#: config/module.config.php:470
+msgid "To correct data"
+msgstr ""
+
+#: config/module.config.php:474
+msgid "Approved item"
+msgstr ""
+
+#: config/module.config.php:475
+msgid "Send item to revision"
+msgstr ""
+
+#: config/module.config.php:477
+msgid "Approve edit"
+msgstr ""
+
+#: config/module.config.php:478
+msgid "Approved edit"
+msgstr ""
+
+#: config/module.config.php:479
+msgid "Reject edit"
+msgstr ""
+
+#: config/module.config.php:480
+msgid "Rejected edit"
+msgstr ""
+
+#: config/module.config.php:481
+msgid "Approve delete"
+msgstr ""
+
+#: config/module.config.php:482
+msgid "Approved delete"
+msgstr ""
+
+#: config/module.config.php:483
+msgid "Reject delete"
+msgstr ""
+
+#: config/module.config.php:484
+msgid "Rejected delete"
+msgstr ""
+
+#: config/module.config.php:486
+msgid "On the editing"
+msgstr ""
+
+#: config/module.config.php:490
+msgid "Take for reviewing"
+msgstr ""
+
+#: config/module.config.php:491
+msgid "Take for editing"
+msgstr ""
+
+#: config/module.config.php:493
+msgid "Release the reviewing"
+msgstr ""
+
+#: config/module.config.php:494
+msgid "Send for revision"
+msgstr ""
+
+#: config/module.config.php:495
+msgid "Item was updated"
+msgstr ""
+
+#: config/module.config.php:499
+msgid "disagree"
+msgstr ""
+
+#: view/items-review/admin/settings/restore-confirm.phtml:3
+msgid "Confirm restore"
+msgstr ""

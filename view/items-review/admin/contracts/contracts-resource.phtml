@@ -69,8 +69,8 @@ if($contracts):
     </div>
     <?php
         $request_data_label = $translate('Request data');
-        if(!empty($content = $ItemsReview->getValInContractByProp($contractValues, 'propertyofcontracts', $cont->id()))):
-            if(!empty($reconciliation = $ItemsReview->getValInContractByProp($contractValues, 'propertyofcontreconciliation', $cont->id()))){
+        if(!empty($content = $ItemsReview->getValInContractByProp($contractValues, 'items_review_property_of_contracts', $cont->id()))):
+            if(!empty($reconciliation = $ItemsReview->getValInContractByProp($contractValues, 'items_review_property_of_contract_reconciliation', $cont->id()))){
                 $reconciliation_state = '';
                 if($reconciliation == 'agree'){
                     $agree = 'checked=checked';
@@ -95,7 +95,7 @@ if($contracts):
         <label id="reconciliation" class="button<?= $reconciliation_state ?>" for="cont-<?= $cont->id() ?>-disagree" type="button" rel="cont-<?= $cont->id() ?>" value="disagree"><input id="cont-<?= $cont->id() ?>-disagree" type="radio" name="contract[<?= $cont->id() ?>][reconciliation]" value="disagree"<?= $disagree ?>></input><span><?= $translate('I disagree') ?></span></label>
         <label id="reconciliation" class="button<?= $reconciliation_state ?>" for="cont-<?= $cont->id() ?>-agree" type="button" rel="cont-<?= $cont->id() ?>" value="agree"><input id="cont-<?= $cont->id() ?>-agree" type="radio" name="contract[<?= $cont->id() ?>][reconciliation]" value="agree"<?= $agree ?>></input><span><?= $translate('I agree') ?> <?= $requiredtitle ?></span></label>
         <button id="request-data" type="button" class="button" rel="cont-<?= $cont->id() ?>"><?= $request_data_label ?></button>
-        <?php if(!empty($signer = $ItemsReview->getValInContractByProp($contractValues, 'propertyofcontsigned', $cont->id()))): ?>
+        <?php if(!empty($signer = $ItemsReview->getValInContractByProp($contractValues, 'items_review_property_of_contract_signed', $cont->id()))): ?>
         <input type="hidden" id="cont-<?= $cont->id() ?>-signed" name="contract[<?= $cont->id() ?>][signed]" value="<?= $signer ?>"></input>
         <?= $hyperlink($translate('Signer').': '.$ItemsReview->getUser($signer, 'name'), $this->url('admin/id', ['controller' => 'user', 'action' => 'show', 'id' => $signer], true), ['class' => 'button', 'target' => '_blank']) ?>
         <?php endif; ?>

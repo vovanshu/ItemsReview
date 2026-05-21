@@ -3,12 +3,12 @@ namespace ItemsReview\Controller\Admin;
 
 use Laminas\View\Model\ViewModel;
 use Laminas\Mvc\Controller\AbstractActionController;
-use ItemsReview\General;
+use ItemsReview\TraitGeneral;
 
 class IndexController extends \Omeka\Controller\Admin\IndexController
 {
 
-    use General;
+    use TraitGeneral;
 
     public function __construct($serviceLocator = Null)
     {
@@ -32,9 +32,9 @@ class IndexController extends \Omeka\Controller\Admin\IndexController
         }
 
         $allowedItemSetsCount = $itemSetsResponse->getTotalResults();
-        if($this->getServiceLocator()->has('RolesManager\Common')){
-            $RMC = $this->getServiceLocator()->get('RolesManager\Common');
-            $allowed = $RMC->getCurrentRoleOps('o:allowed_item_sets');
+        if($this->getServiceLocator()->has('RolesManager')){
+            $RolesManager = $this->getServiceLocator()->get('RolesManager');
+            $allowed = $RolesManager->getCurrentRoleOps('o:allowed_item_sets');
             if(!empty($allowed) && is_array($allowed)){
                 $allowedItemSetsResponse = $this->api()->search('item_sets', ['id' => join(',', $allowed)]);
                 $allowedItemSetsCount = $allowedItemSetsResponse->getTotalResults();

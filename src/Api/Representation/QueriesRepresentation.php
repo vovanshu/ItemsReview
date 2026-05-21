@@ -6,7 +6,7 @@ use Omeka\Api\Representation\AbstractEntityRepresentation;
 use Omeka\Api\Representation\AbstractResourceEntityRepresentation;
 use Omeka\Api\Representation\UserRepresentation;
 use Omeka\Entity\AbstractEntity;
-use ItemsReview\General;
+use ItemsReview\TraitGeneral;
 
 /**
  * Querie representation.
@@ -14,7 +14,7 @@ use ItemsReview\General;
 class QueriesRepresentation extends AbstractEntityRepresentation
 {
 
-    use General;
+    use TraitGeneral;
 
     /**
      * Cache for the counts of resources.

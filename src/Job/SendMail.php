@@ -5,12 +5,12 @@ namespace ItemsReview\Job;
 use Omeka\Job\AbstractJob;
 // use Omeka\Stdlib\Mailer as MailerService;
 use Laminas\Mail\Exception\ExceptionInterface as MailException;
-use ItemsReview\General;
+use ItemsReview\TraitGeneral;
 
 class SendMail extends AbstractJob
 {
 
-    use General;
+    use TraitGeneral;
     
     public function perform(): void
     {

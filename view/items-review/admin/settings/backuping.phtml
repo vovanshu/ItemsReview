@@ -17,7 +17,7 @@ $this->htmlElement('body')->appendAttribute('class', 'items-review backup');
     <?= $hyperlink($translate('Configure'), $this->url('admin/item-review-settings', ['action' => 'edit']), ['class' => 'button']) ?>
     <?= $hyperlink($translate('Backups'), $this->url('admin/item-review-settings', ['action' => 'backups']), ['class' => 'button']) ?>
 </div>
-<fieldset id="general" class="section active"></fieldset>
+<fieldset id="general" class="section active">
 <?php
 foreach($result as $k => $v){
     echo $k.' - '.$v.'<br>';

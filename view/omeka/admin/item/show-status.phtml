@@ -1,5 +1,6 @@
 
 <?php
+$translate = $this->plugin('translate');
 $ItemsReview = $this->ItemsReview();
 if (!empty($status = $ItemsReview->getStatus($resource, 1))):
 
@@ -15,7 +16,7 @@ if(!$status_title){
     <h4><?= $translate('Item status') ?></h4>
     <div class="value">
         <?= $translate('Timestamp').': '.$status['timestamp'].'</br>' ?>
-        <?= $translate('Status').': '.$translate($status_title).'</br>' ?>
+        <?= !empty($status_title) && is_string($status_title) ? $translate('Status').': '.$translate($status_title).'</br>' : '' ?>
     <?php
         if(!empty($status['message'])){
             echo $translate('Message').': '.$status['message'].'</br>';

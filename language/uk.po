@@ -16,8 +16,6 @@ msgstr ""
 "X-Generator: Poedit 3.9\n"
 
 #: src/Controller/Admin/QueriesController.php:60
-#, fuzzy
-#| msgid "Send Message"
 msgid "Sent Message"
 msgstr "ВІдправити Повідомлення"
 
@@ -34,10 +32,8 @@ msgid "Sent Request"
 msgstr "Надіслати запит"
 
 #: src/Controller/Admin/QueriesController.php:551
-#, fuzzy
-#| msgid "Response"
 msgid "Sent Response"
-msgstr "Відоповідь"
+msgstr "Надіслати відоповідь"
 
 #: src/Job/DoSignContracts.php:31
 #: view/items-review/admin/contracts/sign-contracts.phtml:25
@@ -453,19 +449,19 @@ msgstr "Статус елементу"
 
 #: src/Controller/Admin/SettingsController.php:49
 msgid "Update Doctrine Module add to Jobs."
-msgstr "Додано завдання на Оновити Doctrine"
+msgstr "Додано завдання на Оновити Doctrine."
 
 #: src/Controller/Admin/SettingsController.php:54
 msgid "Update Doctrine Module not allowed."
-msgstr "Оновити Doctrine не дозволено"
+msgstr "Оновити Doctrine не дозволено."
 
 #: src/Controller/Admin/SettingsController.php:72
 msgid "Update Locale template add to Jobs."
-msgstr "Додано завдання на Оновити шаблону локалізації"
+msgstr "Додано завдання на Оновити шаблону локалізації."
 
 #: src/Controller/Admin/SettingsController.php:77
 msgid "Update Locale template not allowed."
-msgstr "Оновити шаблону локалізації не дозволено"
+msgstr "Оновити шаблону локалізації не дозволено."
 
 #: src/Controller/Admin/SettingsController.php:96
 msgid "Reviewers"

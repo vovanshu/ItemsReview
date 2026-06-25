@@ -18,15 +18,6 @@ use Laminas\Form\Element;
 use Common\Form\Element as CommonElement;
 use ItemsReview\TraitGeneral;
 
-// use Omeka\Form\ModuleStateChangeForm;
-
-// use Omeka\Module\Manager as OmekaModuleManager;
-// use Laminas\ModuleManager\ModuleManager;
-
-
-// use Laminas\View\Renderer\PhpRenderer;
-// use Omeka\Stdlib\RdfImporter;
-
 class SettingsController extends AbstractActionController
 {
 
@@ -40,7 +31,7 @@ class SettingsController extends AbstractActionController
     public function updoctrineAction()
     {
 
-        if ($this->isAppDevMode() && $this->userIsAllowed('ItemsReview\Controller\Admin\SettingsController', 'updoctrine')){
+        if ($this->isAppDevMode() && $this->userIsAllowed('ItemsReview\Controller\Admin\Settings', 'updoctrine')){
             $params = [
                 'process' => 'UpdateDoctrine',
             ];
@@ -55,7 +46,7 @@ class SettingsController extends AbstractActionController
             );
             $this->messenger()->addError($message);
         }
-        return $this->redirect()->toRoute('admin/item-review-settings', ['action' => 'edit']);
+        return $this->redirect()->toRoute('admin/item-review/default', ['controller' => 'settings', 'action' => 'edit']);
 
     }
 
@@ -63,7 +54,7 @@ class SettingsController extends AbstractActionController
     public function uplocaletplAction()
     {
 
-        if ($this->isAppDevMode() && $this->userIsAllowed('ItemsReview\Controller\Admin\SettingsController', 'uplocaletpl')){
+        if ($this->isAppDevMode() && $this->userIsAllowed('ItemsReview\Controller\Admin\Settings', 'uplocaletpl')){
             $params = [
                 'process' => 'UpdateLocaleTemplate',
             ];
@@ -78,7 +69,7 @@ class SettingsController extends AbstractActionController
             );
             $this->messenger()->addError($message);
         }
-        return $this->redirect()->toRoute('admin/item-review-settings', ['action' => 'edit']);
+        return $this->redirect()->toRoute('admin/item-review/default', ['controller' => 'settings', 'action' => 'edit']);
 
     }
 
@@ -579,7 +570,7 @@ class SettingsController extends AbstractActionController
         }else{
             $this->messenger()->addError('Restore failed - file no found!'); // @translate
         }
-        return $this->redirect()->toRoute('admin/item-review-settings', ['action' => 'backups']);
+        return $this->redirect()->toRoute('admin/item-review/default', ['controller' => 'settings', 'action' => 'backups']);
     }
 
     public function restoreConfirmAction()
@@ -590,7 +581,7 @@ class SettingsController extends AbstractActionController
         $info = $this->infoAboutBackup($path.$name);
         $form = $this->getForm(ConfirmForm::class);
         $form = $this->getForm(ConfirmForm::class);
-        $form->setAttribute('action', $this->url()->fromRoute('admin/item-review-settings', ['action' => 'restore', 'name' => $name]));
+        $form->setAttribute('action', $this->url()->fromRoute('admin/item-review/name', ['controller' => 'settings', 'action' => 'restore', 'name' => $name]));
         $view = new ViewModel();
         $view->setVariable('form', $form);
         $view->setVariable('file', $name);
@@ -616,7 +607,7 @@ class SettingsController extends AbstractActionController
                 $this->messenger()->addFormErrors($form);
             }
         }
-        return $this->redirect()->toRoute('admin/item-review-settings', ['action' => 'backups']);
+        return $this->redirect()->toRoute('admin/item-review/default', ['controller' => 'settings', 'action' => 'backups']);
 
     }
 
@@ -627,7 +618,7 @@ class SettingsController extends AbstractActionController
         $path = $this->getConf('backups');
         $info = $this->infoAboutBackup($path.$name);
         $form = $this->getForm(ConfirmForm::class);
-        $form->setAttribute('action', $this->url()->fromRoute('admin/item-review-settings', ['action' => 'delete', 'name' => $name]));
+        $form->setAttribute('action', $this->url()->fromRoute('admin/item-review/name', ['controller' => 'settings', 'action' => 'delete', 'name' => $name]));
         $view = new ViewModel();
         $view->setVariable('form', $form);
         $view->setVariable('file', $name);

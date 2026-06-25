@@ -37,7 +37,7 @@ $params = $this->params()->fromQuery();
             <?php if ($this->userIsAllowed('Omeka\Api\Adapter\ItemAdapter', 'batch_delete_all')): ?>
             <option value="delete-all"><?php echo $translate('Delete all'); ?></option>
             <?php endif; ?>
-            <?php if ($this->userIsAllowed('ItemsReview\Controller\Admin\ContractsController', 'signcontracts_all')): ?>
+            <?php if ($this->userIsAllowed('ItemsReview\Controller\Admin\Contracts', 'signcontracts_all')): ?>
             <option value="sign-contracts-selected" disabled="true"><?php echo $translate('Sign contracts selected'); ?></option>
             <option value="sign-contracts-all"><?php echo $translate('Sign contracts all'); ?></option>
             <?php endif; ?>
@@ -49,8 +49,8 @@ $params = $this->params()->fromQuery();
             <input type="hidden" name="query" class="batch-query" value="<?php echo $escape(json_encode($this->params()->fromQuery())); ?>">
             <a class="delete button sidebar-content delete-selected" data-sidebar-selector="#sidebar-delete-selected"><?php echo $translate('Go'); ?></a>
             <a class="delete button sidebar-content delete-all" data-sidebar-selector="#sidebar-delete-all"><?php echo $translate('Go'); ?></a>
-            <input type="submit" class="sign-contracts-selected" name="sign_contracts_selected" value="<?php echo $translate('Go'); ?>" formaction="<?php echo $escape($this->url('admin/item-review-contracts', ['action' => 'sign-contracts'], ['query' => $returnQuery], true)); ?>">
-            <input type="submit" class="sign-contracts-all" name="sign_contracts_all" value="<?php echo $translate('Go'); ?>" formaction="<?php echo $escape($this->url('admin/item-review-contracts', ['action' => 'sign-contracts-all'], ['query' => $returnQuery], true)); ?>">
+            <input type="submit" class="sign-contracts-selected" name="sign_contracts_selected" value="<?php echo $translate('Go'); ?>" formaction="<?php echo $escape($this->url('admin/item-review/default', ['controller' => 'contracts', 'action' => 'sign-contracts'], ['query' => $returnQuery], true)); ?>">
+            <input type="submit" class="sign-contracts-all" name="sign_contracts_all" value="<?php echo $translate('Go'); ?>" formaction="<?php echo $escape($this->url('admin/item-review/default', ['controller' => 'contracts','action' => 'sign-contracts-all'], ['query' => $returnQuery], true)); ?>">
         </div>
     </div>
     <?php endif; ?>
@@ -79,19 +79,19 @@ $params = $this->params()->fromQuery();
                 <?php endif; ?>
                 <ul class="actions">
                     <?php $this->trigger('view.browse.actions', ['resource' => $item]); ?>
-                    <?php if ($this->userIsAllowed('ItemsReview\Controller\Admin\QueriesController', 'send-message')): ?>
+                    <?php if ($this->userIsAllowed('ItemsReview\Controller\Admin\Queries', 'send-message')): ?>
                     <li><?= $this->hyperlink('', '#', [
                         'data-sidebar-selector' => '#sidebar',
-                        'data-sidebar-content-url' => $this->url('admin/item-review', ['action' => 'send-message-confirm', 'id' => $item->id()]),
+                        'data-sidebar-content-url' => $this->url('admin/item-review/id', ['controller' => 'queries', 'action' => 'send-message-confirm', 'id' => $item->id()]),
                         'class' => 'o-icon- fa-paper-plane sidebar-content',
                         'title' => $translate('Send Message'),
                     ]) ?></li>
                     <?php endif; ?>
 
-                    <?php if ($this->userIsAllowed('ItemsReview\Controller\Admin\QueriesController', 'request') && !$ItemsReview->isReviewer()): ?>
+                    <?php if ($this->userIsAllowed('ItemsReview\Controller\Admin\Queries', 'request') && !$ItemsReview->isReviewer()): ?>
                     <li><?= $this->hyperlink('', '#', [
                         'data-sidebar-selector' => '#sidebar',
-                        'data-sidebar-content-url' => $this->url('admin/item-review', ['action' => 'request-confirm', 'id' => $item->id()]),
+                        'data-sidebar-content-url' => $this->url('admin/item-review/id', ['controller' => 'queries', 'action' => 'request-confirm', 'id' => $item->id()]),
                         'class' => 'o-icon- fa-clipboard-check sidebar-content',
                         'title' => $translate('Send Request'),
                     ]) ?></li>

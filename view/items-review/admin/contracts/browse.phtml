@@ -36,10 +36,10 @@ $createRight = $this->userIsAllowed(\ItemsReview\Api\Adapter\ContractsAdapter::c
 
 <div id="page-actions">
     <?php if ($createRight): ?>
-    <?= $hyperlink($translate('Add'), $this->url('admin/item-review-contracts', ['action' => 'add'], true), ['class' => 'button']) ?>
+    <?= $hyperlink($translate('Add'), $this->url('admin/item-review/default', ['controller' => 'contracts', 'action' => 'add'], true), ['class' => 'button']) ?>
     <?php endif; ?>
-    <?php if ($this->userIsAllowed('ItemsReview\Controller\Admin\SettingsController', 'edit')): ?>
-    <a href="<?= $this->url('admin/item-review-settings') ?>" class="button"><?= $translate('Configure') ?></a>
+    <?php if ($this->userIsAllowed('ItemsReview\Controller\Admin\Settings', 'edit')): ?>
+    <a href="<?= $this->url('admin/item-review/default', ['controller' => 'settings', 'action' => 'edit']) ?>" class="button"><?= $translate('Configure') ?></a>
     <?php endif; ?>
 </div>
 
@@ -71,7 +71,7 @@ $createRight = $this->userIsAllowed(\ItemsReview\Api\Adapter\ContractsAdapter::c
                 </a>
                 <ul class="actions">
                     <?php if ($contract->userIsAllowed('update')): ?>
-                    <li><a href="<?= $this->url('admin/item-review-contracts', ['action' => 'edit', 'id' => $contract->id()], true) ?>"
+                    <li><a href="<?= $this->url('admin/item-review/id', ['controller' => 'contracts', 'action' => 'edit', 'id' => $contract->id()], true) ?>"
                         class="o-icon-edit"
                         aria-label="<?= $escape($translate('Edit name')) ?>"
                         title="<?= $escape($translate('Edit name')) ?>"></a></li>

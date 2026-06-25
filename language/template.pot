@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-03 15:42+0300\n"
+"POT-Creation-Date: 2026-06-25 15:24+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22,14 +22,14 @@ msgid "Sent Message"
 msgstr ""
 
 #: src/Controller/Admin/QueriesController.php:84
-msgid "Message sent "
+msgid "Message sent"
 msgstr ""
 
 #: src/Controller/Admin/QueriesController.php:92
 msgid "Sent Request"
 msgstr ""
 
-#: src/Controller/Admin/QueriesController.php:551
+#: src/Controller/Admin/QueriesController.php:552
 msgid "Sent Response"
 msgstr ""
 
@@ -270,13 +270,13 @@ msgstr ""
 
 #: view/items-review/admin/queries/browse.phtml:23
 #: view/items-review/admin/queries/browse.phtml:75
-#: view/omeka/admin/item/show-status.phtml:21
+#: view/omeka/admin/item/show-status.phtml:22
 msgid "Message"
 msgstr ""
 
 #: view/items-review/admin/queries/browse.phtml:27
 #: view/items-review/admin/queries/browse.phtml:77
-#: view/omeka/admin/item/show-status.phtml:17
+#: view/omeka/admin/item/show-status.phtml:18
 msgid "Timestamp"
 msgstr ""
 
@@ -439,7 +439,7 @@ msgstr ""
 msgid "Send to review"
 msgstr ""
 
-#: view/omeka/admin/item/show-status.phtml:15
+#: view/omeka/admin/item/show-status.phtml:16
 msgid "Item status"
 msgstr ""
 
@@ -564,107 +564,107 @@ msgid "Use default contracts"
 msgstr ""
 
 #: src/Controller/Admin/SettingsController.php:346
-#: src/Form/SignContractsForm.php:177
+#: src/Form/SignContractsForm.php:178
 msgid "Template for contract annotations"
 msgstr ""
 
 #: src/Controller/Admin/SettingsController.php:369
-#: src/Form/SignContractsForm.php:201
+#: src/Form/SignContractsForm.php:202
 msgid "Property for save general info of contracts"
 msgstr ""
 
 #: src/Controller/Admin/SettingsController.php:370
-#: src/Form/SignContractsForm.php:202
+#: src/Form/SignContractsForm.php:203
 msgid "Select property for save general info of contracts."
 msgstr ""
 
 #: src/Controller/Admin/SettingsController.php:384
-#: src/Form/SignContractsForm.php:218
+#: src/Form/SignContractsForm.php:219
 msgid "Property for save of contracts"
 msgstr ""
 
 #: src/Controller/Admin/SettingsController.php:385
-#: src/Form/SignContractsForm.php:219
+#: src/Form/SignContractsForm.php:220
 msgid "Select property for save of contracts."
 msgstr ""
 
 #: src/Controller/Admin/SettingsController.php:399
-#: src/Form/SignContractsForm.php:234
+#: src/Form/SignContractsForm.php:235
 msgid "Property for save timestamp of contracts"
 msgstr ""
 
 #: src/Controller/Admin/SettingsController.php:400
-#: src/Form/SignContractsForm.php:235
+#: src/Form/SignContractsForm.php:236
 msgid "Select property for save timestamp of contracts."
 msgstr ""
 
 #: src/Controller/Admin/SettingsController.php:414
-#: src/Form/SignContractsForm.php:250
+#: src/Form/SignContractsForm.php:251
 msgid "Property for save of contract reconciliation"
 msgstr ""
 
 #: src/Controller/Admin/SettingsController.php:415
-#: src/Form/SignContractsForm.php:251
+#: src/Form/SignContractsForm.php:252
 msgid "Select property for save of contract reconciliation."
 msgstr ""
 
 #: src/Controller/Admin/SettingsController.php:429
-#: src/Form/SignContractsForm.php:266
+#: src/Form/SignContractsForm.php:267
 msgid "Property for save of contract required"
 msgstr ""
 
 #: src/Controller/Admin/SettingsController.php:430
-#: src/Form/SignContractsForm.php:267
+#: src/Form/SignContractsForm.php:268
 msgid "Select property for save of contract required."
 msgstr ""
 
 #: src/Controller/Admin/SettingsController.php:444
-#: src/Form/SignContractsForm.php:282
+#: src/Form/SignContractsForm.php:283
 msgid "Property for save of contract data"
 msgstr ""
 
 #: src/Controller/Admin/SettingsController.php:445
-#: src/Form/SignContractsForm.php:283
+#: src/Form/SignContractsForm.php:284
 msgid "Select property for save of contract data."
 msgstr ""
 
 #: src/Controller/Admin/SettingsController.php:459
-#: src/Form/SignContractsForm.php:298
+#: src/Form/SignContractsForm.php:299
 msgid "Property for save of contract need"
 msgstr ""
 
 #: src/Controller/Admin/SettingsController.php:460
-#: src/Form/SignContractsForm.php:299
+#: src/Form/SignContractsForm.php:300
 msgid "Select property for save of contract need."
 msgstr ""
 
 #: src/Controller/Admin/SettingsController.php:475
-#: src/Form/SignContractsForm.php:315
+#: src/Form/SignContractsForm.php:316
 msgid "Property for save of contract name"
 msgstr ""
 
 #: src/Controller/Admin/SettingsController.php:476
-#: src/Form/SignContractsForm.php:316
+#: src/Form/SignContractsForm.php:317
 msgid "Select property for save of contract name."
 msgstr ""
 
 #: src/Controller/Admin/SettingsController.php:490
-#: src/Form/SignContractsForm.php:331
+#: src/Form/SignContractsForm.php:332
 msgid "Property for save of contract signer"
 msgstr ""
 
 #: src/Controller/Admin/SettingsController.php:491
-#: src/Form/SignContractsForm.php:332
+#: src/Form/SignContractsForm.php:333
 msgid "Select property for save of contract signer."
 msgstr ""
 
 #: src/Controller/Admin/SettingsController.php:505
-#: src/Form/SignContractsForm.php:347 src/Form/SignContractsForm.php:363
+#: src/Form/SignContractsForm.php:348
 msgid "Property for save of contract conforms"
 msgstr ""
 
 #: src/Controller/Admin/SettingsController.php:506
-#: src/Form/SignContractsForm.php:348 src/Form/SignContractsForm.php:364
+#: src/Form/SignContractsForm.php:349
 msgid "Select property for save of contract conforms."
 msgstr ""
 
@@ -688,38 +688,38 @@ msgstr ""
 msgid "File backup successfully deleted."
 msgstr ""
 
-#: src/Controller/Admin/QueriesController.php:172
+#: src/Controller/Admin/QueriesController.php:173
 msgid "id"
 msgstr ""
 
-#: src/Controller/Admin/QueriesController.php:224
-#: src/Controller/Admin/QueriesController.php:324
-#: src/Controller/Admin/QueriesController.php:477
+#: src/Controller/Admin/QueriesController.php:225
+#: src/Controller/Admin/QueriesController.php:325
+#: src/Controller/Admin/QueriesController.php:478
 msgid "Enter reason…"
 msgstr ""
 
-#: src/Controller/Admin/QueriesController.php:233
+#: src/Controller/Admin/QueriesController.php:234
 msgid "Send"
 msgstr ""
 
-#: src/Controller/Admin/QueriesController.php:282
+#: src/Controller/Admin/QueriesController.php:283
 msgid "request"
 msgstr ""
 
-#: src/Controller/Admin/QueriesController.php:299
+#: src/Controller/Admin/QueriesController.php:300
 msgid "Request for"
 msgstr ""
 
-#: src/Controller/Admin/QueriesController.php:307
+#: src/Controller/Admin/QueriesController.php:308
 msgid "Select reason…"
 msgstr ""
 
-#: src/Controller/Admin/QueriesController.php:316
-#: src/Controller/Admin/QueriesController.php:470
+#: src/Controller/Admin/QueriesController.php:317
+#: src/Controller/Admin/QueriesController.php:471
 msgid "Message (as needed)"
 msgstr ""
 
-#: src/Controller/Admin/QueriesController.php:506
+#: src/Controller/Admin/QueriesController.php:507
 msgid "Item no exists"
 msgstr ""
 
@@ -823,11 +823,15 @@ msgid "Action if metada no exists"
 msgstr ""
 
 #: src/Form/SignContractsForm.php:161
-msgid "Sining timestamp"
+msgid "Signing timestamp"
 msgstr ""
 
 #: src/Form/SignContractsForm.php:162
 msgid "Select property for timestamp of contracts."
+msgstr ""
+
+#: src/Form/SignContractsForm.php:356
+msgid "items_review_property_of_contract_conforms"
 msgstr ""
 
 #: src/Api/Adapter/ContractsAdapter.php:219
@@ -879,20 +883,20 @@ msgstr ""
 msgid "Batch Actions contracts"
 msgstr ""
 
-#: config/module.config.php:243
+#: config/module.config.php:259
 msgid "o-icon- fa-file-signature"
 msgstr ""
 
-#: config/module.config.php:399
+#: config/module.config.php:444
 #, php-format
 msgid "Contract \"%s\" was \"%s\" by user \"%s\" in \"%s\""
 msgstr ""
 
-#: config/module.config.php:400
+#: config/module.config.php:445
 msgid "Message from Reviewer"
 msgstr ""
 
-#: config/module.config.php:401
+#: config/module.config.php:446
 #, php-format
 msgid ""
 "Message sent from %1$s\n"
@@ -909,7 +913,7 @@ msgid ""
 "        %7$s"
 msgstr ""
 
-#: config/module.config.php:413
+#: config/module.config.php:458
 #, php-format
 msgid ""
 "The contributor sent a request to the %1$s for %2$s\n"
@@ -924,7 +928,7 @@ msgid ""
 "        %7$s"
 msgstr ""
 
-#: config/module.config.php:423
+#: config/module.config.php:468
 #, php-format
 msgid ""
 "The reviewer responded on the %1$s, namely %2$s\n"
@@ -942,115 +946,115 @@ msgid ""
 "        %7$s"
 msgstr ""
 
-#: config/module.config.php:444
+#: config/module.config.php:489
 msgid "Imitate"
 msgstr ""
 
-#: config/module.config.php:450
+#: config/module.config.php:495
 msgid "Only in the form"
 msgstr ""
 
-#: config/module.config.php:453
+#: config/module.config.php:498
 msgid "Everywhere"
 msgstr ""
 
-#: config/module.config.php:457
+#: config/module.config.php:502
 msgid "On request the reviewing"
 msgstr ""
 
-#: config/module.config.php:458 config/module.config.php:485
+#: config/module.config.php:503 config/module.config.php:530
 msgid "On the reviewing"
 msgstr ""
 
-#: config/module.config.php:459
+#: config/module.config.php:504
 msgid "If public"
 msgstr ""
 
-#: config/module.config.php:462
+#: config/module.config.php:507
 msgid "If not set audience"
 msgstr ""
 
-#: config/module.config.php:466
+#: config/module.config.php:511
 msgid "Reviewing the item"
 msgstr ""
 
-#: config/module.config.php:467
+#: config/module.config.php:512
 msgid "Repeat reviewing the item"
 msgstr ""
 
-#: config/module.config.php:469
+#: config/module.config.php:514
 msgid "Delete item"
 msgstr ""
 
-#: config/module.config.php:470
+#: config/module.config.php:515
 msgid "To correct data"
 msgstr ""
 
-#: config/module.config.php:474
+#: config/module.config.php:519
 msgid "Approved item"
 msgstr ""
 
-#: config/module.config.php:475
+#: config/module.config.php:520
 msgid "Send item to revision"
 msgstr ""
 
-#: config/module.config.php:477
+#: config/module.config.php:522
 msgid "Approve edit"
 msgstr ""
 
-#: config/module.config.php:478
+#: config/module.config.php:523
 msgid "Approved edit"
 msgstr ""
 
-#: config/module.config.php:479
+#: config/module.config.php:524
 msgid "Reject edit"
 msgstr ""
 
-#: config/module.config.php:480
+#: config/module.config.php:525
 msgid "Rejected edit"
 msgstr ""
 
-#: config/module.config.php:481
+#: config/module.config.php:526
 msgid "Approve delete"
 msgstr ""
 
-#: config/module.config.php:482
+#: config/module.config.php:527
 msgid "Approved delete"
 msgstr ""
 
-#: config/module.config.php:483
+#: config/module.config.php:528
 msgid "Reject delete"
 msgstr ""
 
-#: config/module.config.php:484
+#: config/module.config.php:529
 msgid "Rejected delete"
 msgstr ""
 
-#: config/module.config.php:486
+#: config/module.config.php:531
 msgid "On the editing"
 msgstr ""
 
-#: config/module.config.php:490
+#: config/module.config.php:535
 msgid "Take for reviewing"
 msgstr ""
 
-#: config/module.config.php:491
+#: config/module.config.php:536
 msgid "Take for editing"
 msgstr ""
 
-#: config/module.config.php:493
+#: config/module.config.php:538
 msgid "Release the reviewing"
 msgstr ""
 
-#: config/module.config.php:494
+#: config/module.config.php:539
 msgid "Send for revision"
 msgstr ""
 
-#: config/module.config.php:495
+#: config/module.config.php:540
 msgid "Item was updated"
 msgstr ""
 
-#: config/module.config.php:499
+#: config/module.config.php:544
 msgid "disagree"
 msgstr ""
 

@@ -249,17 +249,17 @@ trait TraitGeneral
             }else{
                 if(!empty($item_status = $this->getStatus($id, 1))){
                     $q = 'UPDATE `items_review_status` SET ';
-                    $q .= "`timestamp` = current_timestamp(), ";
-                    $q .= "`user_id` = '{$this->getCurrentUserID()}', ";
-                    $q .= "`status` = '{$status}', ";
-                    $q .= "`message` = '{$message}'";
+                    $q .= '`timestamp` = current_timestamp(), ';
+                    $q .= '`user_id` = \''.$this->getCurrentUserID().'\', ';
+                    $q .= '`status` = \''.$status.'\', ';
+                    $q .= '`message` = \''.addslashes($message).'\'';
                     $q .= ' WHERE `id` = '.$item_status['id'];
                 }else{
                     $q = 'INSERT INTO `items_review_status` (`id`, `timestamp`, `user_id`, `item_id`, `status`, `message`) VALUES (NULL, current_timestamp(), \'';
                     $q .= $this->getCurrentUserID().'\', \'';
                     $q .= $item->id().'\', \'';
                     $q .= $status.'\', \'';
-                    $q .= $message.'\')';
+                    $q .= addslashes($message).'\')';
                 }
             }
             $this->getConnection()->executeQuery($q);
@@ -922,29 +922,29 @@ trait TraitGeneral
     private function setItemValue($itemID, $propertieTerm, $value)
     {
 
-
-        $item = $this->getApiAdapterManager('items')->findEntity($itemID);
-
-        $tplCont = $item->getResourceTemplate()->getResourceTemplateProperties()->toArray();
-        $curTpl = [];
-        foreach($tplCont as $k => $v){
-            $term = $v->getProperty()->getVocabulary()->getPrefix().':'.$v->getProperty()->getLocalName();
-            if($propertieTerm == $term){
-                $curTpl = $v;
+        if(!empty($propertieTerm)){
+            $item = $this->getApiAdapterManager('items')->findEntity($itemID);
+            $tplCont = $item->getResourceTemplate()->getResourceTemplateProperties()->toArray();
+            $curTpl = [];
+            foreach($tplCont as $k => $v){
+                $term = $v->getProperty()->getVocabulary()->getPrefix().':'.$v->getProperty()->getLocalName();
+                if($propertieTerm == $term){
+                    $curTpl = $v;
+                }
             }
+            $entity = new Value();
+            $entity->setResource($item);
+            $entity->setProperty($curTpl->getProperty());
+            $entity->setType($curTpl->getDataType() ? join(',', $curTpl->getDataType()) : 'literal');
+            $entity->setIsPublic($curTpl->getIsPrivate() ? False : True);
+            $entity->setLang($curTpl->getDefaultLang());
+            $entity->setValue($value);
+            $this->getEntityManager()->persist($entity);
+            $this->getEntityManager()->flush();
+            // $this->getEntityManager()->refresh($entity);
+            return new Response($entity);
         }
-
-        $entity = new Value();
-        $entity->setResource($item);
-        $entity->setProperty($curTpl->getProperty());
-        $entity->setType($curTpl->getDataType() ? join(',', $curTpl->getDataType()) : 'literal');
-        $entity->setIsPublic($curTpl->getIsPrivate() ? False : True);
-        $entity->setLang($curTpl->getDefaultLang());
-        $entity->setValue($value);
-        $this->getEntityManager()->persist($entity);
-        $this->getEntityManager()->flush();
-        // $this->getEntityManager()->refresh($entity);
-        return new Response($entity);
+        return ;
 
     }
 

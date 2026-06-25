@@ -17,22 +17,22 @@ $form->prepare();
 <?= $this->form()->openTag($form) ?>
 
 <div id="page-actions">
-    <?php if ($this->userIsAllowed('ItemsReview\Controller\Admin\SettingsController', 'maintenance')): ?>
+    <?php if ($this->userIsAllowed('ItemsReview\Controller\Admin\Settings', 'maintenance')): ?>
     <a href="#" id="expand-menu" class="collapsed button expand-more" aria-label="<?= $translate('Maintenance') ?>" title="<?= $translate('Maintenance') ?>" aria-expanded="false" aria-target="#maintenance-menu"><?= $translate('Maintenance') ?></a>
     <ul id="maintenance-menu" class="collapsible-menu">
         <li>
-        <?php if ($this->userIsAllowed('ItemsReview\Controller\Admin\SettingsController', 'backups')): ?>
-            <a href="<?= $this->url('admin/item-review-settings', ['action' => 'backups']) ?>" class="link"><?= $translate('Backups') ?></a>
+        <?php if ($this->userIsAllowed('ItemsReview\Controller\Admin\Settings', 'backups')): ?>
+            <a href="<?= $this->url('admin/item-review/default', ['controller' => 'settings', 'action' => 'backups']) ?>" class="link"><?= $translate('Backups') ?></a>
         <?php endif; ?>
         </li>
         <li>           
-        <?php if ($this->ItemsReview()->isAppDevMode() && $this->userIsAllowed('ItemsReview\Controller\Admin\SettingsController', 'updoctrine')): ?>
-            <a href="<?= $this->url('admin/item-review-settings', ['action' => 'updoctrine']) ?>" class="link"><?= $translate('Update Doctrine') ?></a>
+        <?php if ($this->ItemsReview()->isAppDevMode() && $this->userIsAllowed('ItemsReview\Controller\Admin\Settings', 'updoctrine')): ?>
+            <a href="<?= $this->url('admin/item-review/default', ['controller' => 'settings', 'action' => 'updoctrine']) ?>" class="link"><?= $translate('Update Doctrine') ?></a>
         <?php endif; ?>
         </li>
         <li>           
-        <?php if ($this->ItemsReview()->isAppDevMode() && $this->userIsAllowed('ItemsReview\Controller\Admin\SettingsController', 'uplocaletpl')): ?>
-            <a href="<?= $this->url('admin/item-review-settings', ['action' => 'uplocaletpl']) ?>" class="link"><?= $translate('Update Locale template') ?></a>
+        <?php if ($this->ItemsReview()->isAppDevMode() && $this->userIsAllowed('ItemsReview\Controller\Admin\Settings', 'uplocaletpl')): ?>
+            <a href="<?= $this->url('admin/item-review/default', ['controller' => 'settings', 'action' => 'uplocaletpl']) ?>" class="link"><?= $translate('Update Locale template') ?></a>
         <?php endif; ?>
         </li>
     </ul>

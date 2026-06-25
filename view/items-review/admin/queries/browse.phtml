@@ -49,8 +49,8 @@ $batchDeleteRight = False;
 <form method="post" id="batch-form" class="disable-unsaved-warning">
 
 <div id="page-actions">
-    <?php if ($this->userIsAllowed('ItemsReview\Controller\Admin\SettingsController', 'edit')): ?>
-    <a href="<?= $this->url('admin/item-review-settings') ?>" class="button"><?= $translate('Configure') ?></a>
+    <?php if ($this->userIsAllowed('ItemsReview\Controller\Admin\Settings', 'edit')): ?>
+    <a href="<?= $this->url('admin/item-review/default', ['controller' => 'settings', 'action' => 'edit']) ?>" class="button"><?= $translate('Configure') ?></a>
     <?php endif; ?>
 </div>
 

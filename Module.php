@@ -14,14 +14,10 @@ require_once __DIR__ . '/src/TraitModule.php';
 // use Doctrine\ORM\Events;
 use Omeka\Module\AbstractModule;
 use Omeka\Permissions\Acl;
-// use Omeka\Permissions\User;
 use Laminas\EventManager\Event;
 use Laminas\EventManager\SharedEventManagerInterface;
 use Laminas\Mvc\MvcEvent;
 use Laminas\View\Renderer\PhpRenderer;
-// use Laminas\Mvc\Controller\AbstractController;
-// use Laminas\Permissions\Acl\Assertion\AssertionAggregate;
-// use ItemsReview\Controller\Admin\SettingsController;
 use ItemsReview\TraitGeneral;
 use ItemsReview\TraitModule;
 
@@ -34,38 +30,6 @@ class Module extends AbstractModule
 
     use TraitGeneral;
     use TraitModule;
-    
-    
-    // const NAMESPACE = __NAMESPACE__;
-
-    // protected $acl;
-    // protected $logger;
-    // protected $roles;
-    // protected $config;
-    // protected $settings;
-    // protected $common;
-
-    // protected $curentUser = Null;
-    // protected $curentUserRole = 'public';
-
-    // public function getConfig()
-    // {
-    //     return require __DIR__ . '/config/module.config.php';
-    // }
-
-    // public function onBootstrap(MvcEvent $event): void
-    // {
-
-    //     parent::onBootstrap($event);
-    //     $this->setMvcEvent($event);
-    //     // $services = $this->getServiceLocator();
-    //     // $this->acl = $services->get('Omeka\Acl');
-    //     // $this->settings = $services->get('Omeka\Settings');
-    //     // $this->common = $services->get('ItemsReview\Common');
-    //     // $this->config = $services->get('Config')['ItemsReview']['config'];
-    //     $this->addDefAclRules();
-
-    // }
 
     /**
      * Add ACL rules for this module.
@@ -78,7 +42,7 @@ class Module extends AbstractModule
             ->allow(
                 null,
                 [
-                    Controller\Admin\QueriesController::class,
+                    'ItemsReview\Controller\Admin\Queries',
                     Api\Adapter\QueriesAdapter::class,
                     Entity\Queries::class,
                 ],
@@ -87,7 +51,7 @@ class Module extends AbstractModule
             ->allow(
                 null,
                 [
-                    Controller\Admin\ContractsController::class,
+                    'ItemsReview\Controller\Admin\Contracts',
                     Api\Adapter\ContractsAdapter::class,
                     Entity\Contracts::class,
                 ],
@@ -105,9 +69,9 @@ class Module extends AbstractModule
             ->allow(
                 Acl::ROLE_GLOBAL_ADMIN,
                 [
-                    Controller\Admin\QueriesController::class,
-                    Controller\Admin\ContractsController::class,
-                    Controller\Admin\SettingsController::class,
+                    'ItemsReview\Controller\Admin\Queries',
+                    'ItemsReview\Controller\Admin\Contracts',
+                    'ItemsReview\Controller\Admin\Settings',
                     Api\Adapter\QueriesAdapter::class,
                     Api\Adapter\ContractsAdapter::class,
                     Entity\Queries::class,
@@ -218,17 +182,7 @@ class Module extends AbstractModule
                         $data = $this->prepProperty($data, $this->getSets('items_review_save_date_submitted'), date('Y-m-d H:i:s'));
                     }
 
-                    // echo '<pre>';
-                    // print_r(($data));
-                    // print_r(get_class_methods($item));
-                    // print_r(get_class_methods($routeMatch));
-                    // print_r($routeMatch->getParams());
-                    // echo var_export($item->isPublic());
-                    // echo '</pre>';
-
                     $request->setContent($data);
-
-                    // exit;
 
                 }
             }
@@ -269,7 +223,7 @@ class Module extends AbstractModule
     public function getConfigForm(PhpRenderer $renderer)
     {
 
-        return $this->redirecToURL($renderer->url('admin/item-review-settings', ['action' => 'edit']));
+        return $this->redirecToURL($renderer->url('admin/item-review/default', ['controller' => 'settings', 'action' => 'edit']));
 
     }
 

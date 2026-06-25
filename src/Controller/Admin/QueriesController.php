@@ -1,25 +1,26 @@
 <?php declare(strict_types=1);
+
 namespace ItemsReview\Controller\Admin;
 
 // use RolesManager\Form\RoleAddForm;
 // use RolesManager\Form\RoleModForm;
-use Laminas\Http\Response;
+// use Laminas\Http\Response;
 use Laminas\Mvc\Controller\AbstractActionController;
-use Laminas\View\Model\JsonModel;
+// use Laminas\View\Model\JsonModel;
 use Laminas\View\Model\ViewModel;
 use Omeka\Form\ConfirmForm;
-use Omeka\Form\ResourceForm;
-use Omeka\Form\ResourceBatchUpdateForm;
-use Omeka\Stdlib\Message;
+// use Omeka\Form\ResourceForm;
+// use Omeka\Form\ResourceBatchUpdateForm;
+// use Omeka\Stdlib\Message;
 
-use Omeka\Form\ModuleStateChangeForm;
-use Omeka\Module\Exception\ModuleCannotInstallException;
-use Omeka\Module\Manager as OmekaModuleManager;
-use Laminas\ModuleManager\ModuleManager;
-use Omeka\Mvc\Exception;
-use Laminas\Form\Form;
-use Laminas\View\Renderer\PhpRenderer;
-use Omeka\Stdlib\RdfImporter;
+// use Omeka\Form\ModuleStateChangeForm;
+// use Omeka\Module\Exception\ModuleCannotInstallException;
+// use Omeka\Module\Manager as OmekaModuleManager;
+// use Laminas\ModuleManager\ModuleManager;
+// use Omeka\Mvc\Exception;
+// use Laminas\Form\Form;
+// use Laminas\View\Renderer\PhpRenderer;
+// use Omeka\Stdlib\RdfImporter;
 use ItemsReview\TraitGeneral;
 // use Laminas\Mail\Exception\ExceptionInterface as MailException;
 
@@ -81,7 +82,7 @@ class QueriesController extends AbstractActionController
             }
             if($request->request_type == 'message'){
                 $this->sendNoticeMailContributor($item, $subject, $message);
-                $sucmsg = $this->translate('Message sent '); // @translate
+                $sucmsg = $this->translate('Message sent'); // @translate
             }else{
                 $this->putQuerie($request->request_type, $item, $message);
                 $this->setStatus($request->request_type, $item, $message);
@@ -128,6 +129,7 @@ class QueriesController extends AbstractActionController
         $status = $this->getStatus($item);
         $values = $item->valueRepresentation();
         $form = $this->requestForm($item);
+        $form->setAttribute('action', $this->url()->fromRoute('admin/item-review/default', ['controller' => 'queries', 'action' => 'request']));
         $view = new ViewModel;
         $view->setTerminal(true);
         if(in_array($status, ['onreview'])){
@@ -174,12 +176,12 @@ class QueriesController extends AbstractActionController
         $values = $item->valueRepresentation();
 
         // $form = $this->getForm(ConfirmForm::class);
-        // $form->setAttribute('action', $this->url()->fromRoute('admin/item-review', ['action' => 'request']));
+        
         // $form->setButtonLabel('Send Request'); // @translate
         // $form->setAttribute('id', 'request-confirm');
 
         $form = $this->requestForm($item);
-
+        $form->setAttribute('action', $this->url()->fromRoute('admin/item-review/default', ['controller' => 'queries', 'action' => 'request']));
         $view = new ViewModel;
         // $view->setTerminal(true);
         $view->setTemplate('items-review/admin/queries/send-request');
@@ -416,7 +418,7 @@ class QueriesController extends AbstractActionController
 
                 $responsename = $this->params('response');
                 $form = $this->getForm(ConfirmForm::class);
-                $form->setAttribute('action', $this->url()->fromRoute('admin/item-review', ['action' => 'response']));
+                $form->setAttribute('action', $this->url()->fromRoute('admin/item-review/default', ['controller' => 'queries', 'action' => 'response']));
                 $form->setAttribute('id', 'response-confirm');
 
                 $form

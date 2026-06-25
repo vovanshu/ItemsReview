@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ItemsReview\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-20 09:43+0300\n"
+"POT-Creation-Date: 2026-06-25 15:24+0300\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -17,23 +17,19 @@ msgstr ""
 
 #: src/Controller/Admin/QueriesController.php:60
 msgid "Sent Message"
-msgstr "ВІдправити Повідомлення"
+msgstr "Надіслане повідомлення"
 
 #: src/Controller/Admin/QueriesController.php:84
-#, fuzzy
-#| msgid "Message"
-msgid "Message sent "
-msgstr "Повідомлення"
+msgid "Message sent"
+msgstr "Повідомлення надіслано"
 
 #: src/Controller/Admin/QueriesController.php:92
-#, fuzzy
-#| msgid "Send Request"
 msgid "Sent Request"
-msgstr "Надіслати запит"
+msgstr "Запит надіслано"
 
-#: src/Controller/Admin/QueriesController.php:551
+#: src/Controller/Admin/QueriesController.php:552
 msgid "Sent Response"
-msgstr "Надіслати відоповідь"
+msgstr "Відоповідь надіслано"
 
 #: src/Job/DoSignContracts.php:31
 #: view/items-review/admin/contracts/sign-contracts.phtml:25
@@ -100,7 +96,7 @@ msgstr "Не підписано"
 msgid "Metadata have error"
 msgstr "Метадані мають помилку"
 
-#: src/TraitGeneral.php:1330
+#: src/TraitGeneral.php:1302
 msgid "agree"
 msgstr "погоджено"
 
@@ -272,13 +268,13 @@ msgstr "Ви бажаєте підписання договорів для %s Е
 
 #: view/items-review/admin/queries/browse.phtml:23
 #: view/items-review/admin/queries/browse.phtml:75
-#: view/omeka/admin/item/show-status.phtml:21
+#: view/omeka/admin/item/show-status.phtml:22
 msgid "Message"
 msgstr "Повідомлення"
 
 #: view/items-review/admin/queries/browse.phtml:27
 #: view/items-review/admin/queries/browse.phtml:77
-#: view/omeka/admin/item/show-status.phtml:17
+#: view/omeka/admin/item/show-status.phtml:18
 msgid "Timestamp"
 msgstr "Часова мітка"
 
@@ -352,10 +348,8 @@ msgid "Anwer"
 msgstr "Відповідь"
 
 #: view/items-review/admin/queries/response-message.phtml:18
-#, fuzzy
-#| msgid "Request for"
 msgid "Request from"
-msgstr "Запит на"
+msgstr "Запит від"
 
 #: view/items-review/admin/queries/send-message.phtml:9
 #: view/omeka/admin/item/browse.phtml:87
@@ -443,7 +437,7 @@ msgstr "Зберегти чернетку"
 msgid "Send to review"
 msgstr "Відправити на рецензування"
 
-#: view/omeka/admin/item/show-status.phtml:15
+#: view/omeka/admin/item/show-status.phtml:16
 msgid "Item status"
 msgstr "Статус елементу"
 
@@ -575,109 +569,109 @@ msgid "Use default contracts"
 msgstr "Використовуйте контракти за замовчуванням"
 
 #: src/Controller/Admin/SettingsController.php:346
-#: src/Form/SignContractsForm.php:177
+#: src/Form/SignContractsForm.php:178
 msgid "Template for contract annotations"
 msgstr "Шаблон для анотацій договору"
 
 #: src/Controller/Admin/SettingsController.php:369
-#: src/Form/SignContractsForm.php:201
+#: src/Form/SignContractsForm.php:202
 msgid "Property for save general info of contracts"
 msgstr "Властивість для збереження загальної інформації по договору"
 
 #: src/Controller/Admin/SettingsController.php:370
-#: src/Form/SignContractsForm.php:202
+#: src/Form/SignContractsForm.php:203
 msgid "Select property for save general info of contracts."
 msgstr "Виберіть властивість для збереження загальної інформації по договору."
 
 #: src/Controller/Admin/SettingsController.php:384
-#: src/Form/SignContractsForm.php:218
+#: src/Form/SignContractsForm.php:219
 msgid "Property for save of contracts"
 msgstr "Властивість для збереження договору"
 
 #: src/Controller/Admin/SettingsController.php:385
-#: src/Form/SignContractsForm.php:219
+#: src/Form/SignContractsForm.php:220
 msgid "Select property for save of contracts."
 msgstr "Виберіть властивість для збереження договору."
 
 #: src/Controller/Admin/SettingsController.php:399
-#: src/Form/SignContractsForm.php:234
+#: src/Form/SignContractsForm.php:235
 msgid "Property for save timestamp of contracts"
 msgstr "Властивість для збереження часової мітки договору"
 
 #: src/Controller/Admin/SettingsController.php:400
-#: src/Form/SignContractsForm.php:235
+#: src/Form/SignContractsForm.php:236
 msgid "Select property for save timestamp of contracts."
 msgstr "Виберіть властивість для збереження часової мітки договору."
 
 #: src/Controller/Admin/SettingsController.php:414
-#: src/Form/SignContractsForm.php:250
+#: src/Form/SignContractsForm.php:251
 msgid "Property for save of contract reconciliation"
 msgstr "Властивість для збереження погодження договору"
 
 #: src/Controller/Admin/SettingsController.php:415
-#: src/Form/SignContractsForm.php:251
+#: src/Form/SignContractsForm.php:252
 msgid "Select property for save of contract reconciliation."
 msgstr "Виберіть властивість для збереження погодження договору."
 
 #: src/Controller/Admin/SettingsController.php:429
-#: src/Form/SignContractsForm.php:266
+#: src/Form/SignContractsForm.php:267
 msgid "Property for save of contract required"
 msgstr "Властивість для збереження що договір обов'язковий"
 
 #: src/Controller/Admin/SettingsController.php:430
-#: src/Form/SignContractsForm.php:267
+#: src/Form/SignContractsForm.php:268
 msgid "Select property for save of contract required."
 msgstr "Виберіть властивість для збереження що договір обов'язковий."
 
 #: src/Controller/Admin/SettingsController.php:444
-#: src/Form/SignContractsForm.php:282
+#: src/Form/SignContractsForm.php:283
 msgid "Property for save of contract data"
 msgstr "Властивість для збереження даних договору"
 
 #: src/Controller/Admin/SettingsController.php:445
-#: src/Form/SignContractsForm.php:283
+#: src/Form/SignContractsForm.php:284
 msgid "Select property for save of contract data."
 msgstr "Виберіть властивість для збереження даних договору."
 
 #: src/Controller/Admin/SettingsController.php:459
-#: src/Form/SignContractsForm.php:298
+#: src/Form/SignContractsForm.php:299
 msgid "Property for save of contract need"
 msgstr ""
 "В\n"
 "ластивість для збереження що потрібно для договору"
 
 #: src/Controller/Admin/SettingsController.php:460
-#: src/Form/SignContractsForm.php:299
+#: src/Form/SignContractsForm.php:300
 msgid "Select property for save of contract need."
 msgstr "Виберіть властивість для збереження що потрібно для договору."
 
 #: src/Controller/Admin/SettingsController.php:475
-#: src/Form/SignContractsForm.php:315
+#: src/Form/SignContractsForm.php:316
 msgid "Property for save of contract name"
 msgstr "Властивість для збереження назви договору"
 
 #: src/Controller/Admin/SettingsController.php:476
-#: src/Form/SignContractsForm.php:316
+#: src/Form/SignContractsForm.php:317
 msgid "Select property for save of contract name."
 msgstr "Виберіть властивість для збереження назви договору."
 
 #: src/Controller/Admin/SettingsController.php:490
-#: src/Form/SignContractsForm.php:331
+#: src/Form/SignContractsForm.php:332
 msgid "Property for save of contract signer"
 msgstr "Властивість для збереження хто підписав договір"
 
 #: src/Controller/Admin/SettingsController.php:491
-#: src/Form/SignContractsForm.php:332
+#: src/Form/SignContractsForm.php:333
 msgid "Select property for save of contract signer."
 msgstr "Виберіть властивість для збереження хто підписав договір."
 
 #: src/Controller/Admin/SettingsController.php:505
-#: src/Form/SignContractsForm.php:347 src/Form/SignContractsForm.php:363
+#: src/Form/SignContractsForm.php:348
 msgid "Property for save of contract conforms"
 msgstr "Властивість для збереження відповідності договір"
 
 #: src/Controller/Admin/SettingsController.php:506
-#: src/Form/SignContractsForm.php:348 src/Form/SignContractsForm.php:364
+#: src/Form/SignContractsForm.php:349
 msgid "Select property for save of contract conforms."
 msgstr "Виберіть властивість для збереження відповідності договір."
 
@@ -701,38 +695,38 @@ msgstr ""
 msgid "File backup successfully deleted."
 msgstr "Файл резервної копії успішно видалено."
 
-#: src/Controller/Admin/QueriesController.php:172
+#: src/Controller/Admin/QueriesController.php:173
 msgid "id"
 msgstr ""
 
-#: src/Controller/Admin/QueriesController.php:224
-#: src/Controller/Admin/QueriesController.php:324
-#: src/Controller/Admin/QueriesController.php:477
+#: src/Controller/Admin/QueriesController.php:225
+#: src/Controller/Admin/QueriesController.php:325
+#: src/Controller/Admin/QueriesController.php:478
 msgid "Enter reason…"
 msgstr "Введіть причину…"
 
-#: src/Controller/Admin/QueriesController.php:233
+#: src/Controller/Admin/QueriesController.php:234
 msgid "Send"
-msgstr ""
+msgstr "Надіслати"
 
-#: src/Controller/Admin/QueriesController.php:282
+#: src/Controller/Admin/QueriesController.php:283
 msgid "request"
 msgstr "запит"
 
-#: src/Controller/Admin/QueriesController.php:299
+#: src/Controller/Admin/QueriesController.php:300
 msgid "Request for"
 msgstr "Запит на"
 
-#: src/Controller/Admin/QueriesController.php:307
+#: src/Controller/Admin/QueriesController.php:308
 msgid "Select reason…"
 msgstr "Вибрати причину…"
 
-#: src/Controller/Admin/QueriesController.php:316
-#: src/Controller/Admin/QueriesController.php:470
+#: src/Controller/Admin/QueriesController.php:317
+#: src/Controller/Admin/QueriesController.php:471
 msgid "Message (as needed)"
 msgstr "Повідомлення (якщо потрібно)"
 
-#: src/Controller/Admin/QueriesController.php:506
+#: src/Controller/Admin/QueriesController.php:507
 msgid "Item no exists"
 msgstr "Елемент не існує"
 
@@ -838,12 +832,16 @@ msgid "Action if metada no exists"
 msgstr "Дії якщо метадані не існують"
 
 #: src/Form/SignContractsForm.php:161
-msgid "Sining timestamp"
-msgstr "Часова мітка підписання"
+msgid "Signing timestamp"
+msgstr "Позначка часу підписання"
 
 #: src/Form/SignContractsForm.php:162
 msgid "Select property for timestamp of contracts."
 msgstr "Виберіть властивість для часової мітки договорів."
+
+#: src/Form/SignContractsForm.php:356
+msgid "items_review_property_of_contract_conforms"
+msgstr ""
 
 #: src/Api/Adapter/ContractsAdapter.php:219
 #, php-format
@@ -894,20 +892,20 @@ msgstr "Пакетні дії"
 msgid "Batch Actions contracts"
 msgstr "Пакетні дії з договорами"
 
-#: config/module.config.php:243
+#: config/module.config.php:259
 msgid "o-icon- fa-file-signature"
 msgstr ""
 
-#: config/module.config.php:399
+#: config/module.config.php:444
 #, php-format
 msgid "Contract \"%s\" was \"%s\" by user \"%s\" in \"%s\""
 msgstr "Договір \"%s\" був \"%s\" користувачем \"%s\" о \"%s\""
 
-#: config/module.config.php:400
+#: config/module.config.php:445
 msgid "Message from Reviewer"
 msgstr "Повідомлення від Рецензента"
 
-#: config/module.config.php:401
+#: config/module.config.php:446
 #, php-format
 msgid ""
 "Message sent from %1$s\n"
@@ -936,7 +934,7 @@ msgstr ""
 "        Посилання на перелік елементів депозитора\n"
 "        %7$s"
 
-#: config/module.config.php:413
+#: config/module.config.php:458
 #, php-format
 msgid ""
 "The contributor sent a request to the %1$s for %2$s\n"
@@ -961,7 +959,7 @@ msgstr ""
 "       Посилання на перелік елементів депозитора\n"
 "       %7$s"
 
-#: config/module.config.php:423
+#: config/module.config.php:468
 #, php-format
 msgid ""
 "The reviewer responded on the %1$s, namely %2$s\n"
@@ -992,115 +990,115 @@ msgstr ""
 "        Посилання на перелік елементів депозитора\n"
 "        %7$s"
 
-#: config/module.config.php:444
+#: config/module.config.php:489
 msgid "Imitate"
 msgstr "Наслідувати"
 
-#: config/module.config.php:450
+#: config/module.config.php:495
 msgid "Only in the form"
 msgstr "Тільки у формі"
 
-#: config/module.config.php:453
+#: config/module.config.php:498
 msgid "Everywhere"
 msgstr "Всюди"
 
-#: config/module.config.php:457
+#: config/module.config.php:502
 msgid "On request the reviewing"
 msgstr "На запит рецензування"
 
-#: config/module.config.php:458 config/module.config.php:485
+#: config/module.config.php:503 config/module.config.php:530
 msgid "On the reviewing"
 msgstr "На рецензуванні"
 
-#: config/module.config.php:459
+#: config/module.config.php:504
 msgid "If public"
 msgstr "Якщо опубліковано"
 
-#: config/module.config.php:462
+#: config/module.config.php:507
 msgid "If not set audience"
 msgstr "Якщо аудиторія не встановлена"
 
-#: config/module.config.php:466
+#: config/module.config.php:511
 msgid "Reviewing the item"
 msgstr "Рецензування елементу"
 
-#: config/module.config.php:467
+#: config/module.config.php:512
 msgid "Repeat reviewing the item"
 msgstr "Повторне рецензування елементу"
 
-#: config/module.config.php:469
+#: config/module.config.php:514
 msgid "Delete item"
 msgstr "Видалити елемент"
 
-#: config/module.config.php:470
+#: config/module.config.php:515
 msgid "To correct data"
 msgstr "На виправлення даних"
 
-#: config/module.config.php:474
+#: config/module.config.php:519
 msgid "Approved item"
 msgstr "Елемент схвалено"
 
-#: config/module.config.php:475
+#: config/module.config.php:520
 msgid "Send item to revision"
 msgstr "Відправлено на допрацювання"
 
-#: config/module.config.php:477
+#: config/module.config.php:522
 msgid "Approve edit"
 msgstr "Одобрення редагування"
 
-#: config/module.config.php:478
+#: config/module.config.php:523
 msgid "Approved edit"
 msgstr "Редагування схвалено"
 
-#: config/module.config.php:479
+#: config/module.config.php:524
 msgid "Reject edit"
 msgstr "Відмовити редагувити"
 
-#: config/module.config.php:480
+#: config/module.config.php:525
 msgid "Rejected edit"
 msgstr "У редагуванні відмовлено"
 
-#: config/module.config.php:481
+#: config/module.config.php:526
 msgid "Approve delete"
 msgstr "Схвалити видалення"
 
-#: config/module.config.php:482
+#: config/module.config.php:527
 msgid "Approved delete"
 msgstr "Видалення схвалено"
 
-#: config/module.config.php:483
+#: config/module.config.php:528
 msgid "Reject delete"
 msgstr "Відмовити видаленню"
 
-#: config/module.config.php:484
+#: config/module.config.php:529
 msgid "Rejected delete"
 msgstr "Видалення відмовлено"
 
-#: config/module.config.php:486
+#: config/module.config.php:531
 msgid "On the editing"
 msgstr "На редагуванні"
 
-#: config/module.config.php:490
+#: config/module.config.php:535
 msgid "Take for reviewing"
 msgstr "Взяти на рецензування"
 
-#: config/module.config.php:491
+#: config/module.config.php:536
 msgid "Take for editing"
 msgstr "Взяти на редагування"
 
-#: config/module.config.php:493
+#: config/module.config.php:538
 msgid "Release the reviewing"
 msgstr "Відпустіть рецензування"
 
-#: config/module.config.php:494
+#: config/module.config.php:539
 msgid "Send for revision"
 msgstr "Відправити на доопрацювання"
 
-#: config/module.config.php:495
+#: config/module.config.php:540
 msgid "Item was updated"
 msgstr "Елемент був оновлено"
 
-#: config/module.config.php:499
+#: config/module.config.php:544
 msgid "disagree"
 msgstr "відхилено"
 

@@ -131,7 +131,7 @@ class ItemControllerDelegator extends \Omeka\Controller\Admin\ItemController
                         $this->setStatus($status, $item, $send_message);
                         $this->messenger()->addSuccess('Item successfully updated'); // @translate
                         if(!empty($data['send_to_review'])){
-                            return $this->redirect()->toRoute('admin/item-review', ['action' => 'send-request', 'request' => 'review', 'id' => $item->id()]);
+                            return $this->redirect()->toRoute('admin/item-review/id', ['controller' => 'queries', 'action' => 'send-request', 'request' => 'review', 'id' => $item->id()]);
                         }
                         return $this->redirect()->toUrl($item->url());
                     }

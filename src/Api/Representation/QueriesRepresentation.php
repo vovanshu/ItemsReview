@@ -120,8 +120,9 @@ class QueriesRepresentation extends AbstractEntityRepresentation
     {
         $url = $this->getViewHelper('Url');
         return $url(
-            'admin/item-review',
+            'admin/item-review/id',
             [
+                'controller' => $this->getControllerName(),
                 'action' => $action ?: 'show',
                 'id' => $this->id(),
             ],

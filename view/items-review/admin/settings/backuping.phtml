@@ -14,8 +14,8 @@ $this->htmlElement('body')->appendAttribute('class', 'items-review backup');
 <?= $this->pageTitle($translate('Backup'), 1, $translate('Items Review')) ?>
 
 <div id="page-actions">
-    <?= $hyperlink($translate('Configure'), $this->url('admin/item-review-settings', ['action' => 'edit']), ['class' => 'button']) ?>
-    <?= $hyperlink($translate('Backups'), $this->url('admin/item-review-settings', ['action' => 'backups']), ['class' => 'button']) ?>
+    <?= $hyperlink($translate('Configure'), $this->url('admin/item-review/default', ['controller' => 'settings', 'action' => 'edit']), ['class' => 'button']) ?>
+    <?= $hyperlink($translate('Backups'), $this->url('admin/item-review/default', ['controller' => 'settings', 'action' => 'backups']), ['class' => 'button']) ?>
 </div>
 <fieldset id="general" class="section active">
 <?php

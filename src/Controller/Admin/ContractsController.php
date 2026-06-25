@@ -121,7 +121,7 @@ class ContractsController extends AbstractActionController
                         'Contract successfully created.' // @translate
                     );
                     $this->messenger()->addSuccess($message);
-                    return $this->redirect()->toRoute('admin/item-review-contracts', ['action' => 'edit', 'id' => $response->getContent()->id()]);
+                    return $this->redirect()->toRoute('admin/item-review/default', ['controller' => 'contracts', 'action' => 'edit', 'id' => $response->getContent()->id()]);
                 }
             } else {
                 $this->messenger()->addFormErrors($form);
@@ -191,7 +191,7 @@ class ContractsController extends AbstractActionController
                 $this->messenger()->addFormErrors($form);
             }
         }
-        return $this->redirect()->toRoute('admin/item-review-contracts');
+        return $this->redirect()->toRoute('admin/item-review/default', ['controller' => 'contracts', 'action' => 'browse']);
     }
 
     public function deleteConfirmAction()

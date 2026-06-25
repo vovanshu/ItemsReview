@@ -38,7 +38,7 @@ return [
         ],
         'rules' => [
             'itemsreview' => [
-                'ItemsReview\Controller\Admin\SettingsController' => [
+                'ItemsReview\Controller\Admin\Settings' => [
                     'settings' => [
                         'edit',
                     ],
@@ -49,7 +49,7 @@ return [
                         'backups', 'backuping', 'details', 'delete', 'delete-confirm', 'restore', 'restore-confirm',
                     ],
                 ],
-                'ItemsReview\Controller\Admin\QueriesController' => [
+                'ItemsReview\Controller\Admin\Queries' => [
                     'browse' => [
                         'browse'
                     ],
@@ -100,7 +100,7 @@ return [
                         'delete'
                     ],
                 ],
-                'ItemsReview\Controller\Admin\ContractsController' => [
+                'ItemsReview\Controller\Admin\Contracts' => [
                     'browse_contracts' => [
                         'browse',
                     ],
@@ -198,9 +198,9 @@ return [
     ],
     'controllers' => [
         'factories' => [
-            Controller\Admin\QueriesController::class => Service\Controller\Admin\QueriesControllerFactory::class,
-            Controller\Admin\ContractsController::class => Service\Controller\Admin\ContractsControllerFactory::class,
-            Controller\Admin\SettingsController::class => Service\Controller\Admin\SettingsControllerFactory::class,
+            'ItemsReview\Controller\Admin\Queries' => Service\Controller\Admin\QueriesControllerFactory::class,
+            'ItemsReview\Controller\Admin\Contracts' => Service\Controller\Admin\ContractsControllerFactory::class,
+            'ItemsReview\Controller\Admin\Settings' => Service\Controller\Admin\SettingsControllerFactory::class,
             // \Omeka\Controller\Admin\IndexController::class => Service\Controller\Admin\IndexControllerFactory::class,
         ],
         'delegators' => [
@@ -222,24 +222,40 @@ return [
             [
                 'label' => 'Items Review', // @translate
                 'class' => 'o-icon- fa-clipboard-check',
-                'route' => 'admin/item-review',
-                'resource' => Controller\Admin\QueriesController::class,
+                'route' => 'admin/item-review/default',
+                'resource' => 'ItemsReview\Controller\Admin\Queries',
+                'controller' => 'queries',
                 'privilege' => 'browse',
                 'pages' => [
                     [
                         'label' => 'Queries', // @translate
-                        'route' => 'admin/item-review',
-                        'controller' => 'item-review',
+                        'route' => 'admin/item-review/default',
                         'action' => 'browse',
+                        'resource' => 'ItemsReview\Controller\Admin\Queries',
+                        'controller' => 'queries',
                         'class' => 'o-icon- fa-tasks',
+                        'pages' => [
+                            [
+                                'action' => 'request',
+                                'visible' => false,
+                            ],
+                            [
+                                'action' => 'response',
+                                'visible' => false,
+                            ],
+                            [
+                                'action' => 'send-request',
+                                'visible' => false,
+                            ],
+                            
+                        ],
                     ],
                     [
                         'label' => 'Contracts', // @translate
                         'action' => 'browse',
-                        'privilege' => 'browse',
-                        'route' => 'admin/item-review-contracts',
-                        'resource' => Controller\Admin\ContractsController::class,
-                        'controller' => 'item-review-contracts',
+                        'route' => 'admin/item-review/default',
+                        'resource' => 'ItemsReview\Controller\Admin\Contracts',
+                        'controller' => 'contracts',
                         'class' => 'o-icon- fa-file-signature',
                     ],
                     // [
@@ -260,6 +276,20 @@ return [
                     //     'controller' => 'item-review-schemas',
                     //     'class' => 'o-icon- fa-file-signature',
                     // ],
+                    [
+                        'label' => 'Settings', // @translate
+                        'route' => 'admin/item-review/default',
+                        'controller' => 'settings',
+                        'resource' => 'ItemsReview\Controller\Admin\Settings',
+                        'visible' => false,
+                        'pages' => [
+                            [
+                                'route' => 'admin/site-addon/default',
+                                'controller' => 'settings',
+                                'visible' => false,
+                            ],
+                        ],
+                    ],
                 ],
             ]
         ]
@@ -269,54 +299,100 @@ return [
             'admin' => [
                 'child_routes' => [
                     'item-review' => [
-                        'type' => \Laminas\Router\Http\Segment::class,
+                        'type' => \Laminas\Router\Http\Literal::class,
                         'options' => [
-                            'route' => '/item-review[/:action][/:id][/:request]',
-                            'constraints' => [
-                                'action' => '[a-zA-Z][a-zA-Z0-9_-]*',
-                                'id' => '\d+',
-                                'request' => '[a-zA-Z][a-zA-Z0-9_-]*'
-                            ],
+                            'route' => '/item-review',
+                            // 'route' => '/item-review[/:action][/:id][/:request]',
+                            // 'constraints' => [
+                            //     'action' => '[a-zA-Z][a-zA-Z0-9_-]*',
+                            //     'id' => '\d+',
+                            //     'request' => '[a-zA-Z][a-zA-Z0-9_-]*'
+                            // ],
                             'defaults' => [
                                 '__NAMESPACE__' => 'ItemsReview\Controller\Admin',
                                 '__CONTROLLER__' => 'item-review',
-                                'controller' => Controller\Admin\QueriesController::class,
+                                'controller' => 'queries',
                                 'action' => 'browse',
                             ],
                         ],
-                    ],
-                    'item-review-settings' => [
-                        'type' => \Laminas\Router\Http\Segment::class,
-                        'options' => [
-                            'route' => '/item-review-settings[/:action][/:name]',
-                            'constraints' => [
-                                'action' => '[a-zA-Z][a-zA-Z0-9_-]*',
-                                'name' => '[.a-zA-Z0-9_-]*',
+                        'may_terminate' => true,
+                        'child_routes' => [
+                            'default' => [
+                                'type' => \Laminas\Router\Http\Segment::class,
+                                'options' => [
+                                    'route' => '/:controller[/:action]',
+                                    'constraints' => [
+                                        'controller' => 'settings|queries|contracts|schemas|mail-templates',
+                                        'action' => '[a-zA-Z][a-zA-Z0-9_-]*'
+                                    ],
+                                    // 'defaults' => [
+                                    //     'action' => 'browse',
+                                    // ],
+                                ],
                             ],
-                            'defaults' => [
-                                '__NAMESPACE__' => 'ItemsReview\Controller\Admin',
-                                '__CONTROLLER__' => 'settings',
-                                'controller' => Controller\Admin\SettingsController::class,
-                                'action' => 'edit',
+                            'id' => [
+                                'type' => \Laminas\Router\Http\Segment::class,
+                                'options' => [
+                                    'route' => '/:controller/:id[/:action][/:request]',
+                                    'constraints' => [
+                                        'controller' => 'settings|queries|contracts|schemas|mail-templates',
+                                        'action' => '[a-zA-Z][a-zA-Z0-9_-]*',
+                                        'id' => '\d+',
+                                        'request' => '[a-zA-Z][a-zA-Z0-9_-]*',
+                                    ],
+                                    'defaults' => [
+                                        'action' => 'browse',
+                                    ],
+                                ],
+                            ],
+                            'name' => [
+                                'type' => \Laminas\Router\Http\Segment::class,
+                                'options' => [
+                                    'route' => '/:controller/:action/:name',
+                                    'constraints' => [
+                                        'controller' => 'settings|queries|contracts|schemas|mail-templates',
+                                        'action' => '[a-zA-Z][a-zA-Z0-9_-]*',
+                                        'name' => '[.a-zA-Z0-9_-]*',
+                                    ],
+                                    'defaults' => [
+                                        'action' => 'browse',
+                                    ],
+                                ],
                             ],
                         ],
                     ],
-                    'item-review-contracts' => [
-                        'type' => \Laminas\Router\Http\Segment::class,
-                        'options' => [
-                            'route' => '/item-review-contracts[/:action][/:id]',
-                            'constraints' => [
-                                'action' => '[a-zA-Z][a-zA-Z0-9_-]*',
-                                'id' => '\d+'
-                            ],
-                            'defaults' => [
-                                '__NAMESPACE__' => 'ItemsReview\Controller\Admin',
-                                '__CONTROLLER__' => 'item-review-contracts',
-                                'controller' => Controller\Admin\ContractsController::class,
-                                'action' => 'browse',
-                            ],
-                        ],
-                    ],
+                    // 'item-review-settings' => [
+                    //     'type' => \Laminas\Router\Http\Segment::class,
+                    //     'options' => [
+                    //         'route' => '/item-review-settings[/:action][/:name]',
+                    //         'constraints' => [
+                    //             'action' => '[a-zA-Z][a-zA-Z0-9_-]*',
+                    //             'name' => '[.a-zA-Z0-9_-]*',
+                    //         ],
+                    //         'defaults' => [
+                    //             '__NAMESPACE__' => 'ItemsReview\Controller\Admin',
+                    //             '__CONTROLLER__' => 'settings',
+                    //             'controller' => Controller\Admin\SettingsController::class,
+                    //             'action' => 'edit',
+                    //         ],
+                    //     ],
+                    // ],
+                    // 'item-review-contracts' => [
+                    //     'type' => \Laminas\Router\Http\Segment::class,
+                    //     'options' => [
+                    //         'route' => '/item-review-contracts[/:action][/:id]',
+                    //         'constraints' => [
+                    //             'action' => '[a-zA-Z][a-zA-Z0-9_-]*',
+                    //             'id' => '\d+'
+                    //         ],
+                    //         'defaults' => [
+                    //             '__NAMESPACE__' => 'ItemsReview\Controller\Admin',
+                    //             '__CONTROLLER__' => 'item-review-contracts',
+                    //             'controller' => Controller\Admin\ContractsController::class,
+                    //             'action' => 'browse',
+                    //         ],
+                    //     ],
+                    // ],
                 ],
             ],
         ],
@@ -365,37 +441,6 @@ return [
             'items_review_save_date_submitted' => '',
             'items_review_save_date_accepted' => '',
         ],
-        // 'options' => [
-        //     'reviewers' => 'items_review_roles_reviewers',
-        //     'contributors' => 'items_review_roles_contributors',
-        //     'listcontributorsis' => 'items_review_list_contributors_is',
-        //     'sendingnotification' => 'items_review_sending_notification',
-        //     'denyeditforcontributors' => 'items_review_deny_edit_for_contributors',
-        //     'contractsforreviewers' => 'items_review_contracts_for_reviewers',
-        //     'contractsforcontributors' => 'items_review_contracts_for_contributors',
-        //     'requirecfr' => 'items_review_require_contracts_from_reviewers',
-        //     'requirecfc' => 'items_review_require_contracts_from_contributors',
-        //     'defscontractsforreviewers' => 'items_review_defaults_contracts_for_reviewers',
-        //     'defscontractsforcontributors' => 'items_review_defaults_contracts_for_contributors',
-        //     'usedefscontracts' => 'items_review_use_defaults_contracts',
-        //     'showcontracts' => 'items_review_show_contracts',
-        //     'tplcontrannot' => 'items_review_template_annotations_contracts',
-        //     'propertyofcommon' => 'items_review_property_of_common',
-        //     'propertyofcontracts' => 'items_review_property_of_contracts',
-        //     'propertyofcontreconciliation' => 'items_review_property_of_contract_reconciliation',
-        //     'propertyofcontrequired' => 'items_review_property_of_contract_required',
-        //     'propertyofcontdata' => 'items_review_property_of_contract_data',
-        //     'propertyofcontneed' => 'items_review_property_of_contract_need',
-        //     'propertyofcontname' => 'items_review_property_of_contract_name',
-        //     'propertyofcontsigned' => 'items_review_property_of_contract_signed',
-        //     'propertyofcontconforms' => 'items_review_property_of_contract_conforms',
-        //     'propertyofcontdt' => 'items_review_property_of_contract_timestamp',
-        //     'savedatecreated' => 'items_review_save_date_created',
-        //     'savedateupdated' => 'items_review_save_date_updated',
-        //     'savedateavailable' => 'items_review_save_date_available',
-        //     'savedatesubmitted' => 'items_review_save_date_submitted',
-        //     'savedateaccepted' => 'items_review_save_date_accepted',
-        // ],
         'tpl_str_msg_contract' => 'Contract "%s" was "%s" by user "%s" in "%s"', // @translate
         'tpl_subject_msg_sentto_contributor' => 'Message from Reviewer', // @translate
         'tpl_str_msg_sentto_contributor' => 'Message sent from %1$s
@@ -461,6 +506,11 @@ return [
         'ops_usedefscontracts' => [
             'ifnotset' => 'If not set audience', // @translate
             'always' => 'Always', // @translate
+        ],
+        'types' => [
+            'request_type' => 'Request', // @translate
+            'response_type' => 'Response', // @translate
+            'action_type' => 'Action', // @translate
         ],
         'request_type' => [
             'review' => 'Reviewing the item', // @translate

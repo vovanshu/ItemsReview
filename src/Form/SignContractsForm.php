@@ -158,20 +158,21 @@ class SignContractsForm extends Form
             'name' => 'signdtfrom',
             'type' => PropertySelect::class,
             'options' => [
-                'label' => 'Sining timestamp', // @translate
+                'label' => 'Signing timestamp', // @translate
                 'info' => 'Select property for timestamp of contracts.', // @translate
                 'empty_option' => '[None]', // @translate
                 'term_as_value' => true,
             ],
             'attributes' => [
-                'id' => 'propertyofcontdt',
+                // 'multiple' => true,
+                'id' => 'signdtfrom',
                 'class' => 'chosen-select',
-                'value' => $this->getSets('savedatesubmitted') ? $this->getSets('savedatesubmitted') : 'dcterms:dateSubmitted',
+                'value' => $this->getSets('items_review_save_date_submitted'),
             ],
         ]);
 
         $this->add([
-            'name' => 'tplcontrannot',
+            'name' => 'items_review_template_annotations_contracts',
             'type' => CommonElement\OptionalResourceSelect::class,
             'options' => [
                 'label' => 'Template for contract annotations', // @translate
@@ -190,12 +191,12 @@ class SignContractsForm extends Form
                 'class' => 'chosen-select setting',
                 'required' => true,
                 // 'data-setting-key' => 'value_annotations_template',
-                'value' => $this->getSets('tplcontrannot'),
+                'value' => $this->getSets('items_review_template_annotations_contracts'),
             ],
         ]);
 
         $this->add([
-            'name' => 'propertyofcommon',
+            'name' => 'items_review_property_of_common',
             'type' => PropertySelect::class,
             'options' => [
                 'label' => 'Property for save general info of contracts', // @translate
@@ -204,15 +205,15 @@ class SignContractsForm extends Form
                 'term_as_value' => true,
             ],
             'attributes' => [
-                'id' => 'propertyofcommon',
+                'id' => 'items_review_property_of_common',
                 'class' => 'chosen-select',
                 'required' => true,
-                'value' => $this->getSets('propertyofcommon') ? $this->getSets('propertyofcommon') : 'dcterms:rights',
+                'value' => $this->getSets('items_review_property_of_common'),
             ],
         ]);
 
         $this->add([
-            'name' => 'propertyofcontracts',
+            'name' => 'items_review_property_of_contracts',
             'type' => PropertySelect::class,
             'options' => [
                 'label' => 'Property for save of contracts', // @translate
@@ -221,14 +222,14 @@ class SignContractsForm extends Form
                 'term_as_value' => true,
             ],
             'attributes' => [
-                'id' => 'propertyofcontracts',
+                'id' => 'items_review_property_of_contracts',
                 'class' => 'chosen-select',
-                'value' => $this->getSets('propertyofcontracts') ? $this->getSets('propertyofcontracts') : 'dcterms:license',
+                'value' => $this->getSets('items_review_property_of_contracts'),
             ],
         ]);
 
         $this->add([
-            'name' => 'propertyofcontdt',
+            'name' => 'items_review_property_of_contract_timestamp',
             'type' => PropertySelect::class,
             'options' => [
                 'label' => 'Property for save timestamp of contracts', // @translate
@@ -237,14 +238,14 @@ class SignContractsForm extends Form
                 'term_as_value' => true,
             ],
             'attributes' => [
-                'id' => 'propertyofcontdt',
+                'id' => 'items_review_property_of_contract_timestamp',
                 'class' => 'chosen-select',
-                'value' => $this->getSets('propertyofcontdt') ? $this->getSets('propertyofcontdt') : 'dcterms:dateCopyrighted',
+                'value' => $this->getSets('items_review_property_of_contract_timestamp'),
             ],
         ]);
 
         $this->add([
-            'name' => 'propertyofcontreconciliation',
+            'name' => 'items_review_property_of_contract_reconciliation',
             'type' => PropertySelect::class,
             'options' => [
                 'label' => 'Property for save of contract reconciliation', // @translate
@@ -253,14 +254,14 @@ class SignContractsForm extends Form
                 'term_as_value' => true,
             ],
             'attributes' => [
-                'id' => 'propertyofcontreconciliation',
+                'id' => 'items_review_property_of_contract_reconciliation',
                 'class' => 'chosen-select',
-                'value' => $this->getSets('propertyofcontreconciliation') ? $this->getSets('propertyofcontreconciliation') : 'dcterms:relation',
+                'value' => $this->getSets('items_review_property_of_contract_reconciliation'),
             ],
         ]);
 
         $this->add([
-            'name' => 'propertyofcontrequired',
+            'name' => 'items_review_property_of_contract_required',
             'type' => PropertySelect::class,
             'options' => [
                 'label' => 'Property for save of contract required', // @translate
@@ -269,14 +270,14 @@ class SignContractsForm extends Form
                 'term_as_value' => true,
             ],
             'attributes' => [
-                'id' => 'propertyofcontrequired',
+                'id' => 'items_review_property_of_contract_required',
                 'class' => 'chosen-select',
-                'value' => $this->getSets('propertyofcontrequired') ? $this->getSets('propertyofcontrequired') : 'dcterms:requires',
+                'value' => $this->getSets('items_review_property_of_contract_required'),
             ],
         ]);
 
         $this->add([
-            'name' => 'propertyofcontdata',
+            'name' => 'items_review_property_of_contract_data',
             'type' => PropertySelect::class,
             'options' => [
                 'label' => 'Property for save of contract data', // @translate
@@ -285,14 +286,14 @@ class SignContractsForm extends Form
                 'term_as_value' => true,
             ],
             'attributes' => [
-                'id' => 'propertyofcontdata',
+                'id' => 'items_review_property_of_contract_data',
                 'class' => 'chosen-select',
-                'value' => $this->getSets('propertyofcontdata') ? $this->getSets('propertyofcontdata') : 'dcterms:tableOfContents',
+                'value' => $this->getSets('items_review_property_of_contract_data')
             ],
         ]);
 
         $this->add([
-            'name' => 'propertyofcontneed',
+            'name' => 'items_review_property_of_contract_need',
             'type' => PropertySelect::class,
             'options' => [
                 'label' => 'Property for save of contract need', // @translate
@@ -301,15 +302,15 @@ class SignContractsForm extends Form
                 'term_as_value' => true,
             ],
             'attributes' => [
-                'id' => 'propertyofcontneed',
+                'id' => 'items_review_property_of_contract_need',
                 'class' => 'chosen-select',
-                'value' => $this->getSets('propertyofcontneed') ? $this->getSets('propertyofcontneed') : 'dcterms:isRequiredBy',
+                'value' => $this->getSets('items_review_property_of_contract_need'),
             ],
         ]);
 
 
         $this->add([
-            'name' => 'propertyofcontname',
+            'name' => 'items_review_property_of_contract_name',
             'type' => PropertySelect::class,
             'options' => [
                 'label' => 'Property for save of contract name', // @translate
@@ -318,14 +319,14 @@ class SignContractsForm extends Form
                 'term_as_value' => true,
             ],
             'attributes' => [
-                'id' => 'propertyofcontname',
+                'id' => 'items_review_property_of_contract_name',
                 'class' => 'chosen-select',
-                'value' => $this->getSets('propertyofcontname') ? $this->getSets('propertyofcontname') : 'dcterms:title',
+                'value' => $this->getSets('items_review_property_of_contract_name'),
             ],
         ]);
 
         $this->add([
-            'name' => 'propertyofcontsigned',
+            'name' => 'items_review_property_of_contract_signed',
             'type' => PropertySelect::class,
             'options' => [
                 'label' => 'Property for save of contract signer', // @translate
@@ -334,14 +335,14 @@ class SignContractsForm extends Form
                 'term_as_value' => true,
             ],
             'attributes' => [
-                'id' => 'propertyofcontsigned',
+                'id' => 'items_review_property_of_contract_signed',
                 'class' => 'chosen-select',
-                'value' => $this->getSets('propertyofcontsigned') ? $this->getSets('propertyofcontsigned') : 'dcterms:rightsHolder',
+                'value' => $this->getSets('items_review_property_of_contract_signed'),
             ],
         ]);
 
         $this->add([
-            'name' => 'propertyofcontconforms',
+            'name' => 'items_review_property_of_contract_conforms',
             'type' => PropertySelect::class,
             'options' => [
                 'label' => 'Property for save of contract conforms', // @translate
@@ -350,27 +351,27 @@ class SignContractsForm extends Form
                 'term_as_value' => true,
             ],
             'attributes' => [
-                'id' => 'propertyofcontconforms',
+                'id' => 'items_review_property_of_contract_conforms',
                 'class' => 'chosen-select',
-                'value' => $this->getSets('propertyofcontconforms') ? $this->getSets('propertyofcontconforms') : 'dcterms:conformsTo',
+                'value' => $this->getSets('items_review_property_of_contract_conforms'),
             ],
         ]);
 
-        $this->add([
-            'name' => 'propertyofcontconforms',
-            'type' => PropertySelect::class,
-            'options' => [
-                'label' => 'Property for save of contract conforms', // @translate
-                'info' => 'Select property for save of contract conforms.', // @translate
-                'empty_option' => '[None]', // @translate
-                'term_as_value' => true,
-            ],
-            'attributes' => [
-                'id' => 'propertyofcontconforms',
-                'class' => 'chosen-select',
-                'value' => $this->getSets('propertyofcontconforms') ? $this->getSets('propertyofcontconforms') : 'dcterms:conformsTo',
-            ],
-        ]);
+        // $this->add([
+        //     'name' => 'items_review_property_of_contract_timestamp',
+        //     'type' => PropertySelect::class,
+        //     'options' => [
+        //         'label' => 'Property for save timestamp of contracts', // @translate
+        //         'info' => 'Select property for save timestamp of contracts.', // @translate
+        //         'empty_option' => '[None]', // @translate
+        //         'term_as_value' => true,
+        //     ],
+        //     'attributes' => [
+        //         'id' => 'items_review_property_of_contract_timestamp',
+        //         'class' => 'chosen-select',
+        //         'value' => $this->getSets('items_review_property_of_contract_timestamp'),
+        //     ],
+        // ]);
 
         $inputFilter = $this->getInputFilter();
 

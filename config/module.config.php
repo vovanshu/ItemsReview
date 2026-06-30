@@ -284,7 +284,7 @@ return [
                         'visible' => false,
                         'pages' => [
                             [
-                                'route' => 'admin/site-addon/default',
+                                'route' => 'admin/item-review/default',
                                 'controller' => 'settings',
                                 'visible' => false,
                             ],

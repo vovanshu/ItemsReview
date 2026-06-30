@@ -346,9 +346,9 @@ trait TraitCommon
     public function getSiteID($slug)
     {
 
-        $rc = $this->getConnection()->executeQuery("SELECT id FROM `site` WHERE `slug` = '{$slug}' LIMIT 1;")->fetchAssociative();
-        if(!empty($rc['id'])){
-            return $rc['id'];
+        $rc = $this->getConnection()->executeQuery("SELECT id FROM `site` WHERE `slug` = '{$slug}' LIMIT 1;")->fetchOne();
+        if(!empty($rc)){
+            return $rc;
         }
         return False;
         

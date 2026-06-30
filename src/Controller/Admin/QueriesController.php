@@ -415,6 +415,9 @@ class QueriesController extends AbstractActionController
                 if(!$msg){
                     $msg = $this->getConf('response_type', $type);
                 }
+                if(!empty($msg) && is_string($msg)){
+                    $msg = $this->translate($msg);
+                }
 
                 $responsename = $this->params('response');
                 $form = $this->getForm(ConfirmForm::class);
@@ -461,7 +464,7 @@ class QueriesController extends AbstractActionController
                     'name' => 'response_title',
                     'type' => 'hidden',
                     'attributes' => [
-                        'value' => $this->translate($msg)
+                        'value' => $msg
                     ],
                 ])
                 ->add([

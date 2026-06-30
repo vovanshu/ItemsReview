@@ -1,0 +1,45 @@
+
+<?php
+$translate = $this->plugin('translate');
+$ItemsReview = $this->ItemsReview();
+if (!empty($status = $ItemsReview->getStatus($resource, 1))):
+
+$status_title = $ItemsReview->getConf('action_type', $status['status']);
+if(!$status_title){
+    $status_title = $ItemsReview->getConf('response_type', $status['status']);
+}
+if(!$status_title){
+    $status_title = $ItemsReview->getConf('request_type', $status['status']);
+}
+?>
+<div class="meta-group">
+    <h4><?= $translate('Item status') ?></h4>
+    <div class="value">
+        <?= $translate('Timestamp').': '.$status['timestamp'].'</br>' ?>
+        <?= !empty($status_title) && is_string($status_title) ? $translate('Status').': '.$translate($status_title).'</br>' : '' ?>
+    <?php
+        if(!empty($status['message'])){
+            echo $translate('Message').': '.$status['message'].'</br>';
+        }
+        // if(!empty($status['contract'])){
+        //     foreach($status['contract'] as $conid => $contval){
+        //         if(!empty($contval['name'])){
+        //             echo $translate('Contract').': '.$contval['name'].'</br>';
+        //         }
+        //         if(!empty($contval['signed'])){
+        //             echo $translate('Signed the contract').': '.$common->whoIt($contval['signed'])['name'].'</br>';
+        //         }
+        //         if(!empty($contval['data']['%TIMESTAMP%'])){
+        //             echo $translate('Was signed').': '.$contval['data']['%DATE%'].' '.$contval['data']['%TIME%'].'</br>';
+        //         }
+        //         if(!empty($contval['reconciliation'])){
+        //             echo $translate('Reconciliation').': '.$contval['reconciliation'].'</br>';
+        //         }
+
+        //     }
+        // }
+        // print_r($status);
+    ?>
+    </div>
+</div>
+<?php endif; ?>
